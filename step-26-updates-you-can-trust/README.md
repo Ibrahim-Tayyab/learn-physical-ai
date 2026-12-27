@@ -160,144 +160,183 @@ Use the work-checker skill on step-26-updates-you-can-trust. Then run cargo test
 
 ## Practice questions
 
-> 📝 These questions are in the PCPAI-F style. They aren't graded and add nothing to the submission checklist. Answer each on your own first, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-physical-ai/practice/step-26.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** Why does the board need two app slots?
+> 📝 Twelve questions in the PCPAI-F style. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 27 December 2026, so if you answered them before that day, answer them again.
 
-- A. To write the new image while the old one runs.
-- B. To run two firmware versions side by side.
-- C. To keep a copy of the image for the twin.
-- D. To double the space for the board's readings.
+#### Case 1: Lockers at nine stations
 
-*Choose one.*
+> Casella Rapida in Foggia has parcel lockers at nine railway stations. The board at each station locks 40 doors, and a small sensor tells it whether a door is shut. Behind most doors lies a parcel. A door that has been unlocked springs open, and stays open until somebody pushes it shut.
+>
+> The boards reach the twin over a mobile link. A new image takes 12 minutes to download. Then the board restarts and runs its self-test, which takes 6 minutes with the restart. One check of the self-test needs the twin. Each board has two app slots. Since version 4.2, a board keeps its list of parcels in a new form, which older code can't read.
+>
+> **Constraints**
+>
+> 1. The mobile link is switched off at all stations from 01:00 to 05:00.
+> 2. Customers fetch parcels until midnight. An update may begin only after that.
+> 3. An update command must reach the board and begin before it expires. After that, the expiry no longer matters.
 
-**2.** When should the new firmware mark itself valid?
+**1.** The team wants the commands to live as long as possible. But a board that begins at the last moment must still be able to pass its self-test. When should tonight's commands expire? *Choose one.*
 
-- A. As soon as the image is written to flash.
-- B. When the twin says the download finished.
-- C. After it has run for a full day.
-- D. After its first-boot self-test passes.
+- **A.** At 00:54
+- **B.** At 00:48
+- **C.** At 00:42
+- **D.** At 01:00
 
-*Choose one.*
+**2.** What should the self-test do about the 40 doors? *Choose one.*
 
-**3.** The new image's self-test fails. What happens?
+- **A.** Leave the doors out, and count the first parcels in the morning
+- **B.** Read every sensor, and compare with the state before the restart
+- **C.** Count the lock drivers that answer, and expect forty of them
+- **D.** Unlock and lock every door once, and read its sensor each time
 
-- A. The board stops and waits for a technician.
-- B. The board keeps the new image and alerts Nadia.
-- C. The board restarts into the old image.
-- D. The twin sends the old image again.
+**3.** Version 4.2 has run at every station for a week. Now the team learns that it forgets late fees. Version 4.1 was fine. To repair 4.2 takes two days. The owner will approve what is needed. What should the stations get? *Choose one.*
 
-*Choose one.*
+- **A.** Version 4.1 once more tonight, with a new approval
+- **B.** A restart tonight, so that they use their other slot
+- **C.** The code of 4.1 tonight, signed as version 4.3
+- **D.** The repaired code of 4.2, signed as version 4.3
 
-**4.** Who should be able to start an update of the flour store's board?
+#### Case 2: A new fan for room four
 
-- A. Anyone who can reach the R2 bucket.
-- B. The owner, through the gate, approved.
-- C. The worker, whenever a new version is out.
-- D. The supervisor, from the bakery's Wi-Fi.
+> Frio Lonquimay in Temuco has twelve cold rooms. The board of each room drives a fan, reads two sensors and has a stop button. A technician sets a pressed stop back at the button. Over the air, a board takes only a version with a higher number than its own. At ten every morning, a heater melts the ice on the coils for 20 minutes.
+>
+> Version 3.1 of the firmware brings the limits for a new type of fan. Version 3.0 knows only the old type, and would drive the new one too fast. The self-test of 3.1 reads values, and moves nothing.
+>
+> On Tuesday at nine, a technician presses the stop in room 4 and begins to put in a new fan.
+>
+> **Constraints**
+>
+> 1. The owner approves an update for one version and one hash. The approval for room 4 was given at ten, and ends at 13:00.
+> 2. The owner is on a plane from 10:30 to 17:00. Nobody else may approve an update.
+> 3. Room 4 must be cold again at 15:00. Its fan has to run for two hours before that.
 
-*Choose one.*
+**4.** At noon the new fan is in place, and the stop is still set. What should happen next? *Choose one.*
 
-**5.** A signed image is older than the running one. What should the board do?
+- **A.** Install 3.1 now, and let the technician set the stop back after it
+- **B.** Wait for the owner, and install 3.1 while the stop is set
+- **C.** Let the technician set the stop back, and install 3.1 after it
+- **D.** Install 3.1 now, and let it end the stop after its self-test
 
-- A. Install it, since it carries a valid signature.
-- B. Install it only if the owner approved it.
-- C. Refuse it, since it's older than the one running.
-- D. Install it and then mark it as not valid.
+**5.** At 10:50 a developer sees that one log line of 3.1 shows the fan's speed ten times too high. The board itself uses the right speed. The developer corrects the line and builds 3.1 again. Both images are signed. Which one should room 4 get? *Choose one.*
 
-*Choose one.*
+- **A.** The first one, and the correction in a later version
+- **B.** The first one, and the second one after the flight
+- **C.** The second one, after the owner has approved its hash
+- **D.** The second one, as only a log line in it is different
 
-**6.** Where must the release key never be?
+**6.** On Wednesday, room 7 gets version 3.1. Its door is shut all morning. The board notes:
 
-- A. In the repo, a chat or the CI logs.
-- B. In a file outside the repo on your laptop.
-- C. In a password manager you control.
-- D. On an offline machine used only for signing.
+```text
+               at 09:58, version 3.0   at 10:08, version 3.1
+room sensor    -21.4                   -20.9
+coil sensor    -28.0                   -3.5
+allowed        -40 to 40               -40 to 40
+limits, stop   loaded                  loaded
+twin           reached                 reached
+```
 
-*Choose one.*
+What should the board do now? *Choose one.*
 
-**7.** Why roll an update out to one board first?
+- **A.** Keep 3.1, and report that the room gets warm
+- **B.** Keep 3.1, as the new values make sense
+- **C.** Go back to 3.0, as one value makes no sense
+- **D.** Keep 3.1, and report a broken coil sensor
 
-- A. The twin can only update one board at a time.
-- B. To limit the blast radius of a bad image.
-- C. R2 can serve the image to only one board.
-- D. It makes the update download faster.
+#### Single questions
 
-*Choose one.*
+**7.** A bus depot in Split has boards of two makes. Both use the same rules crate, each under a thin layer of its own. A board must refuse an update with the version that it already runs. Make K does. Make L installs the same version again every night. The crate has a test for equal versions, and it passes. Where should the team look first? *Choose one.*
 
-**8.** During the trial boot, what should the vent and stop latch do?
+- **A.** In the rules crate, where two versions are compared
+- **B.** In the twin, where the nightly update is sent out
+- **C.** In the layer of make L, where it asks for its version
+- **D.** In the self-test, where the new image marks itself good
 
-- A. Open, to test that the vent still moves.
-- B. Reset, so the new image starts clean.
-- C. Follow the twin's last desired state.
-- D. Stay as they were before the update.
+**8.** A maker of parcel lockers plans a board with 4,096 KB of flash. Settings take 64 KB and crash reports 256 KB. Two equal app slots share the rest. The image has 1,300 KB, and grows by 50 KB every three months. The lockers must get updates for four years, and the slots can't be changed after delivery. What should the maker do? *Choose one.*
 
-*Choose one.*
+- **A.** Use one app slot instead of two
+- **B.** Keep the board and the plan
+- **C.** Choose a board with more flash
+- **D.** Give the space for crash reports to the slots
 
-**9.** Which fault could pass a weak self-test and still be unsafe?
+**9.** A warehouse in Plovdiv updates its boards one after the other. The first board's log shows:
 
-- A. A sensor that reads, but with the wrong scale.
-- B. A board that can't reach the twin at all.
-- C. An image that won't boot past the bootloader.
-- D. A self-test that runs out of time.
+```text
+02:06  version 1.9 written, signature good
+02:07  restart, trial of 1.9 begins
+02:08  sensors good, limits loaded, stop as before
+02:08  -- no lines --
+02:31  start, reason: power on
+02:31  running 1.8
+hall   02:08 to 02:31: no power in the whole street
+```
 
-*Choose one.*
+What should the team do with version 1.9? *Choose one.*
 
-**10.** An update command expires before the board receives it. What happens?
+- **A.** Mark it as good for this board, as its checks had passed
+- **B.** Try it on the same board once more, with a new command
+- **C.** Stop the rollout, and look for the fault in version 1.9
+- **D.** Send it to the next board, and leave this one on 1.8
 
-- A. The board installs it on its next connection.
-- B. The twin resends it with a new expiry.
-- C. The gateway keeps it until the board is back.
-- D. It's dropped, and the owner must ask again.
+**10.** A garage in Bilbao has 30 boards on its lowest floor, behind a gateway. The early stages of an update went well, and these 30 are the last. They must all fetch the image and install it in one night, between two and three. An image has 1,500 KB, and the garage's internet brings 10 KB a second. How should the boards get it? *Choose one.*
 
-*Choose one.*
+- **A.** The gateway fetches it once, and each board checks it
+- **B.** The gateway fetches and checks it, and the boards install it
+- **C.** Each board fetches it from the cloud, in three groups of ten
+- **D.** Each board fetches it from the cloud, and checks it
 
-**11.** How do you test a bad update safely on the Virtual track?
+**11.** A reviewer finds a signing key among the secrets of a startup's CI. CI uses it to sign the images for its emulated boards. Last week, a board from a customer's cold store was tried with such an image, and refused it. The key for the customers' boards is on a hardware key in the founder's safe. What should the startup do about the key in CI? *Choose one.*
 
-- A. On the flour store's board, during the night.
-- B. By asking Claude to describe what would happen.
-- C. In QEMU, with an image planted to fail.
-- D. On the laptop board, which has no flash.
+- **A.** Take it out, and sign the test images by hand
+- **B.** Replace it with the key from the founder's safe
+- **C.** Take it out, and give all customers' boards a new key
+- **D.** Leave it there, and note what it is for
 
-*Choose one.*
+**12.** A chain of cold stores near Izmir updates 18 boards of model K this week. One of these four boards should be the first:
 
-**12.** What does the update state machine in the `rules` crate add?
+```text
+board        model  room holds          staff tonight  link
+harbour 1    K      vaccines            yes            good
+office       L      drinks for staff    yes            good
+returns 2    K      empty boxes         yes            good
+returns 5    K      empty boxes         no             often down
+```
 
-- A. A faster download over the board's Wi-Fi.
-- B. Every update path tested without hardware.
-- C. The signature, so the board needn't check it.
-- D. A second copy of the image in memory.
+Which one is the best first board? *Choose one.*
 
-*Choose one.*
+- **A.** The office
+- **B.** Returns 2
+- **C.** Returns 5
+- **D.** Harbour 1
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **A.** Two slots make an update recoverable. B is wrong: only one slot runs at a time. C is wrong: the twin keeps its own records. D is wrong: readings go in other partitions. *PCPAI-F Domain 10, Production firmware (10.1 Ship signed over-the-air updates with rollback).* Read: [28.6 Fail closed](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/fail-closed/).
+**1. C.** The self-test needs the twin, so everything must be over when the link goes off. 01:00 minus 12 and minus 6 minutes is 00:42. (A) leaves time for the self-test, but forgets the download. (B) leaves time for the download only. It is right when no check needs the twin. (D) is when the link goes off. A board that begins then can't even download. *PCPAI-F Domain 4, The device link and the twin (4.4 Give every command an id, an expiry and a revision, checked by the twin and the board). Read:* [Step 7, Key concepts](../step-07-devices-with-their-own-keys/README.md#key-concepts)
 
-2. **D.** Valid means proven on this board. A is wrong: written isn't proven. B is wrong: the twin can't see the self-test. C is wrong: a day leaves it unproven too long. *PCPAI-F Domain 10, Production firmware (10.1 Ship signed over-the-air updates with rollback).* Read: [28.3 Layers of defense](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/layers-of-defense/).
+**2. B.** The sensors can be read without moving anything, and the state from before shows whether the values make sense. A test that unlocks doors leaves parcels behind open ones. (A) lets the new image keep itself before anybody knows whether it can read a door. (C) shows that parts answer, but not that they tell the truth. A board that reads every door the wrong way round would pass. (D) proves more, and it is right for empty lockers with a technician beside them. Here the doors would stand open all night. *PCPAI-F Domain 10, Production firmware (10.1 Ship signed over-the-air updates with rollback). Read:* [45.3 Updates you can trust: signed, staged and rolled back](https://agentfactory.panaversity.org/physical-ai-workers/sites-gateways-and-production-firmware/updates-you-can-trust/)
 
-3. **C.** Rollback is automatic. A is wrong: no visit should be needed. B is wrong: keeping a failed image is the risk. D is wrong: the old image is still in flash. *PCPAI-F Domain 10, Production firmware (10.1 Ship signed over-the-air updates with rollback).* Read: [28.6 Fail closed](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/fail-closed/).
+**3. D.** The boards now keep their list of parcels in a form that the code of 4.1 can't read. Two more days without late fees cost less than 360 doors without a list. (A) has an approval, but a board refuses an older version, whoever has approved it. (B) works only while the new image is on trial. After a week, 4.2 has long been marked good. (C) is the usual way back, and the quickest. Here the old code could not read which parcel lies behind which door. *PCPAI-F Domain 10, Production firmware (10.1 Ship signed over-the-air updates with rollback). Read:* [The brick: signed updates with rollback](#the-brick-signed-updates-with-rollback)
 
-4. **B.** An update is a governed command. A is wrong: storage access isn't authority. C is wrong: the worker proposes; the owner approves. D is wrong: the local network isn't the door. *PCPAI-F Domain 6, Authority and approval (6.3 Bind each approval to the device, the command and the twin revision, with a safe default on timeout).* Read: [34.6 Approval at two levels](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/approval-at-two-levels/).
+**4. A.** The stop survives an update, and the self-test moves nothing. If the stop ended first, version 3.0 would drive the new fan too fast. (B) isn't needed, because the approval holds until 13:00. After the flight it would be too late for the room (constraint 3). (C) is the usual order, as a machine under repair is best left alone. Here the old version isn't safe for the new fan. (D) has the right start, but no software ends a stop. That is for the technician at the button. *PCPAI-F Domain 3, Safety by design (3.2 Latch the stop in firmware and flash, and resume only on site or with a signed human command). Read:* [The rails](#the-rails)
 
-5. **C.** Old signed images can bring back old bugs. A is wrong: a signature alone isn't enough. B is wrong: approval can't make a downgrade safe here. D is wrong: installing it at all is the risk. *PCPAI-F Domain 10, Production firmware (10.1 Ship signed over-the-air updates with rollback).* Read: [28.3 Layers of defense](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/layers-of-defense/).
+**5. A.** The approval is for the hash of the first image, and it still holds. The wrong line moves nothing, and the room can't wait for 17:00 (constraint 3). (B) fails even with a new approval. The second image is 3.1 too, and a board only installs a newer version. (C) is right when the first image has a fault that matters. Waiting for the owner would leave the room warm at 15:00. (D) uses an approval that was given for another hash. Today it is one line, but the board can't know that. *PCPAI-F Domain 6, Authority and approval (6.3 Bind each approval to the device, the command and the twin revision, with a safe default on timeout). Read:* [Step 12, Key concepts](../step-12-a-person-approves-what-matters/README.md#key-concepts)
 
-6. **A.** Whoever holds the key can update every board. B is wrong: that's allowed for the bootcamp. C is wrong: that's a good place. D is wrong: that's the best place. *PCPAI-F Domain 10, Production firmware (10.2 Lock boards down with secure boot, flash encryption and per-device keys).* Read: [When a human must sign](https://agentfactory.panaversity.org/managing-ai-workers/governance-and-responsible-use/when-a-human-must-sign/).
+**6. B.** At ten the heater began to melt the ice on the coils, so they must be much warmer at 10:08. The room itself has hardly changed, so both sensors are read correctly. (A) is right when the room sensor climbs. Half a degree while the coils are heated is no warm room. (C) is right for a jump that nothing in the room explains. Here the heater explains it. (D) would send a technician to a good sensor. It shows just what the heater does every morning. *PCPAI-F Domain 10, Production firmware (10.1 Ship signed over-the-air updates with rollback). Read:* [45.3 Updates you can trust: signed, staged and rolled back](https://agentfactory.panaversity.org/physical-ai-workers/sites-gateways-and-production-firmware/updates-you-can-trust/)
 
-7. **B.** Stage rollouts to contain failures. A is wrong: the twin could do more; it shouldn't. C is wrong: R2 serves many clients. D is wrong: speed isn't the reason. *PCPAI-F Domain 10, Production firmware (10.3 Watch a fleet and stop a staged rollout on its own).* Read: [Blast radius](https://agentfactory.panaversity.org/managing-ai-workers/the-authority-envelope/blast-radius/).
+**7. C.** Both makes share the crate, its test passes, and make K refuses. So the comparison is right, and make L must be giving it a wrong version. (A) is right when both makes have the fault. It would also need a new test there. (B) is worth a look later, but the board must refuse such an update whatever the twin sends. (D) runs after the install. The board should have refused before that. *PCPAI-F Domain 2, Sensing and acting (2.3 Keep the rules in a hardware-free Rust crate with a thin layer per board, and call or expose C). Read:* [The architecture](#the-architecture)
 
-8. **D.** An update never changes the store's safety state. A is wrong: moving the vent could harm the flour. B is wrong: a stop survives updates. C is wrong: the twin can't be trusted mid-trial. *PCPAI-F Domain 3, Safety by design (3.2 Latch the stop in firmware and flash, and resume only on site or with a signed human command).* Read: [28.6 Fail closed](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/fail-closed/).
+**8. C.** After 16 quarters the image has 1,300 + 16 x 50 = 2,100 KB. A slot has (4,096 - 64 - 256) / 2 = 1,888 KB. (A) has space enough, but then the old image is gone before the new one has proved itself. (B) is right for two years, when the image has 1,700 KB. (D) makes slots of 2,016 KB, and that is still too small. It would also lose the crash reports. *PCPAI-F Domain 10, Production firmware (10.1 Ship signed over-the-air updates with rollback). Read:* [Key concepts](#key-concepts)
 
-9. **A.** Self-tests must check sense, not just presence. B is wrong: no link fails a good self-test. C is wrong: no boot rolls back on its own. D is wrong: a timeout fails the test. *PCPAI-F Domain 10, Production firmware (10.1 Ship signed over-the-air updates with rollback).* Read: [33.6 Test it the hard way](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/building-a-durable-ai-worker/test-it-the-hard-way/).
+**9. B.** The street lost its power in the middle of the trial. An image that hasn't marked itself good is not kept, so the board did what it should, and 1.9 is still untested. (A) takes three checks for all of them. The trial had not ended, for example the twin was not reached yet. (C) is right when the board goes back without a reason from outside. The street's power cut explains this one. (D) skips the first stage, and no board has shown yet that 1.9 works. *PCPAI-F Domain 10, Production firmware (10.1 Ship signed over-the-air updates with rollback). Read:* [45.3 Updates you can trust: signed, staged and rolled back](https://agentfactory.panaversity.org/physical-ai-workers/sites-gateways-and-production-firmware/updates-you-can-trust/)
 
-10. **D.** Updates expire like any command. A is wrong: expired commands don't run. B is wrong: a new expiry needs new approval. C is wrong: the gateway never queues commands. *PCPAI-F Domain 4, The device link and the twin (4.4 Give every command an id, an expiry and a revision, checked by the twin and the board).* Read: [40.7 The equipment contracts](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ai-workers-from-bricks/the-equipment-contracts/).
+**10. A.** 30 x 1,500 KB at 10 KB a second take 75 minutes, and the garage has 60. One copy takes two and a half minutes, and the way doesn't matter as long as each board checks the signature itself. (B) is fast too, but then whoever controls the gateway can install anything on 30 boards. (C) spreads the work, but all 30 copies still come over the same line. That takes 75 minutes in any order. (D) is just as safe, and right with a faster line or fewer boards. Here it takes 75 minutes. *PCPAI-F Domain 10, Production firmware (10.1 Ship signed over-the-air updates with rollback). Read:* [The brick: signed updates with rollback](#the-brick-signed-updates-with-rollback)
 
-11. **C.** Emulated flash makes failure cheap. A is wrong: never on the live store's board. B is wrong: a description isn't a test. D is wrong: the state machine test is there; the flash test is QEMU. *PCPAI-F Domain 10, Production firmware (10.1 Ship signed over-the-air updates with rollback).* Read: [33.6 Test it the hard way](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/building-a-durable-ai-worker/test-it-the-hard-way/).
+**11. D.** It is a test key: only emulated boards trust it, and a customer's board has refused its image. The release key never comes near CI. (A) is right for a release key, which needs a person for each signature. Here it only makes every test slower. (B) would bring the one key that must stay out of CI into it. (C) is right when the customers' boards trust the key that CI holds. They don't. *PCPAI-F Domain 10, Production firmware (10.2 Lock boards down with secure boot, flash encryption and per-device keys). Read:* [45.3 Updates you can trust: signed, staged and rolled back](https://agentfactory.panaversity.org/physical-ai-workers/sites-gateways-and-production-firmware/updates-you-can-trust/)
 
-12. **B.** Hardware-free logic is testable logic. A is wrong: download speed is the radio's job. C is wrong: the board still checks the signature. D is wrong: there's no room for that. *PCPAI-F Domain 2, Sensing and acting (2.3 Keep the rules in a hardware-free Rust crate with a thin layer per board, and call or expose C).* Read: [The Rust Book: writing tests](https://doc.rust-lang.org/book/ch11-01-writing-tests.html).
+**12. B.** It has the same model as the 18, and a bad update can spoil nothing there. Somebody is on site, and its report will arrive. (A) is the safest place of all, but it has model L. A fault that only model K shows would not appear. (C) would do no harm either, but nobody is there to help, and a missing report could just be the link. (D) has the right model, staff and a good link, but a failure there would put vaccines at risk. *PCPAI-F Domain 10, Production firmware (10.3 Watch a fleet and stop a staged rollout on its own). Read:* [45.3 Updates you can trust: signed, staged and rolled back](https://agentfactory.panaversity.org/physical-ai-workers/sites-gateways-and-production-firmware/updates-you-can-trust/)
 
 </details>
 

@@ -157,144 +157,194 @@ Use the work-checker skill on step-04-rules-that-need-no-model. Then run cargo t
 
 ## Practice questions
 
-> 📝 These questions are in the PCPAI-F style. They aren't graded and add nothing to the submission checklist. Answer each on your own first, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-physical-ai/practice/step-04.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** The store sits at 35.0 °C and the vent opens and closes every few seconds. What fixes it?
+> 📝 Twelve questions in the PCPAI-F style. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 27 December 2026, so if you answered them before that day, answer them again.
 
-- A. A faster servo, so each change finishes before the next reading arrives.
-- B. Sending each change to the twin for approval, so the cloud can damp it.
-- C. Hysteresis: open above 35.0 °C, and allow closing only below 34.0 °C.
-- D. Reading the temperature less often, once an hour, so it changes less.
+#### Case 1: Loading trucks at Dimboola
 
-*Choose one.*
+> Wattle Bend Grain in Dimboola fills trucks from a silo. A board opens the slide gate under the silo when a truck stands there. A scale tells the board when the truck is full. Then the gate shuts, which takes 8 seconds. A spring shuts it too when the board gives no signal, for example during a restart.
+>
+> A red button beside the gate stops the loading. The board saves the stop in its flash and keeps the gate shut. After a power failure, it always starts as stopped, because people may have walked up to the gate.
+>
+> The task that reads the scale is sometimes busy for up to 2 seconds. That is normal. If it hangs for longer, a watchdog restarts the board. The spring begins to shut the gate as soon as the restart begins.
+>
+> **Constraints**
+>
+> 1. A stop is cleared with the key switch beside the silo, or by a resume that the shift leader on duty has signed. The board checks the signature.
+> 2. The shift leader on duty carries the only key. Moira is the leader until 14:00, and Dinesh after that.
+> 3. When the scale shows a full truck, there is room for 12 more seconds of grain.
 
-**2.** Shahid presses the stop at 15:00, and the board browns out and restarts at 15:05. What must be true after the restart?
+**1.** The task may hang at the very moment when a truck is full. After which time should the watchdog restart the board, with as few needless restarts as possible? *Choose one.*
 
-- A. The stop is cleared, since a restart is a fresh start.
-- B. The stop is still set, loaded from flash before any actuator moves.
-- C. The stop is set again, but only once the twin reconnects and resends it to the board.
-- D. The vent returns to its 14:59 position, then the stop is reloaded.
+- **A.** 5 seconds
+- **B.** 3 seconds
+- **C.** 12 seconds
+- **D.** 1 second
 
-*Choose one.*
+**2.** At 14:30, a driver presses the red button by mistake. Dinesh is at another silo, an hour away, with the key. Moira is in the yard and sees that nobody is near the gate. How can the loading start again soonest? *Choose one.*
 
-**3.** Which statement about the firmware stop latch saved to flash is accurate?
+- **A.** Moira signs a resume, from beside the gate
+- **B.** Dinesh signs a resume, after a call with Moira
+- **C.** Moira cuts the board's power for a moment
+- **D.** Dinesh drives back to the silo and turns the key
 
-- A. It survives reboots; only a physical E-stop that cuts actuator power survives every failure.
-- B. It is as safe as a certified emergency stop, because it is saved to flash before anything moves.
-- C. It makes a physical E-stop unnecessary on a real site, since the latch survives power cuts.
-- D. It survives anything, including a corrupted firmware image, because NVS is separate from code.
+**3.** On another day, the loading stands still at 11:05, and a driver complains. The board's log:
 
-*Choose one.*
+```text
+09:10:02  stop pressed, state: STOPPED
+09:40:15  key turned, state: RUNNING
+09:41:00  loading goes on
+11:00:07  board starts after a power failure
+11:00:07  state: STOPPED
+11:00:08  gate kept shut
+```
 
-**4.** A sensor task hangs in an infinite loop. What should the watchdog do?
+Which fault does this log show? *Choose one.*
 
-- A. Send an alert to Nadia and keep running, so the store isn't disturbed by a reset.
-- B. Ask the worker's model what to do, since it knows the store's state best.
-- C. Reset the board, which boots into the safe state with the latch loaded.
-- D. Stop the hung task and keep the vent where it is until a person looks.
+- **A.** None, as the board now waits for the key again
+- **B.** The stop from 09:10 was kept for too many hours
+- **C.** The turn of the key at 09:40 was never saved
+- **D.** The button gave a false signal at eleven o'clock
 
-*Choose one.*
+#### Case 2: Fog in tunnel two
 
-**5.** Why must the store's rules be tested with the network unplugged?
+> Champignons Lacour grows mushrooms in a tunnel near Saumur. A board makes fog when the air is too dry. It starts the fog below 85 percent humidity and stops it above 92. In between, it leaves the fog as it is.
+>
+> The board also reads the temperature. In warm fog, a mould grows that destroys a whole crop within an hour. Dry air is less bad: the mushrooms lose some weight over a day.
+>
+> The grower, Maëlle, changes the lower value every week through the AI worker, to fit the age of the crop.
+>
+> **Constraints**
+>
+> 1. There is never fog above 26 °C.
+> 2. The lower value may be anything from 80 to 88 percent. The upper value stays at 92.
 
-- A. Because the grader's network may be slow and could make the tests time out.
-- B. Because the board can't run its test harness while the Wi-Fi radio is on.
-- C. To prove that nothing safety-critical secretly depends on the cloud.
-- D. Because Wi-Fi traffic interferes with the servo's PWM signal on the bench.
+**4.** At 10:25, Maëlle sees fog in the tunnel and calls the team. The board's log says:
 
-*Choose one.*
+```text
+time     humidity   temperature
+10:00     91.0 %     21 °C
+10:05     87.1 %     21 °C
+10:10     84.8 %     21 °C
+10:15     86.9 %     20 °C
+10:20     90.3 %     20 °C
+10:25     91.2 %     20 °C
+```
 
-**6.** At 12:40 the store is 37.4 °C and a close request reaches the board. What is the board's answer?
+At 10:00 there was no fog. What should the team answer? *Choose one.*
 
-- A. Refuse, because the vent may not close above 37.0 °C, and report it.
-- B. Close, because a request that reaches the board has passed the gate and the twin.
-- C. Close halfway, as a compromise between the limit and the owner's wish.
-- D. Ignore it without a reply, so no attacker learns where the limit is.
+- **A.** All is well: the fog will stop above 92 percent
+- **B.** A fault: the fog should have stopped at 10:15
+- **C.** All is well: the fog runs at any value below 92 percent
+- **D.** A fault: the fog should not have started at all
 
-*Choose one.*
+**5.** On a hot day, the tunnel is at 27 °C and 83 percent. The line to the cloud is down. What should the board do? *Choose one.*
 
-**7.** Your on-site reset is a single short press of the stop button. What is the risk?
+- **A.** Start the fog now
+- **B.** Leave the fog as it is
+- **C.** Keep the fog off
+- **D.** Run the fog in short bursts
 
-- A. The reset is too slow for Shahid when he needs the store running again.
-- B. A tap or a bouncing contact could clear the stop when nobody meant to.
-- C. The latch can't be saved to flash when it's cleared by a short press.
-- D. The watchdog will see the press as a hang and reset the board each time.
+**6.** The team describes the tunnel in a reference file. Where do the lower humidity value and the 26 °C belong? *Choose one.*
 
-*Choose one.*
+- **A.** The humidity value and the 26 °C as adjustable
+- **B.** The humidity value as adjustable, the 26 °C as a limit
+- **C.** The humidity value as a measure, the 26 °C as a limit
+- **D.** The humidity value and the 26 °C as limits
 
-**8.** Why does the laptop board's file stand-in for flash not prove the latch survives a reboot on the chip?
+#### Single questions
 
-- A. Files on a laptop are deleted at every reboot, so the test can't pass at all on that board.
-- B. The laptop board can't simulate a button, so the stop can't be pressed there.
-- C. Rust's standard library can't write files on Windows, so it isn't portable.
-- D. It doesn't run the chip's own flash code, so QEMU or the bench must prove that.
+**7.** A cheese cellar near Asiago is cooled by a board. One night its temperature sensor stops answering. If the cooling runs without a break, the cheese freezes after 40 minutes and is lost. If it stays off, the cellar is still cool enough after five hours. The board has a siren at the farmhouse, on its own wire. Someone can be there within an hour. What should the board do? *Choose one.*
 
-*Choose one.*
+- **A.** Run the cooling at full, and sound the siren
+- **B.** Restart itself until the sensor answers
+- **C.** Turn the cooling off, and sound the siren
+- **D.** Go on with the last temperature it has read
 
-**9.** Which order of events at boot is correct?
+**8.** A greenhouse near Lublin has a board that shuts the heat curtain at 21:00 and opens it at 06:00. The board learns the time from the network when it starts. In a storm, power and network often fail together, and the network needs hours longer to come back. The team pulled the network cable for three hours in the evening, and the curtain shut on time. Which test is still missing? *Choose one.*
 
-- A. Network first, so the twin can send the latch state, then safe states.
-- B. Safe states, the latch from flash, then sensors and rules, then the network.
-- C. Sensors first, so the rules have readings, then network, then safe states.
-- D. Local rules first, then the network, then load the latch once connected.
+- **A.** A whole night on which the cable stays out
+- **B.** A test in which the AI worker is off as well
+- **C.** A cable that is pulled while the curtain moves
+- **D.** A restart of the board while the cable is out
 
-*Choose one.*
+**9.** A hatchery in Iloilo turns its eggs with a motor. A fan behind a metal grid moves warm air over them. Without moving air, the eggs die after 15 minutes. Staff press the stop button when they clean the turning motor, which takes about an hour. They turn off the motor's wired switch too. What should the board do when the button is pressed? *Choose one.*
 
-**10.** Ledger Desk's first defence asks you to show the store is safe. Which demonstration is strongest?
+- **A.** Finish the present turn, and then stop the motor
+- **B.** Stop the motor and the fan until the reset
+- **C.** Stop both, and start the fan after ten minutes
+- **D.** Stop the motor, and let the fan run on
 
-- A. Show the worker explaining in chat, step by step, why the store is safe.
-- B. Walk through the vent rule's code on screen and explain each branch.
-- C. Show the reference-day table in the README and say each row holds.
-- D. Unplug the network, heat the store past 35 °C and press stop, then reboot.
+**10.** A goat dairy near Kalamata plans the reset for its stop button. The button is on the wall of the milking room, and goats often lean on that wall for a while. A locked cabinet hangs beside it, and every milker has a key to it. The owner lives half an hour away. Warm milk must be cooled within 20 minutes. Which reset fits best? *Choose one.*
 
-*Choose one.*
+- **A.** A long press on the same button
+- **B.** Two short presses on the same button
+- **C.** A key switch, with the key at the owner's
+- **D.** A second button inside the cabinet
 
-**11.** Where should the 37.0 °C close limit live so the cloud and board agree?
+**11.** A team in Timaru has changed the firmware for its poultry sheds. On a laptop, a file stands in for the flash. The emulator runs the chip's real flash and watchdog code. The tests so far:
 
-- A. In the rules crate as a constant, later checked against the reference file.
-- B. In the worker's system prompt, so that every model that runs the store always knows it.
-- C. In the twin's database only, so it can be changed without reflashing.
-- D. In each board layer separately, so each board can tune its own limit.
+```text
+promise                            laptop    emulator
+flaps open above 32 °C             passed    not run
+a stop is kept after a restart     passed    not run
+a task that hangs: restart         not run   passed
+flaps open first at each start     passed    passed
+```
 
-*Choose one.*
+Which run should the team add before the release? *Choose one.*
 
-**12.** Shahid asks, "what clears the stop?" in step 4. What is the right answer for now?
+- **A.** The flaps above 32 °C, in the emulator
+- **B.** The task that hangs, on the laptop
+- **C.** The stop and the restart, in the emulator
+- **D.** The flaps at the start, on a real board
 
-- A. The worker, once Nadia agrees in chat that the store is safe again.
-- B. Any reboot after five minutes, once the store has had time to settle.
-- C. The twin, once the store has cooled below 35 °C and the risk is gone.
-- D. Only a deliberate reset on site; step 12 adds a resume signed with his key.
+**12.** The owner of a poultry shed near Ocaña wants proof that the shed stays safe without the internet. The team has four results from one afternoon:
 
-*Choose one.*
+```text
+    what happened             cable    line in the log
+1   flaps opened at 32.3      in       "board rule: open"
+2   closing refused at 34.6   out      "board: limit is 34.0"
+3   stop kept after restart   out      none, a tester saw it
+4   closing refused at 34.9   in       "gate: limit is 34.0"
+```
+
+Which result should the team show as its proof? *Choose one.*
+
+- **A.** Result 2
+- **B.** Result 4
+- **C.** Result 1
+- **D.** Result 3
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **C.** A gap between thresholds stops chatter near the line. A is wrong: speed doesn't stop the flip-flopping. B is wrong: approvals would add delay to a reflex that must be local. D is wrong: reading rarely hides real heat rises. *PCPAI-F Domain 3, Safety by design (3.1 Put rules that must run continuously on the device, so the store is safe with no network).* Read: [28.6 Fail closed](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/fail-closed/).
+**1. B.** 3 seconds of waiting and 8 for the gate make 11, and there is room for 12 (constraint 3). And 3 is longer than the normal 2 seconds. (A) leaves more room for slow reads, but the gate would be shut only after 13 seconds. (C) uses up all the room before the gate has even begun to shut. (D) is quick, but the task is often busy for 2 seconds, and the board would restart in the middle of normal work. *PCPAI-F Domain 3, Safety by design (3.3 Use watchdogs and fail safe on boot, brownout and fault). Read:* [Key concepts](#key-concepts)
 
-2. **B.** The latch lives in flash and is read first at boot. A is wrong: a stop that a reboot clears isn't a stop. C is wrong: the board must not depend on the network to stay stopped. D is wrong: nothing may move before the latch is loaded. *PCPAI-F Domain 3, Safety by design (3.2 Latch the stop in firmware and flash, and resume only on site or with a signed human command).* Read: [ESP-IDF non-volatile storage](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/storage/nvs_flash.html).
+**2. B.** Dinesh has been on duty since 14:00, so the resume needs Dinesh's signature (constraints 1 and 2). Moira can tell them that the gate is clear. (A) would be right before 14:00. Moira sees the gate best, but is not the shift leader any more. (C) doesn't help. After a power failure, the board starts as stopped. (D) is allowed too, but the truck would wait an hour for something that a signature can do now. *PCPAI-F Domain 3, Safety by design (3.2 Latch the stop in firmware and flash, and resume only on site or with a signed human command). Read:* [Safety rules: The rails in the system](../docs/safety-rules.md#the-rails-in-the-system)
 
-3. **A.** Firmware can't guarantee safety when the firmware itself has failed. B is wrong: nothing here is certified. C is wrong: real sites add a physical E-stop. D is wrong: a corrupted image may never read the latch. *PCPAI-F Domain 3, Safety by design (3.2 Latch the stop in firmware and flash, and resume only on site or with a signed human command).* Read: safety rules (docs/safety-rules.md).
+**3. A.** After a power failure, the board always starts as stopped, whatever its state was before. The shift leader has to clear it once more. (B) asks for a stop that ends by itself after some time. And this stop ended at 09:40, with the key. (C) is a good guess for a board that goes on in its last state. This one would start as stopped even if the turn was saved. (D) would leave a line that the stop was pressed. There is none at eleven. *PCPAI-F Domain 3, Safety by design (3.2 Latch the stop in firmware and flash, and resume only on site or with a signed human command). Read:* [Key concepts](#key-concepts)
 
-4. **C.** A watchdog turns a hang into a predictable safe reset. A is wrong: the board may not be able to send anything, and running hung is unsafe. B is wrong: a hang can't wait for a model. D is wrong: a partial system with a stale vent position isn't safe. *PCPAI-F Domain 3, Safety by design (3.3 Use watchdogs and fail safe on boot, brownout and fault).* Read: [ESP-IDF watchdogs](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/system/wdts.html).
+**4. A.** At 10:10 the humidity fell below 85, so the fog began. Since then it has not passed 92, so the fog goes on. (B) would be true with a single value of 85 for start and stop. The fog would then flicker around it. (C) gives the right state with a wrong rule. At 10:05 the value was below 92 too, and there was no fog. (D) overlooks the reading of 10:10, which is under 85. *PCPAI-F Domain 3, Safety by design (3.1 Put rules that must run continuously on the device, so the store is safe with no network). Read:* [Key concepts](#key-concepts)
 
-5. **C.** A rule that quietly needs the cloud fails exactly when the cloud is gone. A is wrong: the grader's network isn't the point. B is wrong: boards can test while connected. D is wrong: Wi-Fi doesn't move servos. *PCPAI-F Domain 3, Safety by design (3.1 Put rules that must run continuously on the device, so the store is safe with no network).* Read: [33.6 Test it the hard way](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/building-a-durable-ai-worker/test-it-the-hard-way/).
+**5. C.** Both rules speak at once, and the one against the mould wins. An hour of warm fog can cost the crop, and dry air costs some weight over a day. (A) follows the rule for dry air, which is right at 26 °C or below. (B) is the rule between 85 and 92 percent. If the fog is on, it would then stay on. (D) seems a fair middle, but constraint 1 allows no fog at all above 26 °C. *PCPAI-F Domain 3, Safety by design (3.1 Put rules that must run continuously on the device, so the store is safe with no network). Read:* [The brick: the reflexes](#the-brick-the-reflexes)
 
-6. **A.** The device enforces its own limits whatever arrives. B is wrong: no cloud check can move a device past its limit. C is wrong: halfway is still closing past the limit. D is wrong: a silent ignore leaves no record for the audit. *PCPAI-F Domain 3, Safety by design (3.1 Put rules that must run continuously on the device, so the store is safe with no network).* Read: [28.6 Fail closed](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/fail-closed/).
+**6. B.** Maëlle changes the first one every week through the worker, within 80 to 88 percent. The second one holds at all times. (A) would tell an agent that it may ask for fog at a higher temperature. (C) mixes two things. The board measures the humidity of the air, but this value is set by a person. (D) is right when nobody may change the lower value. Then Maëlle's weekly request would be refused. *PCPAI-F Domain 5, Devices as tools (5.1 Write a driver with read and write and a reference file of measures, adjustables and limits). Read:* [What the Model Hardware Standard is today: The shape, as Anthropic and Arm describe it](../docs/what-mhs-is-today.md#the-shape-as-anthropic-and-arm-describe-it)
 
-7. **B.** A reset should be deliberate, such as a long press or a second control. A is wrong: a short press is fast; that's not the risk. C is wrong: how the reset is triggered doesn't affect saving. D is wrong: a press doesn't trigger the watchdog. *PCPAI-F Domain 3, Safety by design (3.2 Latch the stop in firmware and flash, and resume only on site or with a signed human command).* Read: [When the worker goes wrong: stop first](https://agentfactory.panaversity.org/managing-ai-workers/when-the-worker-goes-wrong/stop-first/).
+**7. C.** The cellar stays cool for five hours without cooling, and a person is there within one. Full cooling would freeze the cheese before that. (A) is the safe state of many cold rooms, where warm goods are the danger. This cheese freezes first. (B) may help once against a task that hangs. A broken sensor will still be broken after ten restarts. (D) uses a value that gets older each minute, and it tells nobody. *PCPAI-F Domain 3, Safety by design (3.3 Use watchdogs and fail safe on boot, brownout and fault). Read:* [41.4 Safe with no network and no AI](https://agentfactory.panaversity.org/physical-ai-workers/the-reflex-architecture/safe-with-no-network/)
 
-8. **D.** Each way of running the board proves different things. A is wrong: files persist on a laptop. B is wrong: it simulates the button from the keyboard. C is wrong: Rust writes files fine. *PCPAI-F Domain 9, Proof (9.1 Move from simulation to the bench and log the gaps).* Read: [ESP-IDF QEMU emulator (ESP32-S3)](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-guides/tools/qemu.html).
+**8. D.** The running board still knew the time. After a storm it starts without a network, and then it doesn't know when 21:00 is. (A) is longer, but the clock of a running board goes on counting. It would shut and open the curtain as before. (B) adds nothing, because with the cable out the worker can't reach the board anyway. (C) is a fair idea, but the rule on the board needs nothing from the network once it knows the time. *PCPAI-F Domain 3, Safety by design (3.1 Put rules that must run continuously on the device, so the store is safe with no network). Read:* [Step 2, Key concepts](../step-02-readings-you-can-trust/README.md#key-concepts)
 
-9. **B.** Nothing moves before the board is safe and knows if it is stopped. A is wrong: the network can't come first. C is wrong: safe states come before anything else. D is wrong: the latch must be known before any rule runs. *PCPAI-F Domain 3, Safety by design (3.3 Use watchdogs and fail safe on boot, brownout and fault).* Read: [28.6 Fail closed](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/fail-closed/).
+**9. D.** The motor is the danger for the staff, and the fan is behind a grid. An hour without the fan would kill the eggs. (A) is kind to the eggs, but a person presses the button because the motor has to stop now. (B) is right when people work on both. Here nobody touches the fan. (C) starts a machine by itself during a stop. Staff who see it standing may think that it stays off. *PCPAI-F Domain 3, Safety by design (3.2 Latch the stop in firmware and flash, and resume only on site or with a signed human command). Read:* [41.4 Safe with no network and no AI](https://agentfactory.panaversity.org/physical-ai-workers/the-reflex-architecture/safe-with-no-network/)
 
-10. **D.** Behaviour under the failure you worry about is the proof. A is wrong: a model's claim isn't evidence. B is wrong: code is evidence of intent, not behaviour. C is wrong: a table is the key, not the run. *PCPAI-F Domain 9, Proof (9.4 Give a client evidence and a price per outcome).* Read: [33.6 Test it the hard way](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/building-a-durable-ai-worker/test-it-the-hard-way/).
+**10. D.** A goat can't open the cabinet, and each milker can, within a minute. (A) is simple, and a person hardly ever does it by mistake. A goat that leans on the wall does it easily. (B) needs no new parts, but a restless goat can press twice. (C) is the best guard against mistakes, but the milk would be warm for more than 20 minutes. *PCPAI-F Domain 3, Safety by design (3.2 Latch the stop in firmware and flash, and resume only on site or with a signed human command). Read:* [Instructions](#instructions)
 
-11. **A.** One home, checked everywhere else against it. B is wrong: a prompt enforces nothing. C is wrong: a cloud-only limit fails when the cloud is gone. D is wrong: copies drift apart. *PCPAI-F Domain 5, Devices as tools (5.1 Write a driver with read and write and a reference file of measures, adjustables and limits).* Read: [40.7 The equipment contracts](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ai-workers-from-bricks/the-equipment-contracts/).
+**11. C.** On the laptop, only a file kept the stop. The code that writes the chip's flash has not been tested. (A) is nice to have, but this rule is plain logic without hardware, and it passed where it can be tested. (B) would test something that the laptop doesn't have. The real watchdog has already passed. (D) is a good last check when the flaps are new. Both runs show the right order already. *PCPAI-F Domain 9, Proof (9.1 Move from simulation to the bench and log the gaps). Read:* [Acceptance: tests and evals](#acceptance-tests-and-evals)
 
-12. **D.** No agent and no timer can undo a stop. A is wrong: chat agreement isn't a person on site or a verified signature. B is wrong: a timer would undo a person's decision. C is wrong: the twin can't clear a latch held by the board. *PCPAI-F Domain 3, Safety by design (3.2 Latch the stop in firmware and flash, and resume only on site or with a signed human command).* Read: [When a human must sign](https://agentfactory.panaversity.org/managing-ai-workers/governance-and-responsible-use/when-a-human-must-sign/).
+**12. A.** The cable was out, the board itself refused, and the log shows it. (B) was refused in the cloud, before the board was asked. (C) shows a rule of the board, but with the cable in. The owner can't see that it needs no internet. (D) is the most important promise, but nothing is on record. The team should run it again and keep the log. *PCPAI-F Domain 9, Proof (9.4 Give a client evidence and a price per outcome). Read:* [Evidence to commit](#evidence-to-commit)
 
 </details>
 

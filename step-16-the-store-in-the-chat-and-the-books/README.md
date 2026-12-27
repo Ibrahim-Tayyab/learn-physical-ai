@@ -157,144 +157,201 @@ Use the work-checker skill on step-16-the-store-in-the-chat-and-the-books. Then 
 
 ## Practice questions
 
-> 📝 These questions are in the PCPAI-F style. They aren't graded and add nothing to the submission checklist. Answer each on your own first, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-physical-ai/practice/step-16.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** Imran, a viewer, sees no approve button in the App. Is the vent request safe from him?
+> 📝 Twelve questions in the PCPAI-F style. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 27 December 2026, so if you answered them before that day, answer them again.
 
-- A. Yes, because the host never shows hidden buttons to any user of the App.
-- B. Yes, because viewers can't open MCP Apps in a chat at all.
-- C. No, unless the App also blurs the list of pending approvals.
-- D. Only because the server refuses him; hiding isn't protection.
+#### Case 1: Two roofs, three phones
 
-*Choose one.*
+> Mirador Print in Tarragona has a press hall and a paper store, each with its own twin. An MCP App shows both sites in the chat: the readings, the machines, and the requests that wait for a yes. A summary tool gives the App its data, and a text for the model. The App itself works out a warning, "stock at risk", from the readings.
+>
+> Montse owns the firm. Pau leads the shifts. Laia keeps the books, and may approve only the write-off of lost stock. Montse uses a chat app on a phone that shows no Apps.
+>
+> **Constraints**
+>
+> 1. Montse or Pau may approve a request for a machine. One yes is enough.
+> 2. The server checks each approval, wherever it comes from, and writes an audit.
+> 3. Each command that runs raises the revision of its site's twin.
 
-**2.** ChatGPT shows text instead of the App. What should Nadia get?
+**1.** Last week, stock was at risk twice. Laia saw the warning at once. Montse asked the worker about the store both times, and heard nothing of it. What should the team change? *Choose one.*
 
-- A. A link to open the App in Claude instead.
-- B. The same facts as text, from the summary tool.
-- C. A message saying that the store can't be shown in this client.
-- D. A screenshot of the App as an image.
+- **A.** The App, so that it repeats the warning in large type
+- **B.** The summary tool, so that it works out the warning
+- **C.** Montse's role, so that it covers the store's warnings
+- **D.** The worker's prompt, so that it looks for warnings
 
-*Choose one.*
+**2.** Montse's phone has a text list of waiting requests, a few minutes old. Montse answers yes to request 71 at 09:12. This is the server's whole record of the press hall since nine:
 
-**3.** Nadia taps approve in the App. Who does the server treat as approving?
+```text
+09:00  request 71: vent to 40 degrees, revision 18, valid until 09:20
+09:10  request 71: yes from Pau
+09:10  press hall: now at revision 19
+09:12  request 71: yes from Montse
+```
 
-- A. The App itself, which acts with its own service identity on the server.
-- B. Nadia, signed in, with the same checks as in chat.
-- C. The worker, which asked for the approval first.
-- D. The host, which forwarded the click to the server.
+What should Montse get? *Choose one.*
 
-*Choose one.*
+- **A.** The news that request 71 is done, on Pau's yes
+- **B.** An error, as the press hall has changed since nine
+- **C.** The news that both have now approved request 71
+- **D.** Request 71 on revision 19, for a new yes or no
 
-**4.** Flour in the bin was at risk for two humid hours. When may it be written off?
+**3.** Since this morning's update, the App shows Laia an "Approve" button beside every request. The audit has one line from Laia since then: "request 78, write-off of 12 wet reams: approved". What should the team do? *Choose one.*
 
-- A. At once, since the humidity readings prove it spoiled.
-- B. When Nadia agrees in chat, as the owner.
-- C. After Imran reviews the evidence and approves.
-- D. After 24 hours, if nobody has objected.
+- **A.** Cancel the approval, and ask Montse to decide about request 78
+- **B.** Cancel the approval, and switch the App off until it is corrected
+- **C.** Let the approval stand, and correct the button in the next update
+- **D.** Let the approval stand, and widen Laia's role to match the App
 
-*Choose one.*
+#### Case 2: A cellar for the syrup
 
-**5.** The cold room needed a new MCP tool to read its door sensor. What does that suggest?
+> Vesna Syrups in Novi Sad fills syrup into small kegs. The hall has a fan with steps 0 to 3. Since spring, the firm also has a cold cellar, with a cooler of its own. The worker finds machines by what they do and where they are. Every delivery of kegs goes straight into the cellar.
+>
+> Milica owns the firm, and Dragan checks the quality. Last week, a technician put a smaller cooler into the cellar. The board there now reports version 2 of its reference file, which allows steps 1 to 4.
+>
+> **Constraints**
+>
+> 1. Agents may request something from a machine only while its board reports the version that Milica approved. They may read at any time.
+> 2. A keg is at risk when it has stood above 6 degrees for 90 minutes in a row.
+> 3. Dragan alone decides what happens to a keg at risk.
 
-- A. Cold rooms always need their own tools for each sensor.
-- B. The door sensor should be removed from the cold room.
-- C. Discovery or the reference file isn't general enough yet.
-- D. Each site should have its own MCP server.
+**4.** Milica approved version 1, which lets the cooler run at steps 1 to 5. What should the twin do until Milica has looked at version 2? *Choose one.*
 
-*Choose one.*
+- **A.** Store nothing from the board, and take no requests
+- **B.** Store the readings, and refuse each request for the cooler
+- **C.** Go on with version 1, as it is the one Milica approved
+- **D.** Take requests for steps 1 to 4, as both versions allow them
 
-**6.** Which belongs on the store view's first screen?
+**5.** A week later, Milica has approved version 2. At two o'clock, Milica writes: "Kegs come at three. Please turn the cooling up one step before that." The worker looks for cooling, and finds:
 
-- A. Each site's temperature, the latch, and approvals.
-- B. Every reading of the day, in a scrolling table.
-- C. The full owner policy, so every rule is visible.
-- D. The model's reasoning about the store's state.
+```text
+machine   place          step now   reading
+fan       bottling hall  1          23 degrees
+cooler    cellar         4          5 degrees
+```
 
-*Choose one.*
+What should the worker do? *Choose one.*
 
-**7.** A crafted call approves a request for Crescent's site from Sunrise's App. What happens?
+- **A.** Request step 5 for the cooler, and report the result
+- **B.** Ask Milica which of the two machines is meant
+- **C.** Tell Milica that the cooler can't go any higher
+- **D.** Request step 2 for the fan, and report the result
 
-- A. Accepted, since the App sent it with a valid token.
-- B. Accepted, if Bilal later agrees to it.
-- C. Refused, with Crescent's request shown in the error.
-- D. Refused: the request isn't in the caller's company.
+**6.** One afternoon, a cable to the cooler was loose. The record shows:
 
-*Choose one.*
+```text
+since morning  kegs 1 to 20 in the cellar
+13:40          cellar passes 6 degrees
+14:50          kegs 21 to 32 delivered, at 4 degrees
+15:05          cooler repaired, cellar back under 6 degrees
+```
 
-**8.** Why keep the App's payload small?
+Which kegs should the worker put on the risk record for Dragan? *Choose one.*
 
-- A. MCP Apps can't hold more than one site's readings.
-- B. Small payloads make the App immune to injection.
-- C. It goes through the model's context and the host.
-- D. The host charges per kilobyte of App data.
+- **A.** None of them
+- **B.** Kegs 1 to 20
+- **C.** Kegs 1 to 32
+- **D.** Kegs 21 to 32
 
-*Choose one.*
+#### Single questions
 
-**9.** The cold room's reference file says 2 to 8 °C. Who approves it before agents can use the cold room?
+**7.** A soap maker in Marseille has one drying room with one stop button. About three times a week, the owner asks the worker: "Is the room stopped?" The owner then phones the shift. A developer has a week for this, and asks what the owner needs.
 
-- A. The cold room's board, which wrote the file.
-- B. The worker, after checking the file's schema.
-- C. Nobody; a valid schema is enough.
-- D. Nadia, as the owner of the site.
+```text
+asked last month: "Is the room stopped?"      13 times
+asked last month: all other things              0 times
+```
 
-*Choose one.*
+What should the developer build? *Choose one.*
 
-**10.** Nadia approves the reorder from the App, but the store's revision moved since the App loaded. What should happen?
+- **A.** A text answer that says if it is stopped, since when and by whom
+- **B.** An App with the room's state, its readings and a list of stops
+- **C.** An App with one large light, which is red while the room is stopped
+- **D.** A text answer with a link to a web page that shows the room's state
 
-- A. Refused, and the App refreshes so she sees what changed.
-- B. Accepted, since she was looking at the latest screen she had.
-- C. Accepted, but with a warning added to the audit.
-- D. Held until the store returns to the old revision.
+**8.** A box maker's App shows four sites, each with three measures. Every morning, the manager first compares the night curves of all four sites on one screen. Damp nights matter only when they last an hour or more. One reading a minute for 24 hours makes 17,280 values, and the App is slow. With 2,000 values or fewer, it opens fast. What should the App get when it opens? *Choose one.*
 
-*Choose one.*
+- **A.** The latest values, and a curve on a tap
+- **B.** One value for every 15 minutes
+- **C.** One value for every 5 minutes
+- **D.** Every value, for one site at a time
 
-**11.** Johar Town's fan and Gulberg's vent both mean "cooling". How should discovery treat them?
+**9.** A label maker in Penafiel has a hatch over its ink room. The board and its reference file allow up to 60 degrees. The owner's policy allows helpers 45, and shift leads 60. The App has a slider from 0 to 60 for everybody. Each week, the gate refuses about twelve requests from helpers, all between 46 and 60. What should the team change? *Choose one.*
 
-- A. As the same device, shared by both sites.
-- B. Both are found by cooling, each in its place.
-- C. Only Gulberg's, as the first site added.
-- D. As separate tools, one per kind of device.
+- **A.** The policy, so that helpers may use all that the board allows
+- **B.** The slider, so that it ends at the limit for that person
+- **C.** The gate, so that it turns a helper's request down to 45 degrees
+- **D.** The reference file and the board, so that both end at 45 degrees
 
-*Choose one.*
+**10.** A tea packer's worker asks the owner, Kasun, to approve a new fan step. Kasun is on a trip. The server works in UTC. Kasun's phone shows local time, which is two hours ahead of UTC. The server holds:
 
-**12.** What makes an App button different from a tool call in chat, for safety?
+```text
+request 206   fan to step 2, revision 52
+valid until   14:30 UTC
+revision now  52
+Kasun's yes   sent at 16:20 by the phone's clock, arrived at once
+```
 
-- A. Nothing: both pass the same gate as the same person.
-- B. Buttons skip the gate, since a person clicked them.
-- C. Buttons are checked only by the host, not the server.
-- D. Tool calls in chat are checked twice as strictly.
+What should the server do with the yes? *Choose one.*
 
-*Choose one.*
+- **A.** Accept it, and send the command
+- **B.** Accept it, and give it more time
+- **C.** Refuse it, as it came too late
+- **D.** Refuse it, as Kasun is not on site
+
+**11.** A software firm serves 30 small print shops from one server. Each shop's App opens slowly, so the team wants a shared cache for an hour. The App's page is the same file for every shop, with no data in it. The summary tool then fills it. Many shops have named their site "hall". What may go into the shared cache? *Choose one.*
+
+- **A.** The App's page, but no summaries
+- **B.** The summaries, but not the App's page
+- **C.** Neither the App's page nor the summaries
+- **D.** The App's page, and summaries by site name
+
+**12.** A spice mill in Kozhikode has three fans in its hall. The worker often requests the wrong one. The owner approves each reference file. The trace of a typical mistake is:
+
+```text
+user       "More air at the grinder, please."
+discover   can do: move air    place: hall
+result     fan-1: "fan", hall
+           fan-2: "fan", hall
+           fan-3: "fan", hall
+request    fan-1, step 3
+```
+
+What should the team change first? *Choose one.*
+
+- **A.** The prompt, so that it lists which fan stands at which machine
+- **B.** The reference files, so that each says which spot its fan serves
+- **C.** The discover tool's description, so that the model names a place
+- **D.** The server, so that each fan gets a tool with its own name
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **D.** Hidden is not protected; the server's check is the protection. A is wrong: a crafted call doesn't need the button. B is wrong: viewers can open the App; they just can't approve. C is wrong: blurring changes nothing about who may approve. *PCPAI-F Domain 6, Authority and approval (6.1 Grant owners, roles and agent clients only the device actions they need).* Read: [20.5 Hidden is not protected](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/hidden-is-not-protected/).
+**1. B.** The warning is made inside the App, and Montse's phone shows no Apps. The model gets only the tool's text. When the tool finds the warning, the text and the App can both show it. (A) helps people who see the App and miss the warning. Montse doesn't see the App at all. (C) is right when a role hides the store from Montse. Montse owns the firm, and nothing here was refused. (D) is right when the tool's text names the warning, and the worker leaves it out. Here the text holds no warning to look for. *PCPAI-F Domain 5, Devices as tools (5.4 Show live state and pending approvals in an MCP App with a text answer behind it). Read:* [20.9 A text answer behind every screen](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/a-text-answer-behind-every-screen/)
 
-2. **B.** A text answer behind every screen keeps every client useful. A is wrong: sending her to another client isn't an answer. C is wrong: the facts can always be given as text. D is wrong: an image can't be read by the model or searched. *PCPAI-F Domain 5, Devices as tools (5.4 Show live state and pending approvals in an MCP App with a text answer behind it).* Read: [20.9 A text answer behind every screen](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/a-text-answer-behind-every-screen/).
+**2. A.** One yes is enough, so the command ran at 09:10, and that raised the revision (constraints 1 and 3). Nothing is left to decide. (B) is true, but it sounds like a problem. Montse would look for a cause, or ask for the vent again. (C) would be right if the firm asked for two approvals. Here it lets Montse believe that this yes moved the vent. (D) is right when something else has changed the press hall. Here the request itself did it, and a new yes could move the vent for the same need twice. *PCPAI-F Domain 6, Authority and approval (6.3 Bind each approval to the device, the command and the twin revision, with a safe default on timeout). Read:* [Step 12, Key concepts](../step-12-a-person-approves-what-matters/README.md#key-concepts)
 
-3. **B.** A click acts as the person who clicked. A is wrong: the App has no authority of its own. C is wrong: the worker asked; it can't approve itself. D is wrong: the host carries the call; it doesn't own it. *PCPAI-F Domain 6, Authority and approval (6.3 Bind each approval to the device, the command and the twin revision, with a safe default on timeout).* Read: [20.4 Who a click acts as](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/who-a-click-acts-as/).
+**3. C.** Laia may approve a write-off of lost stock, so request 78 is in order. The button beside other requests is a mistake on the screen, and the server checks each approval anyway (constraint 2). (A) would be right for a request that Laia may not approve. This one belongs to Laia's work. (B) is right when the audit shows a vent that moved on Laia's yes. Then the server's check would have failed too. (D) changes who may move machines because of a mistake on a screen. Only Montse can decide that. *PCPAI-F Domain 6, Authority and approval (6.1 Grant owners, roles and agent clients only the device actions they need). Read:* [The rails](#the-rails)
 
-4. **C.** Write-offs are Imran's decision, with evidence. A is wrong: at risk isn't proven spoiled. B is wrong: the policy names Imran for write-offs. D is wrong: silence never approves. *PCPAI-F Domain 7, Workers over the physical world (7.1 Turn readings into standing duties and events that wake the worker once).* Read: [38.7 One inbox and an approval](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ambient-ai-workers/one-inbox-and-an-approval/).
+**4. B.** The board reports a version that nobody has approved, so requests must wait (constraint 1). Reading stays allowed, and the cellar's record has no gap. (A) is right for a board that can't prove which one it is. This board is known, and only its file is new. (C) uses a file that describes a machine which is no longer there. (D) sounds safe, as 4 is less than 5. But Milica approves the whole file, and the twin doesn't judge which changes are harmless. *PCPAI-F Domain 6, Authority and approval (6.2 Run every command through the policy gate and audit it). Read:* [Step 8, The architecture](../step-08-the-device-describes-itself/README.md#the-architecture)
 
-5. **C.** Self-description should make a new device a new file, not new code. A is wrong: generic tools work for any described measure. B is wrong: the sensor is useful; the code shape is the issue. D is wrong: one server for the company keeps one door. *PCPAI-F Domain 5, Devices as tools (5.2 Design MCP tools for devices that discover, read and request rather than command).* Read: [40.7 The equipment contracts](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ai-workers-from-bricks/the-equipment-contracts/).
+**5. C.** Kegs always go into the cellar, so the message is about the cooler. Version 2 ends at step 4, and Milica should know that before three. (A) was possible with the old cooler. The new one ends at 4, so the gate would only refuse the request. (B) is right when the message fits both places. The delivery makes clear which one is meant. (D) does something that is possible, but not what was asked. The kegs don't go into the hall. *PCPAI-F Domain 5, Devices as tools (5.2 Design MCP tools for devices that discover, read and request rather than command). Read:* [Step 10, Key concepts](../step-10-devices-on-the-mcp-server/README.md#key-concepts)
 
-6. **A.** At a glance: what's happening, what's stopped, what's waiting. B is wrong: history is a click away. C is wrong: policy is for its own page. D is wrong: reasoning distracts from facts. *PCPAI-F Domain 5, Devices as tools (5.4 Show live state and pending approvals in an MCP App with a text answer behind it).* Read: [20.2 When a screen beats text](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/when-a-screen-beats-text/).
+**6. A.** The first 20 kegs stood above 6 degrees from 13:40 to 15:05. That is 85 minutes, and a keg is at risk after 90 (constraint 2). The others had 15 minutes at most. (B) is right when the cooler is repaired a little later, after 15:10. Here five minutes are missing. (C) is right when all of them stood there for 90 minutes. The later kegs came only 15 minutes before the repair. (D) takes the kegs that came in while it was warm. They were there for the shortest time. *PCPAI-F Domain 7, Workers over the physical world (7.1 Turn readings into standing duties and events that wake the worker once). Read:* [Key concepts](#key-concepts)
 
-7. **D.** Cross-company calls are refused without revealing anything. A is wrong: a valid token for Sunrise is not a token for Crescent. B is wrong: nothing crosses companies. C is wrong: the error must not leak the other request. *PCPAI-F Domain 6, Authority and approval (6.4 Keep every company's devices, readings and commands apart).* Read: [18.13 Proving the sign-in keeps companies apart](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/proving-the-sign-in-keeps-companies-apart/).
+**7. A.** The owner asks for one fact, and one sentence gives it. Nothing here has to be watched, compared or worked through. (B) is right for an owner who looks at many things and acts on them. This one has never asked for more. (C) shows the same fact in a slower way, and leaves out since when and by whom. (D) sends the owner away from the chat for something that fits into one line. *PCPAI-F Domain 5, Devices as tools (5.4 Show live state and pending approvals in an MCP App with a text answer behind it). Read:* [20.2 When a screen beats text](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/when-a-screen-beats-text/)
 
-8. **C.** Payloads cost context and speed; keep them small. A is wrong: Apps can hold many sites. B is wrong: size doesn't stop injection. D is wrong: there's no per-kilobyte charge. *PCPAI-F Domain 5, Devices as tools (5.4 Show live state and pending approvals in an MCP App with a text answer behind it).* Read: [20.3 How an MCP App works](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/how-an-mcp-app-works/).
+**8. B.** Four values an hour make 4 x 3 x 96 = 1,152. All curves are there at once, and a damp hour still shows. (A) is the usual way to keep an App small. This manager needs all the curves first, every day. (C) shows finer curves, but it makes 3,456 values, and that is too many. (D) still sends 4,320 values, and the manager can't compare the sites side by side. *PCPAI-F Domain 5, Devices as tools (5.4 Show live state and pending approvals in an MCP App with a text answer behind it). Read:* [The architecture](#the-architecture)
 
-9. **D.** A person approves what a device says about itself. A is wrong: a device can't approve itself. B is wrong: a schema check isn't a person's approval. C is wrong: valid isn't approved. *PCPAI-F Domain 6, Authority and approval (6.2 Run every command through the policy gate and audit it).* Read: [40.7 The equipment contracts](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ai-workers-from-bricks/the-equipment-contracts/).
+**9. B.** The gate does what the owner wants. Only the screen offers helpers something that they can't have. (A) ends the refusals by giving a right away. The owner gave helpers less on purpose. (C) does something other than what the person asked for, and the audit would no longer show the real wish. (D) is right when nobody may go past 45. Shift leads need up to 60. *PCPAI-F Domain 6, Authority and approval (6.2 Run every command through the policy gate and audit it). Read:* [Step 11, The architecture](../step-11-owners-agents-and-the-gate/README.md#the-architecture)
 
-10. **A.** The binding protects her from approving a store that changed. B is wrong: her screen was stale; the binding catches it. C is wrong: a warning doesn't undo a stale approval. D is wrong: waiting for an old state is queuing. *PCPAI-F Domain 6, Authority and approval (6.3 Bind each approval to the device, the command and the twin revision, with a safe default on timeout).* Read: [34.6 Approval at two levels](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/approval-at-two-levels/).
+**10. A.** 16:20 on the phone is 14:20 UTC, so ten minutes are left. The revision is still the one that Kasun saw. (B) changes something that Kasun didn't approve. The command can go out at once, so it needs no more time. (C) compares two clocks as if they were one. In UTC, the yes came before the end. (D) is the rule for clearing a stop without a signature. An approval can come from anywhere. *PCPAI-F Domain 6, Authority and approval (6.3 Bind each approval to the device, the command and the twin revision, with a safe default on timeout). Read:* [Step 12, Key concepts](../step-12-a-person-approves-what-matters/README.md#key-concepts)
 
-11. **B.** Capability plus place keeps sites apart and tools generic. A is wrong: they are separate devices. C is wrong: both sites are Sunrise's. D is wrong: one tool covers both. *PCPAI-F Domain 5, Devices as tools (5.2 Design MCP tools for devices that discover, read and request rather than command).* Read: [40.7 The equipment contracts](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ai-workers-from-bricks/the-equipment-contracts/).
+**11. A.** The page is the same for everyone and holds nothing about a shop. A summary holds one shop's readings and requests. (B) shares the one part that belongs to a single shop, and loads the harmless part anew each time. (C) is right when the page itself holds a shop's names or numbers. This page is empty until the tool fills it. (D) would give one shop the readings of another, because many sites have the same name. *PCPAI-F Domain 6, Authority and approval (6.4 Keep every company's devices, readings and commands apart). Read:* [Acceptance: tests and evals](#acceptance-tests-and-evals)
 
-12. **A.** One door, one gate, however the call arrives. B is wrong: a click still goes through the gate. C is wrong: the host carries calls; the server checks. D is wrong: the checks are the same. *PCPAI-F Domain 6, Authority and approval (6.2 Run every command through the policy gate and audit it).* Read: [20.4 Who a click acts as](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/who-a-click-acts-as/).
+**12. B.** The model searched well, but the three answers are the same, so it had to guess. With the spot in each file, a search can tell the fans apart, and no code changes. (A) works until somebody moves a fan. Then the prompt is wrong, and nobody has approved what it says. (C) is right when the model searches without a place. The trace shows that it gave one. (D) also tells them apart, but each new fan would then need new code. *PCPAI-F Domain 5, Devices as tools (5.2 Design MCP tools for devices that discover, read and request rather than command). Read:* [Step 8, Key concepts](../step-08-the-device-describes-itself/README.md#key-concepts)
 
 </details>
 

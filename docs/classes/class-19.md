@@ -156,7 +156,7 @@ Go through each step's **Evidence to commit**, **Acceptance: tests and evals** a
 
 ### 3. Practice questions
 
-Answer each on your own first, in about two minutes, then check it, from the end of the step's README or with the practice-questions skill, which shows one question at a time and marks it from the key. Put its `Practice:` and `Missed:` lines in `NOTES.md`, and read the lesson each miss names.
+Answer each one on your own first, in about two minutes, on [step 19's own page](https://panaversity.github.io/learn-physical-ai/practice/step-19.html). A case stays on the screen beside its questions, and after each answer you see the reasons. At the end, the page gives you the `Practice:` and `Missed:` lines for your `NOTES.md`. Read the section or the lesson each miss names. Or practise with the practice-questions skill, which gives you the same lines, and Claude also answers your questions:
 
 ```text
 Use the practice-questions skill for step 19.

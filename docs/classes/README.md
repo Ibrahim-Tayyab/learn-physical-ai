@@ -9,7 +9,7 @@
 1. **Before class, read.** Each workspace starts with **Before class: read in the book**. Class time goes on building, not reading.
 2. **In class, decide first, then build.** With every AI app closed, write the step's design call in the Decisions table of its `NOTES.md` and commit it. Then work down the instructions in the Code tab, pasting each prompt and questioning the answer. Claude runs the commands; you approve each one.
 3. **Before you leave, check and commit.** Ask the work-checker skill to check the step, read the whole diff and commit and push in GitHub Desktop. Stop anything still running.
-4. **At home, follow "Home work after class N"** at the bottom of the workspace: the rest of the instructions, the evidence, the practice questions, `NOTES.md` and your reflection, then tag the step `step-NN-done` and push.
+4. **At home, follow "Home work after class N"** at the bottom of the workspace: the rest of the instructions, the evidence, the practice questions (each step has [its own page](https://panaversity.github.io/learn-physical-ai/practice/)), `NOTES.md` and your reflection, then tag the step `step-NN-done` and push.
 
 ## The classes
 
@@ -53,7 +53,7 @@ The [semester timetable](../semester-edition.md) gives the paces (two semesters,
 ## Your two skills
 
 - The [work-checker](../work-checker.md) checks a step before you commit it. It never fixes, commits, deploys or flashes a board.
-- The [practice-questions](../practice-questions.md) skill asks a step's questions one at a time, and runs step 32's Mock A and Mock B only as timed 120-minute sittings.
+- The [practice-questions](../practice-questions.md) skill asks a step's questions one at a time, and runs step 32's Mock A and Mock B only as timed 120-minute sittings. The questions and the mocks also have their own pages, which need no AI.
 
 ---
 

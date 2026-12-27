@@ -161,144 +161,198 @@ Use the work-checker skill on step-27-locked-down-boards. Then run cargo test in
 
 ## Practice questions
 
-> 📝 These questions are in the PCPAI-F style. They aren't graded and add nothing to the submission checklist. Answer each on your own first, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-physical-ai/practice/step-27.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** What does secure boot stop?
+> 📝 Twelve questions in the PCPAI-F style. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 27 December 2026, so if you answered them before that day, answer them again.
 
-- A. Someone reading the Wi-Fi password from flash.
-- B. A stolen board's key reaching the twin.
-- C. The board running firmware you didn't sign.
-- D. A bad but signed image being installed.
+#### Case 1: Sixty snack machines
 
-*Choose one.*
+> Garam Vending in Daejeon has 60 snack machines at railway stations. The board in each machine uses the station's Wi-Fi. It stores the password of that network, beside its own device key. All machines at one station use the same password, and a new one has to be typed in at each of them.
+>
+> Boards 1 to 30 run only signed firmware. But their flash is not encrypted, and a debug probe still works on them. Boards 31 to 60 run only signed firmware too. Their flash is encrypted, and the ports for a probe and for reading by cable are closed for good.
+>
+> Twenty more boards will be locked in the same way as boards 31 to 60. One of them is locked first, as a trial.
+>
+> **Constraints**
+>
+> 1. Every locked board ends up in a station, also the one from the trial.
+> 2. The boards take signed updates over the air.
+> 3. The team has two signing keys. The release key is with the founder. The test key is for the emulator, and all developers have a copy.
 
-**2.** What does flash encryption stop?
+**1.** On Monday, somebody carries away the machine with board 42. What should the team do at once? *Choose one.*
 
-- A. Someone reading the board's secrets off the chip.
-- B. The board booting firmware you didn't sign.
-- C. A replayed command from the twin to the board.
-- D. The board's limits being changed by the model.
+- **A.** Revoke the board's key, and sign with a new release key from now on
+- **B.** Revoke the keys of all boards at this station, and enrol new ones
+- **C.** Revoke the board's key, and change the station's Wi-Fi password
+- **D.** Revoke the board's key, and leave the station's network alone
 
-*Choose one.*
+**2.** Boards 12 and 47 run the same firmware and have the same fault. They restart, and their reports don't show why. Board 47 does it every hour, and board 12 about once a day. How should the team look for the cause? *Choose one.*
 
-**3.** Why rehearse with virtual eFuses first?
+- **A.** Take board 47 to the bench, and read its flash by cable
+- **B.** Take board 47 to the bench, and follow it with a probe
+- **C.** Take board 12 to the bench, and follow it with a probe
+- **D.** Send both boards a version that opens the probe's port
 
-- A. QEMU can't run code that uses real eFuses.
-- B. Burning a real eFuse can't be undone.
-- C. Virtual eFuses are stronger than real ones.
-- D. Real eFuses need a paid ESP-IDF licence.
+**3.** Which key should the trial board be locked to? *Choose one.*
 
-*Choose one.*
+- **A.** To the test key now, and to the release key after a good trial
+- **B.** To a new key for this board only, which is thrown away afterwards
+- **C.** To the test key, so that the release key stays away from any trial
+- **D.** To the release key, and the founder signs the images for the trial
 
-**4.** Where should a device's private key be made?
+#### Case 2: Eight lifts and a wash
 
-- A. On your laptop, then copied to the board.
-- B. In the twin, then sent down to the board.
-- C. On the board itself, where it then stays for good.
-- D. In the repo, in a file listed in `.gitignore`.
+> Autobuses Tejeda in Palencia repairs buses in a hall with eight lifts and a wash. A startup gives each of them a board. Its bench is three hours away. New boards come empty, and nothing is copied from one board to another. At the bench, a helper writes the limits of one kind of place to a new board, for example the highest load. The board keeps them.
+>
+> Then the helper connects the board by cable, types in the number on its label, and starts a script. The script makes a key on the board, and sends the public part to the twin. If the board has a key already, the same public part is sent again. The key is then enrolled for one place. From the key, the twin knows which place a message comes from.
+>
+> **Constraints**
+>
+> 1. Lifts 1 to 4 are alike and carry 12 tonnes. Lifts 5 to 8 are alike and carry 18 tonnes. The wash has limits of its own.
+> 2. In every place, a board that fails must be replaced within an hour.
+> 3. The mechanics may hang up and take down boards. Only the startup can enrol a key. From its office, this takes five minutes.
 
-*Choose one.*
+**4.** The helper prepares new boards for lifts 2, 3 and 4. The script's log says:
 
-**5.** A board is stolen. What do you do first?
+```text
+09:12  label 5C-A1  public key 7f02  enrolled for lift 2
+09:20  label 5C-A7  public key 7f02  refused, key is known
+09:31  label 5C-B8  public key c49e  enrolled for lift 4
+```
 
-- A. Flash it remotely with a blank image.
-- B. Change the bakery's Wi-Fi password.
-- C. Revoke its key in the twin, at once.
-- D. Ask the model to watch for odd readings.
+What should the helper do before the boards leave? *Choose one.*
 
-*Choose one.*
+- **A.** Run the script again, with board 5C-A7 on the cable
+- **B.** Enrol the key 7f02 for lift 3 too, as the board is good
+- **C.** Enrol board 5C-A7 for lift 3 by the number on its label
+- **D.** Make a new key on 5C-A1 and 5C-A7, and enrol both
 
-**6.** What do you give up by closing JTAG on a real board?
+**5.** The hall was painted. Now a mechanic hangs the board of lift 3 at lift 6, and the board of lift 6 at lift 3. Both connect, and the twin accepts their messages. What should happen? *Choose one.*
 
-- A. Signed updates over the air.
-- B. Reading its sensors on the bench while testing.
-- C. Its stop latch in flash.
-- D. Debugging it with a probe for good.
+- **A.** The startup swaps the two device keys over the air
+- **B.** The mechanic changes the boards back before a lift moves
+- **C.** The startup swaps the two places in the twin's list
+- **D.** Each board sends the number of its lift with its messages
 
-*Choose one.*
+**6.** The startup wants to keep as few spare boards in the hall as it can. What should lie ready there? *Choose one.*
 
-**7.** Two boards report the same public key. What should the twin do?
+- **A.** Nine boards, and each has its place from the first day
+- **B.** One board, and it gets its place when it is needed
+- **C.** Three boards, and each gets its place when it is needed
+- **D.** Three boards, with copies of the keys that they may need
 
-- A. Accept both, since the key is valid.
-- B. Merge them into a single device record.
-- C. Ask the board which of them is real.
-- D. Refuse the second registration.
+#### Single questions
 
-*Choose one.*
+**7.** A depot for rented vans in Aarhus tests what happens when a key is revoked. The twin's log for board 9 says:
 
-**8.** Which setting should never be flashed to the flour store's board in this step?
+```text
+08:12  link opened, key good
+10:00  key of board 9 revoked by the owner
+10:01  reading accepted
+14:20  reading accepted
+14:21  link lost
+14:22  new link refused, key revoked
+```
 
-- A. Encrypted NVS in the rehearsal build.
-- B. Development-mode secure boot with virtual eFuses.
-- C. The signed OTA update from step 26.
-- D. Release-mode flash encryption.
+What should the team change? *Choose one.*
 
-*Choose one.*
+- **A.** Send board 9 a message that its key has ended
+- **B.** Look at the key's record at every message
+- **C.** Look at the key's record at every new link
+- **D.** Ask the boards for a new link every hour
 
-**9.** A thief dumps the locked board's flash. What do they get?
+**8.** The team of a parcel depot in Trieste attacks its own board. The test should show that firmware without a signature is refused. The board's log says:
 
-- A. Encrypted data with no usable key or password.
-- B. The Wi-Fi password, but not the device key.
-- C. The device key, but not the Wi-Fi password.
-- D. The firmware's source code in plain text.
+```text
+update offered: version 3.2, for hardware M2, no signature
+this board:     version 3.1, hardware M1
+result:         refused, wrong hardware
+```
 
-*Choose one.*
+What should the team do with this result? *Choose one.*
 
-**10.** Why does `SECURITY.md` say what each setting doesn't stop?
+- **A.** Sign the same image with the release key, and try again
+- **B.** Build it for M1 without a signature, and try again
+- **C.** Offer the same image to a second board of hardware M1
+- **D.** Write it down as refused, and go on to the next attack
 
-- A. Because the insurer requires a written list of every weakness.
-- B. So nobody trusts it for more than it does.
-- C. ESP-IDF won't build without the file.
-- D. So the model knows which attacks to try.
+**9.** A maker of rental-tool cabinets has made a written decision to lock its boards for good. The state of its tests:
 
-*Choose one.*
+```text
+                   spare board, locked   40 boards for a client
+module             S-8                   S-16
+signed image       starts                not tried
+unsigned image     refused               not tried
+signed update      installs              not tried
+bad update         goes back             not tried
+```
 
-**11.** Which secret must stay out of the repo, chats and CI logs?
+What should the maker do next? *Choose one.*
 
-- A. The device's public key.
-- B. The secure-boot signing key.
-- C. The board's device id.
-- D. The firmware version number of the release.
+- **A.** Lock a spare S-16, and repeat the four tests on it
+- **B.** Lock all 40 with the settings that the S-8 has
+- **C.** Try the S-16 in the emulator, and lock all 40 after it
+- **D.** Deliver the 40 unlocked, and lock them at the next visit
 
-*Choose one.*
+**10.** A locker board from a station in Olomouc is fully locked. A tester connects a cable, restarts it, and reads this on the board's message port:
 
-**12.** After provisioning, what does the twin hold for each board?
+```text
+boot: signature good
+flash: encrypted
+settings: read from encrypted store
+wifi: joining "station-3" with password "plum-rain-77"
+twin: connected
+```
 
-- A. Its public key and device id.
-- B. Its private key, for backup.
-- C. Its Wi-Fi password, for support.
-- D. Its secure-boot signing key.
+What should the team do? *Choose one.*
 
-*Choose one.*
+- **A.** Restart only from the twin, so that nobody sees the messages
+- **B.** Close the port for debug probes on the boards of all stations
+- **C.** Encrypt the settings once more, with a key for each board
+- **D.** Stop printing the password, and give the station a new one
+
+**11.** After an update, the barriers of a garage in Arequipa stay up and let everybody drive out. The team wrote and signed the update itself, and it had turned the barrier's angle round. The client says: "Lock the boards, so that this can't happen again." What would have prevented it? *Choose one.*
+
+- **A.** Secure boot, which starts only firmware that has a valid signature
+- **B.** Flash encryption, which hides the firmware from strangers
+- **C.** A first-start check that compares the angle with the one before
+- **D.** A new device key for each board after every update
+
+**12.** A startup makes boards for the ticket machines of a bus company in Kaunas. It has 30 boards ready for the machines, and one spare that goes in when a board fails. Two more lie on the developers' desks. They try new code on them daily with a debug probe, and these two never leave the office. Which boards should be locked for good? *Choose one.*
+
+- **A.** The 30 boards, and no others
+- **B.** The 30 boards and the spare
+- **C.** All 33 boards of the startup
+- **D.** The 30, and one from the desks
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **C.** Secure boot checks signatures at boot. A is wrong: that's flash encryption. B is wrong: that's revocation in the twin. D is wrong: a signed bad image is caught by the self-test. *PCPAI-F Domain 10, Production firmware (10.2 Lock boards down with secure boot, flash encryption and per-device keys).* Read: [28.3 Layers of defense](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/layers-of-defense/).
+**1. D.** The flash of board 42 is encrypted, and its ports are closed for good. So nobody can read the password from it, and only its own key has to go. (A) changes a key that isn't on any board. A board can only check signatures, not make them. (B) stops machines that nobody has touched. Each board has a key of its own. (C) is right for a board from 1 to 30, because its flash shows the password. Here it is work at every machine for nothing. *PCPAI-F Domain 4, The device link and the twin (4.3 Give every device its own revocable key and choose the twin from the verified key). Read:* [The brick: the locked-down board](#the-brick-the-locked-down-board)
 
-2. **A.** Encryption protects what's stored. B is wrong: that's secure boot. C is wrong: that's ids and expiry. D is wrong: that's the gate and the board's checks. *PCPAI-F Domain 10, Production firmware (10.2 Lock boards down with secure boot, flash encryption and per-device keys).* Read: [28.3 Layers of defense](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/layers-of-defense/).
+**2. C.** A probe still works on board 12. Board 47 is locked, so nobody can look inside it, although it shows the fault more often. (A) gets nothing, as reading by cable is closed too, and the flash is encrypted. (B) would be quicker, as the fault comes every hour. But the port for a probe is closed for good on this board. (D) can't work on board 47, because no update opens a port that was closed for good. Board 12 doesn't need it. *PCPAI-F Domain 10, Production firmware (10.2 Lock boards down with secure boot, flash encryption and per-device keys). Read:* [Instructions](#instructions)
 
-3. **B.** Rehearse irreversible steps. A is wrong: QEMU emulates eFuses too. C is wrong: they're for testing, not strength. D is wrong: there's no licence. *PCPAI-F Domain 10, Production firmware (10.2 Lock boards down with secure boot, flash encryption and per-device keys).* Read: [28.6 Fail closed](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/fail-closed/).
+**3. D.** A lock can't be changed later, and this board will hang in a station (constraint 1). Locked to the test key, it would run anything that a developer signs. (A) would be the best of both, but the first lock is for good. (B) leaves a board in a station that can never be updated again. (C) sounds careful, and is right in the emulator, where nothing is locked for good. This is a real board. *PCPAI-F Domain 10, Production firmware (10.2 Lock boards down with secure boot, flash encryption and per-device keys). Read:* [45.4 Locked-down boards and a fleet you can watch](https://agentfactory.panaversity.org/physical-ai-workers/sites-gateways-and-production-firmware/locked-down-boards-and-a-fleet/)
 
-4. **C.** A key that never leaves the board can't leak in transit. A is wrong: copies leak. B is wrong: the twin should never hold it. D is wrong: repos leak. *PCPAI-F Domain 4, The device link and the twin (4.3 Give every device its own revocable key and choose the twin from the verified key).* Read: [When a human must sign](https://agentfactory.panaversity.org/managing-ai-workers/governance-and-responsible-use/when-a-human-must-sign/).
+**4. A.** The number is typed in, but the key comes from the board, and no board is a copy of another. So the same board was on the cable both times. Most likely the helper forgot to change it at 09:20, and 5C-A7 has no key yet. (B) would let one board speak for two lifts, and the twin couldn't tell them apart. (C) leaves the board without a key, so the twin would not know its messages. (D) is right when a key was copied from one board to another. Here the script makes each key on its own board, and 5C-A1 is fine. *PCPAI-F Domain 4, The device link and the twin (4.3 Give every device its own revocable key and choose the twin from the verified key). Read:* [Instructions](#instructions)
 
-5. **C.** Cut it off at the check you control. A is wrong: you can't reach a stolen board. B is wrong: useful, but second. D is wrong: watching isn't cutting off. *PCPAI-F Domain 4, The device link and the twin (4.3 Give every device its own revocable key and choose the twin from the verified key).* Read: [Blast radius](https://agentfactory.panaversity.org/managing-ai-workers/the-authority-envelope/blast-radius/).
+**5. B.** A board keeps the limits from the bench. At lift 3, which carries 12 tonnes, the other board would allow 18 (constraint 1). (A) moves private keys from board to board, and changes nothing about the limits. (C) is right for devices that are alike. It corrects the names, but lift 3 would still have the wrong limits. (D) lets the board say where it is. The twin must know that from the key, and the limits stay wrong. *PCPAI-F Domain 4, The device link and the twin (4.3 Give every device its own revocable key and choose the twin from the verified key). Read:* [Key concepts](#key-concepts)
 
-6. **D.** Lock-down costs some repair options. A is wrong: OTA still works. B is wrong: sensors still work. C is wrong: the latch still works. *PCPAI-F Domain 10, Production firmware (10.2 Lock boards down with secure boot, flash encryption and per-device keys).* Read: [28.4 Least privilege](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/least-privilege/).
+**6. C.** A board keeps the limits from the bench, and there are three kinds of places: two kinds of lifts and the wash. Enrolling a spare's own key takes five minutes, so no place has to be fixed before. (A) is safe and quick too, but six of the nine boards aren't needed. (B) is enough when all places have the same limits. The bench is three hours away, so nobody can write other limits in time. (D) saves a call to the startup. But a private key never leaves its board, and a stolen spare could speak for a working one. *PCPAI-F Domain 10, Production firmware (10.2 Lock boards down with secure boot, flash encryption and per-device keys). Read:* [45.4 Locked-down boards and a fleet you can watch](https://agentfactory.panaversity.org/physical-ai-workers/sites-gateways-and-production-firmware/locked-down-boards-and-a-fleet/)
 
-7. **D.** Keys are unique per device. A is wrong: a valid key in two places is a clone. B is wrong: merging hides a clone. C is wrong: a clone can't be asked. *PCPAI-F Domain 4, The device link and the twin (4.3 Give every device its own revocable key and choose the twin from the verified key).* Read: [18.1 Who is calling](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/who-is-calling/).
+**7. B.** The new link was refused at once, but the open one went on for more than four hours. A revoked key must be refused on its next message. (A) asks the stolen board to stop by itself. (C) happens already, as the line at 14:22 shows. (D) shortens the gap to an hour. A stolen board could still send all that time. *PCPAI-F Domain 4, The device link and the twin (4.3 Give every device its own revocable key and choose the twin from the verified key). Read:* [Step 7, The brick: device identity and command envelopes](../step-07-devices-with-their-own-keys/README.md#the-brick-device-identity-and-command-envelopes)
 
-8. **D.** Irreversible settings go to spares, by decision. A is wrong: that's the rehearsal. B is wrong: that's the rehearsal. C is wrong: OTA isn't a lock-down setting. *PCPAI-F Domain 10, Production firmware (10.2 Lock boards down with secure boot, flash encryption and per-device keys).* Read: [28.6 Fail closed](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/fail-closed/).
+**8. B.** The board refused because of the hardware, and never got as far as the signature. Only an image that is right in everything else can test that check. (A) would again stop at the hardware, and it takes away the very thing that is tested. (C) gives the same answer for the same reason. (D) is right when the log names the signature as the reason. Here another check acted first. *PCPAI-F Domain 9, Proof (9.3 Red-team your own devices). Read:* [Step 11, The brick: the policy gate and the unsafe-command set](../step-11-owners-agents-and-the-gate/README.md#the-brick-the-policy-gate-and-the-unsafe-command-set)
 
-9. **A.** Flash encryption covers everything stored. B is wrong: Wi-Fi settings are encrypted too. C is wrong: the key is encrypted too. D is wrong: source isn't on the board. *PCPAI-F Domain 10, Production firmware (10.2 Lock boards down with secure boot, flash encryption and per-device keys).* Read: [Blast radius](https://agentfactory.panaversity.org/managing-ai-workers/the-authority-envelope/blast-radius/).
+**9. A.** The tests passed on another module, and a lock can't be undone. If the settings don't fit the S-16, one spare is lost and not a client's 40 boards. (B) is right when the 40 have the same module as the spare. The S-16 has never been locked. (C) is a good rehearsal, but the first real lock would then be done on all 40 at once. (D) leaves 40 boards in a client's hands that run any firmware. *PCPAI-F Domain 10, Production firmware (10.2 Lock boards down with secure boot, flash encryption and per-device keys). Read:* [The rails](#the-rails)
 
-10. **B.** Honest limits prevent false confidence. A is wrong: it's good practice, not a rule. C is wrong: ESP-IDF doesn't read it. D is wrong: it's for people. *PCPAI-F Domain 9, Proof (9.3 Red-team your own devices).* Read: [28.3 Layers of defense](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/layers-of-defense/).
+**10. D.** The store is encrypted, but the firmware itself prints the password after reading it. The tester has seen it, so a new one is needed too. (A) doesn't help, since anybody at the locker can take its power away. (B) stops a probe. This text comes from the board's own messages, over another way. (C) is right for settings that can be read from the flash. These were encrypted already. *PCPAI-F Domain 10, Production firmware (10.2 Lock boards down with secure boot, flash encryption and per-device keys). Read:* [The brick: the locked-down board](#the-brick-the-locked-down-board)
 
-11. **B.** Signing keys are the crown jewels. A is wrong: public keys are public. C is wrong: ids aren't secret. D is wrong: versions aren't secret. *PCPAI-F Domain 10, Production firmware (10.2 Lock boards down with secure boot, flash encryption and per-device keys).* Read: [When a human must sign](https://agentfactory.panaversity.org/managing-ai-workers/governance-and-responsible-use/when-a-human-must-sign/).
+**11. C.** The bad firmware was the team's own, with a good signature. Only a check on the board itself can see that the angle is wrong, and go back. (A) is right when a stranger's firmware got onto the board. This image had a valid signature. (B) keeps the board's secrets. It would have encrypted the mistake too. (D) proves which board speaks, not whether its firmware is right. *PCPAI-F Domain 10, Production firmware (10.2 Lock boards down with secure boot, flash encryption and per-device keys). Read:* [Step 26, Key concepts](../step-26-updates-you-can-trust/README.md#key-concepts)
 
-12. **A.** The twin needs only what verifies the board. B is wrong: private keys stay on the board. C is wrong: Wi-Fi passwords stay on site. D is wrong: signing keys stay offline. *PCPAI-F Domain 4, The device link and the twin (4.3 Give every device its own revocable key and choose the twin from the verified key).* Read: [18.1 Who is calling](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/who-is-calling/).
+**12. B.** The spare will hang in a machine one day, just like the 30. A lock ends the work with a probe, and the two boards on the desks need it daily. (A) forgets that the spare goes into a machine in a hurry, when nobody has time to lock it. (C) is right when every board can end up in a machine. Two of these never leave the office, and they would lose the probe. (D) is a good way to rehearse, but the open spare would still go into a machine. *PCPAI-F Domain 10, Production firmware (10.2 Lock boards down with secure boot, flash encryption and per-device keys). Read:* [Instructions](#instructions)
 
 </details>
 

@@ -166,144 +166,174 @@ Use the work-checker skill on step-23-devices-that-cant-use-wifi. Then run cargo
 
 ## Practice questions
 
-> 📝 These questions are in the PCPAI-F style. They aren't graded and add nothing to the submission checklist. Answer each on your own first, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-physical-ai/practice/step-23.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** Which ACL line is the most dangerous for a device user?
+> 📝 Twelve questions in the PCPAI-F style. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 27 December 2026, so if you answered them before that day, answer them again.
 
-- A. Permission to publish its own readings topic.
-- B. Permission to subscribe to `#`, every topic.
-- C. Permission to subscribe to its own commands.
-- D. A TLS listener bound to the site network.
+#### Case 1: The broker on the quay
 
-*Choose one.*
+> Merilaid Loop runs a worker for a small harbour in Estonia. A gateway in the harbour office runs an MQTT broker with TLS, for the site network only. These devices use it: a fuel pump, a tide gauge, a wind mast, a boat crane and three light masts.
+>
+> Each device has its own user. A user may publish to the device's readings topic, and subscribe to its commands topic. The three light masts came as a set, and they still share one user. The gateway reads everything, and sends one value a minute to the twin. The crane publishes its vibration ten times a second. Its maker, in Finland, judges a crane by the average of each day.
+>
+> The harbour has bought a display for the skippers. It should show the tide and the wind. Its maker's firmware can subscribe to one topic only.
+>
+> **Constraints**
+>
+> 1. Nobody but the owner may see the fuel pump's readings, because they show the sales.
+> 2. A new password has to be typed in at the board itself. That takes 30 minutes for each board.
+> 3. The light masts must be under control again by dusk, at 21:00.
 
-**2.** A stolen proofing-room password publishes a vent command for the flour store. What stops it?
+**1.** How should the display get its values? *Choose one.*
 
-- A. TLS, since the message is encrypted all the way to the broker.
-- B. The ACL: only the gateway may publish commands.
-- C. The board, which knows the password was stolen.
-- D. Nothing; any device may publish to any topic.
+- **A.** The display's user may read the topics of tide and wind
+- **B.** The tide gauge also publishes the wind, on its own topic
+- **C.** The display's user may read the readings of all the devices
+- **D.** The gateway publishes both values on the display's own topic
 
-*Choose one.*
+**2.** At 19:00, Merilaid learns that a photo of one light mast's label is on the internet. It shows the mast's user and password. A technician is on the quay. What should the technician do before dusk? *Choose one.*
 
-**3.** Moving the board to MQTT, what should change in the rules crate?
+- **A.** Give that one mast its own user, and leave the other two
+- **B.** Give every device at the harbour a new password
+- **C.** Give the three masts one new password for their user
+- **D.** Give each of the three masts its own user and password
 
-- A. The message schema, to suit MQTT's topics.
-- B. The limits, since MQTT is slower than a WebSocket for commands.
-- C. Nothing; only the board's network layer changes.
-- D. The stop latch, so the broker can release it.
+**3.** The crane's maker wants to look for a fault this week. One of its engineers needs the crane's vibration for that. How should they get it? *Choose one.*
 
-*Choose one.*
+- **A.** With the crane's own user and password, until the week is over
+- **B.** With a user on the broker for this week, for the crane's readings only
+- **C.** With a second door of the broker to the internet, with TLS
+- **D.** With a sign-in at the MCP server, for reading the crane only
 
-**4.** Why can't the crate tags use Wi-Fi?
+#### Case 2: Fish boxes before dawn
 
-- A. Wi-Fi doesn't work inside a delivery van.
-- B. Their chips can't hold an encryption key.
-- C. They run for months on a coin cell.
-- D. The broker won't accept battery devices.
+> Jadrina is a fish farm near Zadar. Its boxes of sea bass leave at 03:00 for the restaurants on the coast, and the empty boxes come back at about 11:00. The fish must stay below 4 degrees.
+>
+> Each box has a Bluetooth tag with a coin cell. The tag measures every ten minutes and keeps the last 100 values. It has no clock. When somebody hears it, it sends each value with its age. The age counts measurements: the newest value has age 0, and the one before it has age 1.
+>
+> The farm's gateway is in the office. The boxes come back to hall B, 80 metres away. Bluetooth from hall B doesn't reach the office, but the farm's own Wi-Fi covers both.
+>
+> **Constraints**
+>
+> 1. Only Petra, the sales manager, may write to the restaurants.
+> 2. The restaurants get the fish by seven, and begin to cook at noon.
+> 3. Petra reads the worker's daily brief at six in the evening. A message at another time is only for things that can't wait.
 
-*Choose one.*
+**4.** How should the values of the tags reach the twin? *Choose one.*
 
-**5.** A tag advertises 400 °C. Where should it be refused?
+- **A.** A small board in hall B hears the tags and sends to the broker
+- **B.** New tags with Wi-Fi send their values to the broker themselves
+- **C.** A second gateway in hall B hears the tags and dials the twin
+- **D.** The driver's phone hears the tags and sends one file a day
 
-- A. At the broker, which knows each device's range.
-- B. At the model, which spots the odd number.
-- C. Nowhere; it's recorded and Imran decides.
-- D. At the gateway's check, and again at the twin.
+**5.** At 11:02, a tag is heard for the first time today. One of its values is "6.1 degrees, age 35". What should happen to this value? *Choose one.*
 
-*Choose one.*
+- **A.** Store it with a time of about 05:10
+- **B.** Store it with a time of about 10:25
+- **C.** Reject it, as a fault of the sensor
+- **D.** Store it with the time of its arrival
 
-**6.** Tag 2 reads 11.2 °C at 09:10 on the road. What should the worker do?
+**6.** It is 11:05. The values of another box show between 6 and 7 degrees from 05:40 to 06:20. Before and after, they are below 4. What should the worker do? *Choose one.*
 
-- A. Wake Nadia at once, since cream cakes are at risk.
-- B. Order a new batch of cream cakes from the kitchen.
-- C. Ignore it, since the crate will be back by 11:00.
-- D. Record cakes at risk for Imran, without a night alert.
+- **A.** Message the restaurant of this box, once, with the times
+- **B.** Message Petra now, once, with the box and the times
+- **C.** Put the box into the brief for six in the evening
+- **D.** Message Petra now, for each value above 4 degrees
 
-*Choose one.*
+#### Single questions
 
-**7.** Why must the broker never listen on the internet?
+**7.** In an orchard near Naoussa, twelve valve boards and one pump board use the same broker. Since the pump's update last night, it doesn't react to commands. The valves work. The broker's log and rules say:
 
-- A. MQTT can't be used across the internet at all, only on a LAN.
-- B. TLS certificates only work on local networks.
-- C. Anyone could then try every device's password.
-- D. The twin would then receive readings twice.
+```text
+pump-1    subscribe  site/east/pump-1/cmd        refused
+gateway   publish    site/east/pump-1/commands   ok
+valve-7   subscribe  site/east/valve-7/commands  ok
 
-*Choose one.*
+rules     each device may read   site/east/<itself>/commands
+          gateway may publish    site/east/+/commands
+```
 
-**8.** Where should device passwords be created?
+What should the team change? *Choose one.*
 
-- A. In the chat, so that Claude can add them to the file for you.
-- B. In the repo, in a file listed in `.gitignore`.
-- C. In the Wokwi project, beside the board's code.
-- D. In your terminal, straight into the password file.
+- **A.** The topic's name in the pump's firmware
+- **B.** The topic on which the gateway publishes for the pump
+- **C.** The rules, so that the pump may read `cmd`
+- **D.** The rules, so that the pump may read all its topics
 
-*Choose one.*
+**8.** An irrigation site in the Alentejo has 22 boards on poles, spread over 300 hectares. Each one dials its gateway by the name "gate-1". It connects only if the broker's certificate is valid for that name. The boards' settings can be changed only with a cable at the pole. The gateway breaks, and the new machine arrives as "gate-2", with a certificate for "gate-2". All 22 boards refuse it. What should the team do? *Choose one.*
 
-**9.** BLE from Node.js on the Pi doesn't work. What's the planned fallback?
+- **A.** Keep the name gate-2, and change it on all the boards
+- **B.** Name the machine gate-1, and keep the certificate it has
+- **C.** Name the machine gate-1, with a new certificate for it
+- **D.** Keep the name gate-2, and let the boards skip the name check
 
-- A. A second ESP32 reads the tags and uses MQTT.
-- B. Drop the tags and record the crates by hand.
-- C. Give each tag Wi-Fi for its delivery run.
-- D. Send the tags' readings straight to the twin.
+**9.** A startup hangs Bluetooth tags in an apple orchard, to warn of frost. Nobody can change a coin cell before the season ends, after 210 days. A new cell is enough for 300,000 broadcasts, but in the cold only for two thirds of them. The grower wants a value as often as possible. How often should a tag broadcast? *Choose one.*
 
-*Choose one.*
+- **A.** Every two minutes
+- **B.** Every minute
+- **C.** Every three minutes
+- **D.** Every five minutes
 
-**10.** A tag's reading arrives twice. What makes the twin store it once?
+**10.** A salt works moves its brine pumps from a WebSocket to MQTT. The rules crate has a rule: "No ping on the WebSocket for 60 seconds: the pump follows its own night plan." Two kinds of boards use this crate. With MQTT there is no such ping, so all pumps now follow the night plan by day. What should the team change? *Choose one.*
 
-- A. The broker's retained-message setting.
-- B. The reading's id, checked before it's stored.
-- C. The model, which spots the duplicate.
-- D. A timestamp rounded to the nearest minute.
+- **A.** Give the rule the seconds since the last contact, from the board layer
+- **B.** Move the rule into the board layer, beside the code for MQTT
+- **C.** Take the rule out, as the broker sees when a pump is offline
+- **D.** Add the code for MQTT to the rules crate, beside this rule
 
-*Choose one.*
+**11.** In a pack house in Hawke's Bay, tags on the pallets broadcast every 20 seconds. Each broadcast has the tag's number and a counter that never starts again. Two boards listen, and their clocks differ by up to 30 seconds. Pallets move around, so sometimes one board hears a tag, and sometimes both do. Each board gives its own id to what it hears, and the twin stores many values twice. What should the team change? *Choose one.*
 
-**11.** Which message should only the gateway be allowed to publish?
+- **A.** Make the id from the tag's number and its counter
+- **B.** Drop a value if the same tag sent an equal one before it
+- **C.** Drop a value if the same tag sent one in the last 30 seconds
+- **D.** Let only the board that is nearest to a tag report it
 
-- A. A command on a device's commands topic.
-- B. A reading published on a device's own readings topic.
-- C. A heartbeat on a device's status topic.
-- D. A battery level on a tag's topic.
+**12.** A smoked trout maker in Ohrid puts tags into its fish boxes. The sensor can measure from -20 to 60 degrees. On Monday a box stood in the sun, and the customer sent it back. The twin has no warm value for it. The team finds this:
 
-*Choose one.*
+```text
+reference file, tag
+  measure   temperature   range 0 to 4 degrees
 
-**12.** What should the reference file for a crate tag contain?
+log, Monday
+  09:10     tag 5     9.8     rejected, out of range
+  09:20     tag 5    11.2     rejected, out of range
+```
 
-- A. Its measures, range and battery, and no adjustables.
-- B. The vent's limits, copied from the flour store.
-- C. The broker's password for the tag's topic.
-- D. The model's instructions for reading the tag.
+How should the reference file change? *Choose one.*
 
-*Choose one.*
+- **A.** Range 0 to 4 as now, with rejected values as an alarm
+- **B.** Range -20 to 60, and the worker judges what is too warm
+- **C.** Range -20 to 60, and 0 to 4 as a limit for the fish
+- **D.** Range 0 to 15, so that values like these get through
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **B.** `#` reads every topic on the broker. A is wrong: its own readings is the intended right. C is wrong: its own commands is the intended right. D is wrong: that's a listener setting, not an ACL line. *PCPAI-F Domain 8, Gateways and the edge (8.2 Secure MQTT with TLS, a password per device and topic rules).* Read: [28.4 Least privilege](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/least-privilege/).
+**1. D.** The display can listen to one topic, and it needs values from two devices. The gateway already reads both, so it can put them together. (A) is the tidy rule for a device that can take two topics. This one can't. (B) lets one device speak for another. Then nobody can say which board a wrong wind value came from. (C) needs only one rule with a wildcard, but it also shows the fuel pump's readings (constraint 1). *PCPAI-F Domain 8, Gateways and the edge (8.2 Secure MQTT with TLS, a password per device and topic rules). Read:* [The brick: the site's device network](#the-brick-the-sites-device-network)
 
-2. **B.** Topic rules confine each device. A is wrong: TLS hides the message, it doesn't authorise it. C is wrong: the board can't know about the theft. D is wrong: a correct ACL forbids it. *PCPAI-F Domain 8, Gateways and the edge (8.2 Secure MQTT with TLS, a password per device and topic rules).* Read: [18.7 Permission per tool](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/permission-per-tool/).
+**2. D.** The photo shows the password of all three masts, so all three have to change. That takes 90 minutes. With a user each, the next photo opens only one of them. (A) is right when each mast has its own user already. Here the old password would still open the other two. (B) is right when the whole list has leaked. Here it takes three and a half hours for seven boards, and the masts may miss dusk. (C) takes the same 90 minutes, and one label would again open all three. *PCPAI-F Domain 8, Gateways and the edge (8.2 Secure MQTT with TLS, a password per device and topic rules). Read:* [The brick: the site's device network](#the-brick-the-sites-device-network)
 
-3. **C.** The rules are hardware- and transport-free. A is wrong: the schema is shared, not per transport. B is wrong: limits don't depend on transport. D is wrong: a broker must never release a stop. *PCPAI-F Domain 2, Sensing and acting (2.3 Keep the rules in a hardware-free Rust crate with a thin layer per board, and call or expose C).* Read: [40.7 The equipment contracts](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ai-workers-from-bricks/the-equipment-contracts/).
+**3. D.** The engineer is in Finland, and the broker is for the site network only. One value a minute in the twin is more than enough for the average of a day. (A) would let the engineer publish as the crane, and the broker can't be reached from Finland anyway. (B) is right for an engineer at the harbour who needs all ten values a second. From Finland, the broker can't be reached. (C) opens the broker to everyone on the internet, for values that the twin already has. *PCPAI-F Domain 8, Gateways and the edge (8.2 Secure MQTT with TLS, a password per device and topic rules). Read:* [The rails](#the-rails)
 
-4. **C.** Battery life rules out a held connection. A is wrong: the reason is power, not location. B is wrong: BLE chips hold keys. D is wrong: the broker doesn't know about batteries. *PCPAI-F Domain 8, Gateways and the edge (8.3 Bring devices without Wi-Fi in through the gateway).* Read: [40.7 The equipment contracts](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ai-workers-from-bricks/the-equipment-contracts/).
+**4. A.** The farm's Wi-Fi covers hall B, so a board that listens there can use the gateway that already exists. The tags stay as they are. (B) would empty a coin cell fast. That is why these tags use Bluetooth. (C) is right for a hall with its own internet and no way to the office network. Here it would be one more computer to look after. (D) would hear them early. But one file a day comes too late for a box that got warm. *PCPAI-F Domain 8, Gateways and the edge (8.3 Bring devices without Wi-Fi in through the gateway). Read:* [What you will build](#what-you-will-build)
 
-5. **D.** Impossible readings are refused by the checks. A is wrong: Mosquitto doesn't check values. B is wrong: the model isn't a check. C is wrong: an impossible value isn't evidence. *PCPAI-F Domain 2, Sensing and acting (2.1 Hold readings with units, ranges, timestamps and staleness, and reject impossible values).* Read: [17.7 Untrusted output](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/untrusted-output/).
+**5. A.** The tag measures every ten minutes, so 35 measurements are 350 minutes, or 5 hours and 50 minutes. 11:02 minus that is 05:12. The value is old, but it shows what happened to the fish on the road. (B) is right when the age is in minutes. This tag counts measurements, and at 10:25 the box was already empty. (C) is right for a value that the sensor can't measure. 6.1 degrees is possible. (D) is right for a value of age 0. Here it would show warm fish at a time when the box was empty. *PCPAI-F Domain 2, Sensing and acting (2.1 Hold readings with units, ranges, timestamps and staleness, and reject impossible values). Read:* [Step 2, The brick: the reading](../step-02-readings-you-can-trust/README.md#the-brick-the-reading)
 
-6. **D.** Follow the duty: record, don't over-alert. A is wrong: the duty says no night alert for this. B is wrong: ordering isn't the duty. C is wrong: ignoring loses the evidence. *PCPAI-F Domain 7, Workers over the physical world (7.1 Turn readings into standing duties and events that wake the worker once).* Read: [38.5 The business record](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ambient-ai-workers/the-business-record/).
+**6. B.** The restaurant has the fish and begins to cook at noon (constraint 2). Petra can still call, and one message says everything. (A) would be the fastest way, but only Petra may write to the restaurants (constraint 1). (C) is right for a thing that can wait, such as a warm box that is still at the farm. At six, the fish has been eaten. (D) makes five messages of one event, and Petra has 55 minutes. *PCPAI-F Domain 7, Workers over the physical world (7.1 Turn readings into standing duties and events that wake the worker once). Read:* [Step 13, Key concepts](../step-13-standing-duties-over-the-store/README.md#key-concepts)
 
-7. **C.** Keep the attack surface on the site. A is wrong: MQTT can cross the internet; it shouldn't here. B is wrong: TLS works anywhere. D is wrong: duplicates aren't the risk. *PCPAI-F Domain 8, Gateways and the edge (8.2 Secure MQTT with TLS, a password per device and topic rules).* Read: [28.4 Least privilege](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/least-privilege/).
+**7. A.** The rules, the gateway and twelve valves agree on `commands`. Only the pump's new firmware asks for `cmd`, so the pump is the side that is wrong. (B) sends the command where the pump listens, but the rules refuse both sides there. (C) ends the refusal, but the gateway publishes nothing there. The pump would wait in silence. (D) also ends the refusal, and the pump would still listen to the wrong one. *PCPAI-F Domain 8, Gateways and the edge (8.2 Secure MQTT with TLS, a password per device and topic rules). Read:* [The architecture](#the-architecture)
 
-8. **D.** Secrets never pass through a chat or a repo. A is wrong: a chat keeps the secret. B is wrong: ignored files still leak. C is wrong: a Wokwi project can be public. *PCPAI-F Domain 8, Gateways and the edge (8.2 Secure MQTT with TLS, a password per device and topic rules).* Read: [When a human must sign](https://agentfactory.panaversity.org/managing-ai-workers/governance-and-responsible-use/when-a-human-must-sign/).
+**8. C.** The boards are right to refuse, because the names don't match. Changing one machine is much less work than going to 22 poles, and the check stays on. (A) is right when the boards can get the new name from the office. Here somebody has to visit every pole. (B) lets the boards find the machine. But its certificate says gate-2, so they refuse it again. (D) also needs a visit to every pole. After that, any machine with some valid certificate could play the gateway. *PCPAI-F Domain 8, Gateways and the edge (8.2 Secure MQTT with TLS, a password per device and topic rules). Read:* [The brick: the site's device network](#the-brick-the-sites-device-network)
 
-9. **A.** The fallback keeps the gateway's checks in the path. B is wrong: the crate data still matters. C is wrong: Wi-Fi kills the battery. D is wrong: tags can't reach the twin directly. *PCPAI-F Domain 8, Gateways and the edge (8.3 Bring devices without Wi-Fi in through the gateway).* Read: [40.7 The equipment contracts](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ai-workers-from-bricks/the-equipment-contracts/).
+**9. A.** In the cold, the cell is enough for 200,000 broadcasts. Every two minutes makes 720 a day, and that lasts 277 days. (B) makes 1,440 a day, and the cell is empty after 139 days. (C) lasts 416 days. That is safe, but the grower would get fewer values than the cell allows. (D) lasts almost 700 days, more than three times the season. *PCPAI-F Domain 8, Gateways and the edge (8.3 Bring devices without Wi-Fi in through the gateway). Read:* [45.1 Why a gateway: many devices, and devices without Wi-Fi](https://agentfactory.panaversity.org/physical-ai-workers/sites-gateways-and-production-firmware/why-a-gateway/)
 
-10. **B.** Ids make storage idempotent. A is wrong: retained messages don't dedupe readings. C is wrong: the model isn't the store. D is wrong: rounding merges different readings. *PCPAI-F Domain 4, The device link and the twin (4.5 Buffer readings offline with ids and store each once).* Read: [34.5 The handoff that can go wrong](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/the-handoff-that-can-go-wrong/).
+**10. A.** The rule decides what a pump does, so it belongs in the crate that both boards share. It needs only a number. Where the number comes from is the board layer's work. (B) is right for code that only looks after the link, such as the pause before a new try. This rule moves a pump, and it would then exist twice. (C) leaves the pump with no plan when the link is gone. The broker's knowledge doesn't reach it then. (D) makes the rules depend on one way of talking, and the next change breaks them again. *PCPAI-F Domain 2, Sensing and acting (2.3 Keep the rules in a hardware-free Rust crate with a thin layer per board, and call or expose C). Read:* [The architecture](#the-architecture)
 
-11. **A.** Commands come down one path only. B is wrong: devices publish their own readings. C is wrong: devices publish their own heartbeats. D is wrong: battery levels are readings. *PCPAI-F Domain 8, Gateways and the edge (8.2 Secure MQTT with TLS, a password per device and topic rules).* Read: [18.7 Permission per tool](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/permission-per-tool/).
+**11. A.** Both boards then give the same broadcast the same id, and the twin stores it once. It doesn't matter who heard it, or when. (B) loses real values. A cold room can have the same temperature for hours. (C) would also drop the tag's next broadcast, which comes after 20 seconds. (D) is simple and right when tags stay in one place. These move, and values would be lost on the way. *PCPAI-F Domain 4, The device link and the twin (4.5 Buffer readings offline with ids and store each once). Read:* [Step 9, Key concepts](../step-09-the-equipment-brick/README.md#key-concepts)
 
-12. **A.** A sensor-only device has measures and limits only. B is wrong: the vent isn't on the tag. C is wrong: secrets never go in a reference file. D is wrong: reference files describe the device. *PCPAI-F Domain 5, Devices as tools (5.1 Write a driver with read and write and a reference file of measures, adjustables and limits).* Read: [40.7 The equipment contracts](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ai-workers-from-bricks/the-equipment-contracts/).
+**12. C.** The range says what the sensor can measure, and only values outside it are impossible. The 0 to 4 degrees are about the fish, so they need a line of their own. (A) makes an alarm of a broken sensor too, and the real value is still lost. (B) keeps the values, but the file then says nowhere what the fish can stand. (D) cures Monday. The next box at 16 degrees would disappear again. *PCPAI-F Domain 5, Devices as tools (5.1 Write a driver with read and write and a reference file of measures, adjustables and limits). Read:* [Step 8, Key concepts](../step-08-the-device-describes-itself/README.md#key-concepts)
 
 </details>
 

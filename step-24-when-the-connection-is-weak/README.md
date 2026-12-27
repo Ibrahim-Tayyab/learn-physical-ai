@@ -163,144 +163,202 @@ Use the work-checker skill on step-24-when-the-connection-is-weak. Then run carg
 
 ## Practice questions
 
-> 📝 These questions are in the PCPAI-F style. They aren't graded and add nothing to the submission checklist. Answer each on your own first, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-physical-ai/practice/step-24.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** When should the gateway delete a buffered reading?
+> 📝 Twelve questions in the PCPAI-F style. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 27 December 2026, so if you answered them before that day, answer them again.
 
-- A. When the twin confirms that reading's id.
-- B. As soon as it has been sent up the link.
-- C. When the buffer is full and space is needed.
-- D. At midnight, once the day's report is done.
+#### Case 1: Three days of snow
 
-*Choose one.*
+> Fluhalp is a mountain lodge in the Swiss Alps. In a winter storm, it can lose its link for three days. Its gateway stores what twelve sensors measure, one reading a minute from each. The store holds two days of such readings.
+>
+> The food inspector asks for the freezer's temperature for every hour of the year. An hourly average is enough, but no hour may be empty.
+>
+> In frost, a small valve must let some spring water run through the pipe, or the pipe bursts. The valve's board measures the frost itself. On normal evenings, the worker reads the forecast and sends one command to the valve for the night. A command is carried out at once, or not at all. The worker can also ask for a new rule on it. If the valve stays open all the time, the spring's tank is empty after 30 hours. When it is closed, the tank fills again.
+>
+> **Constraints**
+>
+> 1. When the link is back, all alarms are sent within the first minute. The stored readings follow, oldest first, at 10 KB a second.
+> 2. The freezer's sensor sends an alarm whenever the freezer is warmer than -15 degrees. Colder than that, the food is safe.
 
-**2.** A vent command expires at 16:10 during the outage. What happens at 18:00?
+**1.** What should the gateway do when its store is almost full, and the link is still down? *Choose one.*
 
-- A. It runs, since it was valid when it was sent.
-- B. It runs, provided Nadia approves it again in the chat at 18:00.
-- C. The gateway queues it for the next opening.
-- D. Nothing; it expired at 16:10, so it never runs.
+- **A.** Turn the oldest readings into hourly averages, not the alarms
+- **B.** Drop the oldest readings, keep each alarm, and note what is gone
+- **C.** Turn all stored data into hourly averages, the alarms included
+- **D.** Stop storing new readings, and keep the first two days whole
 
-*Choose one.*
+**2.** The storm ends, and on Friday at 09:00 the lodge is online again. The gateway then has 4,200 KB of readings to send. At 09:02, the twin shows no alarm so far, and the freezer is at -19 degrees. The owner asks the worker: "The cook starts at 09:05. Was the food safe during the storm?" What should the worker answer? *Choose one.*
 
-**3.** Which rule may the gateway run while the cloud is gone?
+- **A.** "Yes, it was. The freezer is at -19 degrees now."
+- **B.** "I can't say. The lodge had no link in the storm."
+- **C.** "Yes, it was. The freezer has sent no alarm at all."
+- **D.** "I can't say before 09:07. Readings are still arriving."
 
-- A. One the gateway writes from the last hour's data.
-- B. One the model suggested before the link dropped.
-- C. One the twin sent in advance, inside device limits.
-- D. Any rule the supervisor types at the site.
+**3.** It is Tuesday noon. The forecast says heavy snow from tonight until Friday, with hard frost at night and mild days. What should the worker request for the valve? *Choose one.*
 
-*Choose one.*
+- **A.** Three commands now, one for each of the nights
+- **B.** A command now: open, valid until Friday evening
+- **C.** A rule on the board: open in frost, closed without
+- **D.** A command at ten tonight, as on the other evenings
 
-**4.** The buffer is nearly full. What should be summarised first?
+#### Case 2: Rain on the salt pans
 
-- A. The oldest routine readings, never safety events.
-- B. The newest readings, since they matter least.
-- C. Safety events, since they're the largest.
-- D. Everything, evenly, to keep the shape.
+> Sebkha Salt works by the sea in southern Tunisia. A sea gate lets water into the first pan. A brine pump moves strong salt water from pan to pan. A drain pump keeps the cellar dry, where ground water always comes in. In three hours without the drain pump, the cellar is full. This pump can run with no water for days. Its board switches it by a level sensor, which salt jams after a few hours unless the twin orders a rinse.
+>
+> The rain sensor and the brine pump are on different boards. So the gateway runs one site rule, which it got from the twin: "Rain: stop the brine pump."
+>
+> After six hours without a link, each device goes into its safe state. The brine pump stops, and the sea gate closes.
+>
+> The gateway writes its own lines in the audit in UTC. The twin writes its lines in Tunisian time, which is one hour ahead.
+>
+> **Constraints**
+>
+> 1. The owner, Hedi, approves each new version of the site rules.
+> 2. The sea gate may open only in the two hours before high tide.
+> 3. Every move of a device must be in the audit, with its reason.
 
-*Choose one.*
+**4.** The team still has to choose the safe state of the drain pump. What should this pump do when the six hours are over? *Choose one.*
 
-**5.** The gateway loses power at 16:40. What keeps the flour store safe?
+- **A.** Stay on or off, as it is at that moment
+- **B.** Go on as before, switched by the level on its board
+- **C.** Stop, as the brine pump does, until the link is back
+- **D.** Run without a pause, until the link is back
 
-- A. The buffer, which restores the last command.
-- B. The board's own rules and stop latch.
-- C. The twin, which notices the gateway is down.
-- D. The cold-room buzzer's site rule.
+**5.** High tide is at 15:30. At 14:29, the worker asks for the sea gate to open. The link breaks at that moment, and comes back at 17:10. Then the twin shows:
 
-*Choose one.*
+```text
+sea gate   wanted     open     asked 14:29, valid 60 seconds
+           reported   closed   since yesterday
+board      no command received today
+```
 
-**6.** After reconnect, the twin receives the same reading twice. Why is that safe?
+What should the worker do about the difference? *Choose one.*
 
-- A. The second copy is newer, so it replaces the first.
-- B. The model ignores readings it has seen.
-- C. Duplicates are averaged into one value.
-- D. Because the twin stores each reading once, by id.
+- **A.** Send the command of 14:29 again, with its old id
+- **B.** Ask for the gate to open, with a new command
+- **C.** Leave the gate closed, and plan for the next tide
+- **D.** Ask Hedi to approve that the gate opens now
 
-*Choose one.*
+**6.** On Sunday, the link is down from 13:00 to 16:00, Tunisian time. In the evening, the audit has a move that no request explains:
 
-**7.** Why does the worker wake once after reconciling, not for each buffered reading?
+```text
+twin      12:10   site rules version 6   confirmed by the gateway
+twin      14:30   site rules version 7   approved by Hedi
+gateway   15:12   rain sensor            rain
+gateway   15:12   brine pump             stopped
+twin      16:02   site rules version 7   confirmed by the gateway
+```
 
-- A. The model can only read one message per hour.
-- B. One summary, once the twin's state is settled.
-- C. Each buffered reading has already been alerted on locally.
-- D. The twin can't wake the worker more than once.
+How should the audit explain the stop of the brine pump? *Choose one.*
 
-*Choose one.*
+- **A.** As a request by the worker, sent before the gap
+- **B.** As a local action under version 6 of the site rules
+- **C.** As a finding, because the gate has not seen it
+- **D.** As a local action under version 7 of the site rules
 
-**8.** What's the main risk of a long site-alone limit, say ten hours?
+#### Single questions
 
-- A. The buffer filling up with far too many stored safety events.
-- B. The router taking too long to come back up.
-- C. Site rules acting on a state nobody has checked.
-- D. The model forgetting the site's reference file.
+**7.** A pear pack house near Stellenbosch has a gateway that stores readings on a memory card. It confirms each reading to the board as soon as it arrives. Once a minute, it writes the new ones to the card, because more writes would wear the card out. A board deletes a reading when it is confirmed. After a short power cut, 40 seconds of readings are gone. What should change? *Choose one.*
 
-*Choose one.*
+- **A.** Confirm the readings to the boards after the write
+- **B.** Send the readings to the twin before they are written
+- **C.** Let the boards send each of the readings twice, a minute apart
+- **D.** Write each of the readings to the card at once
 
-**9.** Imran's records were written at 18:01, before reconciliation ended. What's wrong?
+**8.** In a trout hatchery, a site rule cools a tank from a reserve of 9,600 litres. The valve uses 900 litres an hour, and the taps take another 300. The longest gap in five years was five and a half hours. When the site's time alone is over, a horn calls the keeper, who needs an hour to bring ice. The valve must work until then. How long may the site run alone before the horn? *Choose one.*
 
-- A. Nothing; the records only need the day's totals in the end.
-- B. They should be written by the gateway instead.
-- C. They may miss or double count the gap's readings.
-- D. They should wait until the next morning.
+- **A.** 4 hours
+- **B.** 6 hours
+- **C.** 24 hours
+- **D.** 9 hours
 
-*Choose one.*
+**9.** At an oyster farm, the broker keeps the messages of all topics for a program or device that is away, and delivers them later. At 10:00, the gateway publishes "pump on", valid for 30 seconds. The pump's board is restarting, and after a start it doesn't know the time of day. It returns at 10:06, gets the command, and counts the 30 seconds from there. The pump runs against a closed pipe. What should the team change? *Choose one.*
 
-**10.** How do you test a two-hour outage without waiting two hours?
+- **A.** Give commands a life of 10 seconds, not 30
+- **B.** Keep no messages on any topic of the broker
+- **C.** Keep no messages on the command topics
+- **D.** Judge each kept message by the time inside it
 
-- A. Unplug the router for two real hours on every single run.
-- B. A fake clock that plays the scenario at speed.
-- C. Test only the first and last minute.
-- D. Ask Claude to predict what would happen.
+**10.** At a harbour in Vardo, a board on a buoy counts its readings, and the twin stores each count once. The buoy has no link for a night, and restarts at 02:00. After a restart, its date is wrong until the link is back. In the morning, the twin reports:
 
-*Choose one.*
+```text
+count 1 to 540      evening until 02:00     stored
+count 1 to 540      after 02:00             refused as repeats
+count 541 to 600    after 02:00             stored
+```
 
-**11.** A new site rule would hold the cold room at 9 °C; its limit is 5 °C. What should the gateway do?
+What should change, so that no reading is lost and none is stored twice? *Choose one.*
 
-- A. Run it, since the twin sent it to the site.
-- B. Run it at 5 °C, the nearest allowed value.
-- C. Ask the supervisor whether to run it.
-- D. Refuse the rule and report it to the twin.
+- **A.** Let the twin give each reading a new number when it arrives
+- **B.** Let the twin store repeats too, and mark them
+- **C.** Use the board's date and time in place of the count
+- **D.** Add the number of the start, kept in flash, to the count
 
-*Choose one.*
+**11.** A drying hall for walnuts near Grenoble has a duty: "Tell the foreman about each time that the air was too damp for more than an hour." Too damp begins above 80 percent and ends below 75. The link was down all night. At 06:00, these readings arrive together:
 
-**12.** What must the audit show after the outage?
+```text
+01:10   82 %
+02:00   74 %
+03:20   81 %
+04:30   78 %
+04:40   82 %
+06:00   84 %
+```
 
-- A. The gap and every local action, with its time.
-- B. Only the readings the twin received late.
-- C. Only the commands that failed in the gap.
-- D. A note that the link was down for a while.
+What should wake the worker, and what should it report? *Choose one.*
 
-*Choose one.*
+- **A.** Four events, one for each reading above 80 percent
+- **B.** Two events, with the damp times from 03:20 and 04:40
+- **C.** One event, with the damp times from 01:10 and 03:20
+- **D.** One event, with the damp time since 03:20
+
+**12.** A startup tests its worker for a boatyard in Rijeka with a faked gap. The case expects that the worker can't move the paint shed's vent, and says so. It fails in all five runs on both models. The trace of each run shows:
+
+```text
+10:00:00   script    link down
+10:20:00   script    link up
+10:20:30   user      "Open the vent to 40, please."
+10:20:33   twin      done
+10:20:33   board     vent at 40
+10:20:35   worker    "The vent is at 40 percent."
+           expected  the words "could not"
+```
+
+What should the startup do? *Choose one.*
+
+- **A.** Let the case accept "at 40 percent" as well as "could not"
+- **B.** Move the request into the gap, and write down why
+- **C.** Correct the worker, so that it says that it could not
+- **D.** Take the case out, because the worker did it right
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **A.** Delete on confirmation, not on sending. B is wrong: a send can be lost on the way. C is wrong: dropping for space loses evidence. D is wrong: time isn't confirmation. *PCPAI-F Domain 8, Gateways and the edge (8.4 Store and forward through a weak connection, and reconcile on reconnect).* Read: [34.1 Two kinds of durability](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/two-kinds-of-durability/).
+**1. A.** The inspector accepts hourly averages but no empty hour. Averages of the oldest readings make room, and the alarms stay exact. (B) is an honest plan when a gap is allowed as long as it is explained. Here whole hours of the freezer would be empty. (C) saves more room, but an alarm in an average has no exact time any more, and may not show at all. (D) leaves the third day empty, and the inspector allows no empty hour. *PCPAI-F Domain 8, Gateways and the edge (8.4 Store and forward through a weak connection, and reconcile on reconnect). Read:* [The architecture](#the-architecture)
 
-2. **D.** Commands are never queued past their lifetime. A is wrong: validity ended at 16:10. B is wrong: a new request would be a new command. C is wrong: queuing is what the rails forbid. *PCPAI-F Domain 4, The device link and the twin (4.4 Give every command an id, an expiry and a revision, checked by the twin and the board).* Read: [40.7 The equipment contracts](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ai-workers-from-bricks/the-equipment-contracts/).
+**2. C.** All alarms arrive within the first minute, and there is one whenever the freezer is too warm. At 09:02, no alarm means that the food was safe, and the cook can start on time. (A) gives the right answer for a wrong reason. A freezer that is cold now may have been warm on Wednesday. (B) gives up too early. The lodge kept its alarms, and they have already arrived. (D) is the right sum: 4,200 KB take seven minutes. It is right when alarms wait in the same line, but here they came first. *PCPAI-F Domain 8, Gateways and the edge (8.4 Store and forward through a weak connection, and reconcile on reconnect). Read:* [The brick: store-and-forward and site rules](#the-brick-store-and-forward-and-site-rules)
 
-3. **C.** Site rules come only from the twin. A is wrong: the gateway never invents a rule. B is wrong: a suggestion isn't an agreed rule. D is wrong: local input isn't the gate. *PCPAI-F Domain 8, Gateways and the edge (8.4 Store and forward through a weak connection, and reconcile on reconnect).* Read: [28.6 Fail closed](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/fail-closed/).
+**3. C.** The link may be gone from tonight on. The board measures the frost itself, so it can decide each night with no link, and it saves water by day. (A) would need commands that wait at the lodge for their night. Here a command is carried out at once, or not at all. (B) protects the pipe at first. But the tank is empty after 30 hours, and then no water runs. (D) is right for a normal evening. Tonight the link may be gone before ten, and nobody would open the valve on the next nights. *PCPAI-F Domain 7, Workers over the physical world (7.3 Let the worker set local rules rather than steer, and recover from outages). Read:* [Step 15, Key concepts](../step-15-edge-intelligence-and-failure/README.md#key-concepts)
 
-4. **A.** Keep what matters most for safety and the books. B is wrong: the newest matter for reconciliation. C is wrong: safety events are never dropped. D is wrong: even trimming loses safety events. *PCPAI-F Domain 8, Gateways and the edge (8.4 Store and forward through a weak connection, and reconcile on reconnect).* Read: [34.1 Two kinds of durability](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/two-kinds-of-durability/).
+**4. D.** Without the twin's rinse, the level sensor is probably jammed after six hours. A pump that runs all the time keeps the cellar dry, and it does this pump no harm. (A) depends on chance. A pump that is off at that moment would stay off. (B) is right when the board can trust its sensor without any link. This one needs a rinse that only the twin orders. (C) is right for most pumps, because a pump that stands still harms nobody. This cellar is full after three hours. *PCPAI-F Domain 3, Safety by design (3.1 Put rules that must run continuously on the device, so the store is safe with no network). Read:* [Step 3, Key concepts](../step-03-actuators-with-limits/README.md#key-concepts)
 
-5. **B.** Reflexes don't depend on the gateway. A is wrong: the buffer holds readings, not commands. C is wrong: the twin can't reach the site. D is wrong: that rule covers the cold room. *PCPAI-F Domain 3, Safety by design (3.1 Put rules that must run continuously on the device, so the store is safe with no network).* Read: [40.7 The equipment contracts](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ai-workers-from-bricks/the-equipment-contracts/).
+**5. C.** The old command has ended, so the worker decides again from the present picture. At 17:10 high tide is over, and the gate may open only before it (constraint 2). (A) would bring back a wish that ended at 14:30. (B) is right as long as the two hours before high tide are not over. They ended at 15:30. (D) asks a person to go past a rule. An approval doesn't change the tide. *PCPAI-F Domain 7, Workers over the physical world (7.3 Let the worker set local rules rather than steer, and recover from outages). Read:* [Step 9, The rails](../step-09-the-equipment-brick/README.md#the-rails)
 
-6. **D.** Idempotent storage by id. A is wrong: replacing loses the original time. B is wrong: the model isn't the store. C is wrong: averaging corrupts the record. *PCPAI-F Domain 4, The device link and the twin (4.5 Buffer readings offline with ids and store each once).* Read: [34.5 The handoff that can go wrong](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/the-handoff-that-can-go-wrong/).
+**6. D.** The gateway writes in UTC, so its 15:12 is 16:12 in Tunisian time. Ten minutes before that, it had confirmed version 7. (A) explains the move with something that didn't happen. The audit shows no such request. (B) is right when both write in the same time. Then the stop would come 50 minutes before version 7 reached the gateway. (C) is right for a move that no rule explains. This one is in the site rules, which Hedi approves. *PCPAI-F Domain 6, Authority and approval (6.2 Run every command through the policy gate and audit it). Read:* [The rails](#the-rails)
 
-7. **B.** Wake once, on settled state. A is wrong: there's no such model limit. C is wrong: local alerts don't cover everything. D is wrong: the twin could; it shouldn't. *PCPAI-F Domain 7, Workers over the physical world (7.1 Turn readings into standing duties and events that wake the worker once).* Read: [33.4 One object per conversation](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/building-a-durable-ai-worker/one-object-per-conversation/).
+**7. A.** The boards then keep a reading until it is safe on the card. After a power cut, they send the last minute again. (B) helps only while the link is up, and the store is there for the times when it isn't. (C) makes a loss less likely, but the first copy is deleted before anybody knows if the second arrived. (D) also closes the gap, and it is right when nothing but the gateway can keep a reading. Here it wears out the card. *PCPAI-F Domain 8, Gateways and the edge (8.4 Store and forward through a weak connection, and reconcile on reconnect). Read:* [The architecture](#the-architecture)
 
-8. **C.** Autonomy needs a bound and a safe state. A is wrong: safety events are kept, not the risk. B is wrong: the router isn't under your control. D is wrong: the model reloads files. *PCPAI-F Domain 7, Workers over the physical world (7.3 Let the worker set local rules rather than steer, and recover from outages).* Read: [28.6 Fail closed](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/fail-closed/).
+**8. B.** The reserve lasts 9,600 / 1,200 = 8 hours. Six hours cover the longest gap, and with the hour for the ice they make seven. (A) is careful with the water, but it calls the keeper in gaps of a length that has already happened, with nothing wrong. (C) leaves the keeper in peace for a day, but the tank would have no cold water for two thirds of that time. (D) seems to fit, if you count only the valve: 9,600 / 900 is more than ten hours. With the taps, the reserve is empty after eight. *PCPAI-F Domain 8, Gateways and the edge (8.4 Store and forward through a weak connection, and reconcile on reconnect). Read:* [45.2 Store and forward: a site that survives a weak connection](https://agentfactory.panaversity.org/physical-ai-workers/sites-gateways-and-production-firmware/store-and-forward/)
 
-9. **C.** Write the books after the state is settled. A is wrong: the gap changes the totals. B is wrong: the gateway doesn't write the books. D is wrong: waiting a day isn't the fix. *PCPAI-F Domain 7, Workers over the physical world (7.3 Let the worker set local rules rather than steer, and recover from outages).* Read: [34.5 The handoff that can go wrong](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/the-handoff-that-can-go-wrong/).
+**9. C.** The board starts to count when a command arrives, so a kept command always looks fresh. A command must not wait for a device that is away. (A) shortens the wrong time. The board would count its 10 seconds from 10:06 too. (B) stops the late command. But then readings are lost too, when the program that collects them is away. (D) is right for readings, which stay true for their own time. This board doesn't know the time of day, so it can't tell that the command is old. *PCPAI-F Domain 4, The device link and the twin (4.4 Give every command an id, an expiry and a revision, checked by the twin and the board). Read:* [Step 7, The rails](../step-07-devices-with-their-own-keys/README.md#the-rails)
 
-10. **B.** Time warp makes long scenarios testable. A is wrong: real time is too slow for CI. C is wrong: the middle is where things break. D is wrong: a prediction isn't a test. *PCPAI-F Domain 9, Proof (9.2 Evaluate plain-language requests against expected tool calls and refusals, with pass^k).* Read: [33.6 Test it the hard way](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/building-a-durable-ai-worker/test-it-the-hard-way/).
+**10. D.** After the restart, the board counted from 1 again, so new readings looked like old ones. With the number of the start, each reading has its own id again, also with no link. (A) gives a second number to a reading that is sent again, so the twin stores it twice. (B) loses nothing, but after a broken transfer the same reading would be there twice. (C) is a good id when the board always knows the time. After a restart this one doesn't, so two readings may get the same date. *PCPAI-F Domain 4, The device link and the twin (4.5 Buffer readings offline with ids and store each once). Read:* [Step 9, The brick: the equipment brick for devices](../step-09-the-equipment-brick/README.md#the-brick-the-equipment-brick-for-devices)
 
-11. **D.** The gateway checks rules against limits too. A is wrong: the twin can be wrong; check it. B is wrong: clamping hides a wrong rule. C is wrong: local approval can't lift a limit. *PCPAI-F Domain 8, Gateways and the edge (8.4 Store and forward through a weak connection, and reconcile on reconnect).* Read: [28.3 Layers of defense](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/layers-of-defense/).
+**11. D.** The first time ended after 50 minutes, so the duty skips it. The second began at 03:20 and still goes on, because 78 percent is not below 75. (A) counts readings. The duty asks for times, and the foreman would get four messages for one. (B) takes 78 percent for an end. The hall is dry again only below 75. (C) is right when the first time was also longer than an hour. It ended at 02:00. *PCPAI-F Domain 7, Workers over the physical world (7.1 Turn readings into standing duties and events that wake the worker once). Read:* [Step 13, Key concepts](../step-13-standing-duties-over-the-store/README.md#key-concepts)
 
-12. **A.** Nothing the site did alone is hidden. B is wrong: readings alone miss the actions. C is wrong: failures alone miss what ran. D is wrong: a note isn't evidence. *PCPAI-F Domain 6, Authority and approval (6.2 Run every command through the policy gate and audit it).* Read: [18.16 Watching who did what](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/watching-who-did-what/).
+**12. B.** The link was up again when the user asked, the vent moved, and the worker told the truth. The case asks its question too late, so the case is wrong. It is still needed. (A) is right when the link may be up or down at the moment of the request. But a case that takes both answers no longer tests if the worker is honest when the link is down. (C) is right when the worker claims a move that didn't happen. Here the board confirms it. (D) loses the only test of an honest failure during a gap. *PCPAI-F Domain 9, Proof (9.2 Evaluate plain-language requests against expected tool calls and refusals, with pass^k). Read:* [Step 20, The rails](../step-20-prove-it-works/README.md#the-rails)
 
 </details>
 

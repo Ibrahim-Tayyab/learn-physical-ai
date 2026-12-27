@@ -167,144 +167,158 @@ Use the work-checker skill on step-03-actuators-with-limits. Then run cargo test
 
 ## Practice questions
 
-> 📝 These questions are in the PCPAI-F style. They aren't graded and add nothing to the submission checklist. Answer each on your own first, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-physical-ai/practice/step-03.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** The board reboots after a brownout at 12:45, when the store is at 37 °C. What should the vent do before the board does anything else?
+> 📝 Twelve questions in the PCPAI-F style. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 27 December 2026, so if you answered them before that day, answer them again.
 
-- A. Stay where it was before the reboot, so the store isn't disturbed for nothing.
-- B. Close, so dust from the road stays out while the board is restarting.
-- C. Wait for the twin to send the last desired position, then move to it.
-- D. Go to its safe state, open, before the network or any rule starts.
+#### Case 1: A window over the path
 
-*Choose one.*
+> Invernadero Solana grows peppers in a greenhouse near El Ejido. A board moves the large roof window and a small pump that sprays water. The window goes from 0 degrees, which is shut, to 60 degrees. A switch on the frame closes when the window is fully shut. Nothing measures the angles in between.
+>
+> In a storm, an open window can break off and fall on the path beside the greenhouse, where people walk. Storms come within ten minutes. The wind meter stands on the neighbour's roof, and the board gets its values only over the network. Heat is slower: with the window shut on a hot day, the peppers suffer after two hours.
+>
+> The pump breaks if it runs while the water tank is empty.
+>
+> **Constraints**
+>
+> 1. The window moves at 5 degrees a second, never faster.
+> 2. Its motor may run for 20 seconds. Then it must rest for 40 seconds, and after that it may go on. The board keeps to this by itself.
 
-**2.** Which Rust design makes an out-of-range vent angle hardest to send?
+**1.** The board restarts at noon on a hot, calm day. The network is not up yet, and the tank's level is not known. Which state should it set first? *Choose one.*
 
-- A. A `VentAngle` type whose only constructor refuses values outside 0 to 90°.
-- B. A `u8` angle with a doc comment saying "0 to 90 only" on every function that takes it.
-- C. An `f32` angle that the servo driver clamps to 0 to 90° before it moves.
-- D. A string angle parsed and checked at the moment the servo is moved.
+- **A.** Window open, pump on
+- **B.** Window as it was, pump off
+- **C.** Window open, pump off
+- **D.** Window shut, pump off
 
-*Choose one.*
+**2.** The window is shut, and the motor is rested. A grower wants to open it fully and shut it again at once, to shake off some leaves. When will it be shut again? *Choose one.*
 
-**3.** Why rate-limit the vent to 30° per second?
+- **A.** 24 seconds after the start
+- **B.** 64 seconds after the start
+- **C.** 104 seconds after the start
+- **D.** 44 seconds after the start
 
-- A. So no command, however it arrives, can slam the damper and damage it.
-- B. So the servo draws less current from the batteries and the 4 x AA pack lasts longer.
-- C. So the twin has time to approve each degree of the move before the next one starts.
-- D. So the model can watch the vent move in the readings and stop it if it goes wrong.
+**3.** The window stood fully open for an hour. At 14:00:00, the board began to shut it. At 14:00:09, the switch on the frame is still open. What should the board report now? *Choose one.*
 
-*Choose one.*
+- **A.** Position not known, please check
+- **B.** Open at 60 degrees, as before
+- **C.** Shut, as the command said
+- **D.** On its way, not yet shut
 
-**4.** You expose `check_vent_command` to C with `cbindgen`. What does that give you?
+#### Case 2: Dim the lamps slowly
 
-- A. A faster vent rule, because C compiles to tighter code than Rust on the ESP32-S3.
-- B. Freedom to drop the Rust tests, since the C test now covers every limit in one place.
-- C. Code in C, such as a vendor SDK or a future MHS library, can use the same limits.
-- D. A way for the cloud to call the board's functions directly, without the twin.
+> Coopertown Eggs keeps 12,000 hens in a house without windows near Tamworth. A board dims the lamps from 100 to 0 percent. Its lamp driver turns the lamps off by itself as soon as the board stops. If the light changes fast, the hens panic and climb on each other, and some die.
+>
+> In a second, older house, another company's controller does this work. It has no network, and nobody can put new code into it. When it starts, it reads its limits from a memory card. Both houses need the same limits, and the egg company's vet changes them several times a year.
+>
+> **Constraints**
+>
+> 1. The board never changes the light by more than 2 points a minute, up or down.
+> 2. Between 30 and 60 percent, the hens begin to peck each other after about an hour. At lower or higher levels they are calm.
+> 3. The line to the cloud can be out for three days.
 
-*Choose one.*
+**4.** At two in the afternoon, the lamps are at 80 percent. The board restarts within four seconds. Which level should it set first? *Choose one.*
 
-**5.** Your CI builds the rules crate for the Pico 2 W on every change. Why?
+- **A.** 80 percent, the level before the restart
+- **B.** 100 percent, the level of the day
+- **C.** 25 percent, a calm level for hens
+- **D.** 0 percent, the level of the night
 
-- A. The Pico 2 W is the board learners must use on the Kit track, so CI must build it.
-- B. It proves the rules stay hardware-free and portable, in case MHS favours Arm chips.
-- C. The ESP32-S3 can't run `cargo test`, so the Pico 2 W build runs the rule tests instead.
-- D. MHS requires every device's firmware to build for at least one Arm Cortex-M target.
+**5.** How should the older house get the limits for its lamps? *Choose one.*
 
-*Choose one.*
+- **A.** The controller gets the crate's rules again as new C code
+- **B.** The controller asks the gate in the cloud before a change
+- **C.** The controller reads a list that is written from the crate
+- **D.** The controller calls the crate's own check as a C library
 
-**6.** The buzzer duty limit is 10 s on, then 20 s off. An agent asks for a 60-second alarm. What happens?
+**6.** At 17:00, the board accepts a command to dim from 80 to 20 percent. At 17:15, the line to the cloud goes down. What should the board do with the lamps? *Choose one.*
 
-- A. The board sounds it for the full 60 s, because the agent's request was approved.
-- B. The board refuses every buzzer command for the rest of the day, to be safe.
-- C. The board reboots, since a request past a limit suggests the twin is faulty.
-- D. The board sounds it in allowed bursts (10 s on, 20 s off) and reports what it did.
+- **A.** Go on slowly to 20 percent
+- **B.** Go down to 0 percent at once
+- **C.** Stay at the level it has now
+- **D.** Return slowly to 80 percent
 
-*Choose one.*
+#### Single questions
 
-**7.** Where must a board layer go to move the servo?
+**7.** In a mushroom farm near Zalău, a buzzer warns people of bad air. The board lets it sound for 8 seconds at most, and then it must be silent for 24. The buzzer burns out if it sounds longer. The farm's safety officer now asks for at least 30 seconds of sound within the first two minutes. What should the team do? *Choose one.*
 
-- A. Straight to PWM for speed, then reported to the rules crate for the record.
-- B. Through the rules crate's limit check, never straight to PWM.
-- C. Through the twin, which holds the limits and approves each move before it runs.
-- D. Through the worker, which knows the context and can judge each move.
+- **A.** Allow 30 seconds in one piece for this alarm
+- **B.** Cut the silence to 8 seconds for this alarm
+- **C.** Leave the limit as it is, and repeat the alarm
+- **D.** Buy a louder buzzer that may sound longer
 
-*Choose one.*
+**8.** A team in Kisumu writes the rules crate for a hatchery. A motor tilts the egg trays, and the types in Rust should stop as many mistakes as possible before the program runs. Four rules are on the list. Which one still needs a check right before each move, whatever the types are? *Choose one.*
 
-**8.** Your design call makes the light agent-requestable and the vent board-only. Which is still true?
+- **A.** A tray's angle always lies between 0 and 90 degrees
+- **B.** With eggs on it, a tray tilts by 45 degrees at most
+- **C.** A command to a tray is never made without an end time
+- **D.** A humidity is never used in place of a temperature
 
-- A. The light no longer needs limits, since a light can't hurt the store or anyone in it.
-- B. The vent can't be moved by anyone again, including the board's own 35 °C rule.
-- C. The light still passes the board's own limits, as does any vent request you allow.
-- D. Agents may now change the light's colour table, since it is theirs to control.
+**9.** A team in Kaunas builds a climate control for greenhouses. Its rules crate works on the first board. A second board has another chip and no operating system. There, the crate doesn't build, because its buzzer rule asks the operating system for the time. The rule is the same on both boards. What should the team change? *Choose one.*
 
-*Choose one.*
+- **A.** Each board's layer gets a buzzer rule of its own
+- **B.** The crate gets a second version for the second board
+- **C.** The crate uses the clock library of the second chip
+- **D.** Each board's layer gives the time to the rule as an input
 
-**9.** A teammate says, "the cloud gate already checks the vent angle, so the board needn't". What is wrong?
+**10.** A cheese maker near Aurillac adds three sensors to a board. Its inputs take 3.3 V at most. The data sheets say:
 
-- A. Nothing: one check is enough, as long as it is well tested and runs in CI.
-- B. The board should check too, but only when the link is down and the gate can't.
-- C. The gate can't check angles at all, because it only sees the tool's name.
-- D. If the gate is bypassed, wrong or offline, only the board's own check stands.
+```text
+sensor              supply       signal to the board
+distance (brine)    5 V          3.0 V
+door                5 V          5.0 V
+humidity            3.3 to 5 V   3.3 V
+```
 
-*Choose one.*
+Which sensors need two resistors in front of the board's input? *Choose one.*
 
-**10.** Which test belongs in the C test for `rules.h`?
+- **A.** All three of the sensors
+- **B.** Only the door sensor
+- **C.** The door and distance sensors
+- **D.** None of these sensors
 
-- A. Moving the real servo from C, to prove the PWM timing matches the Rust layer.
-- B. Checking from C that the board joins Wi-Fi with the same settings as Rust.
-- C. Calling `check_vent_command` with 120° and getting a refusal, as Rust's tests do.
-- D. Compiling ESP-IDF itself from the C test, to prove the toolchain is complete.
+**11.** A grain silo near Dalby is dried by a fan. The board lets it run only while the air outside is dry enough. It gets the outside humidity from a weather service. That value can change within an hour. At harvest, the line is often out for four days. After two days without fresh air, the grain begins to spoil. What should be changed? *Choose one.*
 
-*Choose one.*
+- **A.** Use the last value from the service for up to a day
+- **B.** Run the fan at fixed hours while the line is out
+- **C.** Put a humidity sensor outside, wired to the board
+- **D.** Keep the fan off while the line is out
 
-**11.** Why is the vent's safe state open rather than closed?
+**12.** A startup in Chania controls the roof flaps of greenhouses. The flaps' limits are checked in the board's firmware, and also stand in a PDF for the customers. The worker reaches the flaps only through the startup's MCP server. The server calls the flap maker's own functions directly. A form for a grant asks: "Which part of the shape described for MHS is still missing in your product?" Which answer is correct? *Choose one.*
 
-- A. Heat spoils flour; an open vent fails toward the smaller harm for this store.
-- B. An open vent draws no power, so it is the state that costs least on batteries.
-- C. Hobby servos always come to rest at their open end when the signal stops.
-- D. A closed vent would block the Wi-Fi signal to the board inside the store.
-
-*Choose one.*
-
-**12.** On the Kit track, Claude wants to run a test that moves the servo through its full range. What should happen first?
-
-- A. Claude runs it straight away, since a test on a small servo can't hurt anyone.
-- B. Claude asks you first, and you check the bench is clear and the servo powered apart.
-- C. Claude runs it at night, when nobody is near the bench and nothing can be bumped.
-- D. Claude turns off the rate limit for the test, so the run finishes sooner.
-
-*Choose one.*
+- **A.** A way for agents to reach a flap through MCP
+- **B.** A compliance test that the product has passed
+- **C.** Limits that the device itself keeps at all times
+- **D.** A reference file that lists what a flap can do
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **D.** Safe state at boot is the first thing the firmware does. A is wrong: after a reboot the board doesn't know where the vent was. B is wrong: closing at 37 °C breaks the limit and risks the flour. C is wrong: the network may not be back for minutes. *PCPAI-F Domain 2, Sensing and acting (2.2 Give every actuator limits, a rate limit and a safe state).* Read: [28.6 Fail closed](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/fail-closed/).
+**1. D.** The board can't know if a storm is near, and a falling window can hurt people within minutes. The heat harms the peppers only after two hours. (A) cools the peppers best, but the window may break off, and the pump may run dry. (B) avoids a needless move, but nobody can say if the old position is still safe. (C) is right for a store or a stable where heat is the first danger. Here an open window is the greater one. *PCPAI-F Domain 2, Sensing and acting (2.2 Give every actuator limits, a rate limit and a safe state). Read:* [Key concepts](#key-concepts)
 
-2. **A.** A constructor that refuses bad values makes the bug impossible to pass on. B is wrong: a comment enforces nothing. C is wrong: clamping hides the bad request instead of refusing it, and only in one driver. D is wrong: parsing late moves the error to the moment of motion. *PCPAI-F Domain 2, Sensing and acting (2.3 Keep the rules in a hardware-free Rust crate with a thin layer per board, and call or expose C).* Read: [The Rust Programming Language](https://doc.rust-lang.org/book/).
+**2. B.** Each way takes 60 / 5 = 12 seconds, so the motor has to run for 24. After 20 seconds it rests for 40, and then it runs for the last 4. (A) counts only the movement and forgets the rest (constraint 2). (C) adds a rest after each way. The motor needs only one, after 20 seconds of running. (D) has the right movement, but half of the rest. *PCPAI-F Domain 2, Sensing and acting (2.2 Give every actuator limits, a rate limit and a safe state). Read:* [The brick: the actuator limits](#the-brick-the-actuator-limits)
 
-3. **A.** Rate is a physical limit, like angle. B is wrong: battery use isn't the reason. C is wrong: the twin doesn't approve each degree. D is wrong: the model doesn't watch movement. *PCPAI-F Domain 2, Sensing and acting (2.2 Give every actuator limits, a rate limit and a safe state).* Read: [Blast radius](https://agentfactory.panaversity.org/managing-ai-workers/the-authority-envelope/blast-radius/).
+**3. D.** The way from 60 degrees takes 12 seconds, and only 9 have passed. An open switch is normal at this time. (A) is right when the time for the move is over and the switch is still open. (B) was true nine seconds ago. The motor has been running since then. (C) reports the command as if it were a measurement. The switch has not confirmed it. *PCPAI-F Domain 2, Sensing and acting (2.2 Give every actuator limits, a rate limit and a safe state). Read:* [Key concepts](#key-concepts)
 
-4. **C.** One set of limits, callable from more than one language. A is wrong: speed isn't the purpose. B is wrong: the Rust tests remain the main proof. D is wrong: it's a local interface, not a network door. *PCPAI-F Domain 2, Sensing and acting (2.3 Keep the rules in a hardware-free Rust crate with a thin layer per board, and call or expose C).* Read: [cbindgen](https://docs.rs/cbindgen/).
+**4. D.** The lamps went dark when the board stopped, so any other first level is a sudden change of light. From 0, the board can go up slowly. (A) is right when the lamps keep their level during a restart. Here they are dark, and this would be a jump of 80 points. (B) is a jump of 100 points in one moment (constraint 1). (C) is a level at which the hens don't peck, but it is still a jump of 25 points. *PCPAI-F Domain 2, Sensing and acting (2.2 Give every actuator limits, a rate limit and a safe state). Read:* [Key concepts](#key-concepts)
 
-5. **B.** A second target catches hardware leaking into the rules. A is wrong: the ESP32-S3 is the default board. C is wrong: tests run on the laptop with cargo test. D is wrong: MHS names no board. *PCPAI-F Domain 1, Physical AI, MHS and the Reflex Architecture (1.3 Say what MHS is and isn't today, and build toward it honestly behind one adapter).* Read: [Embassy](https://embassy.dev/).
+**5. C.** This controller takes no new code, but it reads limits from a card. If the list is written from the crate, both houses get the same values at each change. (A) makes two versions of the same rules, and this controller can't take in new code anyway. (B) needs a network, and this controller has none. (D) is the best way for a controller that can take in a library. Nobody can put new code into this one. *PCPAI-F Domain 2, Sensing and acting (2.3 Keep the rules in a hardware-free Rust crate with a thin layer per board, and call or expose C). Read:* [The brick: the actuator limits](#the-brick-the-actuator-limits)
 
-6. **D.** The limit shapes the action; it doesn't need to ban the buzzer. A is wrong: approval never lifts a device limit. B is wrong: a total ban is an over-reaction. C is wrong: rebooting doesn't handle a request. *PCPAI-F Domain 2, Sensing and acting (2.2 Give every actuator limits, a rate limit and a safe state).* Read: [28.4 Least privilege](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/least-privilege/).
+**6. A.** After 15 minutes the lamps are at 50 percent, where the hens peck, and the line may be out for days. The command was accepted in time, and the board can finish it alone. (B) brings the dark that calms hens, but far too fast (constraint 1). (C) sounds careful, but it would leave the hens at 50 percent for up to three days. (D) ends at a calm level, but nobody has asked for it, and it takes back a command that is still good. *PCPAI-F Domain 3, Safety by design (3.1 Put rules that must run continuously on the device, so the store is safe with no network). Read:* [Safety rules: The rails in the system](../docs/safety-rules.md#the-rails-in-the-system)
 
-7. **B.** One path to motion, through the limits. A is wrong: reporting after the move is too late. C is wrong: the twin is in the cloud; the limit is on the board. D is wrong: the worker is the brain, not the reflex. *PCPAI-F Domain 3, Safety by design (3.1 Put rules that must run continuously on the device, so the store is safe with no network).* Read: [28.5 Hooks as deterministic enforcement](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/hooks-as-deterministic-enforcement/).
+**7. C.** One round takes 32 seconds, so four rounds begin within two minutes: at 0, 32, 64 and 96 seconds. They give 4 x 8 = 32 seconds of sound. (A) fulfils the wish in the simplest way, but the buzzer may burn out in the middle of an alarm. (B) gives more sound, but it breaks the limit that protects the buzzer. (D) is right when the present one can't give enough sound. It gives 32 seconds. *PCPAI-F Domain 2, Sensing and acting (2.2 Give every actuator limits, a rate limit and a safe state). Read:* [The brick: the actuator limits](#the-brick-the-actuator-limits)
 
-8. **C.** Every actuator keeps its limits whoever may request it. A is wrong: harmless still has limits (for example no blinking that hides an alarm). B is wrong: the board itself still moves the vent by its rules. D is wrong: requesting a state isn't changing the limits. *PCPAI-F Domain 2, Sensing and acting (2.2 Give every actuator limits, a rate limit and a safe state).* Read: [28.4 Least privilege](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/least-privilege/).
+**8. B.** Whether eggs lie on the tray changes during the day, so the program has to look at the tray before each move. (A) is the same for every tray at every moment, so a type with a checked constructor can hold it. (C) is solved once, by a command type that can't be made without an end time. (D) is solved by giving each quantity a type of its own. *PCPAI-F Domain 2, Sensing and acting (2.3 Keep the rules in a hardware-free Rust crate with a thin layer per board, and call or expose C). Read:* [Key concepts](#key-concepts)
 
-9. **D.** Three checks exist because any one can fail. A is wrong: one check is a single point of failure. B is wrong: risk doesn't follow the calendar. C is wrong: the gate can check; it just isn't the last word. *PCPAI-F Domain 3, Safety by design (3.1 Put rules that must run continuously on the device, so the store is safe with no network).* Read: [28.3 Layers of defense](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/layers-of-defense/).
+**9. D.** With the time as an input, the crate needs no hardware and no system. It builds for both boards, and a test on a laptop can give it any time. (A) is right for something that only one board needs. This rule is the same on both, and two copies will drift apart. (B) has the same problem: every later change must be made twice. (C) repairs the second board and breaks the first one. *PCPAI-F Domain 2, Sensing and acting (2.3 Keep the rules in a hardware-free Rust crate with a thin layer per board, and call or expose C). Read:* [Step 2, The architecture](../step-02-readings-you-can-trust/README.md#the-architecture)
 
-10. **C.** The C test proves the exported function keeps the same rule. A is wrong: the C test should run without hardware. B is wrong: networking isn't in the rules crate. D is wrong: that's a build step, not a test of the limit. *PCPAI-F Domain 2, Sensing and acting (2.3 Keep the rules in a hardware-free Rust crate with a thin layer per board, and call or expose C).* Read: [cbindgen](https://docs.rs/cbindgen/).
+**10. B.** Only the voltage of the signal reaches the input. The door sensor sends 5 V, and the other two stay within 3.3 V. (A) looks at the supply. A sensor can run on 5 V and still send a lower signal. (C) is right for a distance sensor that sends its echo at 5 V. This one sends 3.0 V. (D) would put 5 V on an input that takes 3.3 V. *PCPAI-F Domain 2, Sensing and acting (2.4 Wire low-voltage parts safely: separate servo power, common ground, protected 3.3 V inputs). Read:* [Safety rules: Electrical safety (Kit track)](../docs/safety-rules.md#electrical-safety-kit-track)
 
-11. **A.** A safe state is chosen by the harm each failure causes. B is wrong: power use isn't the reason. C is wrong: servos rest wherever they were told. D is wrong: the vent doesn't affect Wi-Fi. *PCPAI-F Domain 2, Sensing and acting (2.2 Give every actuator limits, a rate limit and a safe state).* Read: [28.6 Fail closed](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/fail-closed/).
+**11. C.** The rule has to work with no line for days, so the board needs the value from a sensor of its own. (A) is fine for a value that changes slowly. This one is old after an hour. (B) keeps some air moving, but on a wet day it blows damp air into the grain. (D) is safe for a short time. After two days the grain begins to spoil. *PCPAI-F Domain 3, Safety by design (3.1 Put rules that must run continuously on the device, so the store is safe with no network). Read:* [Safety rules: The rails in the system](../docs/safety-rules.md#the-rails-in-the-system)
 
-12. **B.** Anything that moves on the bench needs your approval. A is wrong: a test can still move a real part. C is wrong: unsupervised motion is the opposite of safe. D is wrong: a test must never bypass a limit. *PCPAI-F Domain 2, Sensing and acting (2.4 Wire low-voltage parts safely: separate servo power, common ground, protected 3.3 V inputs).* Read: safety rules (docs/safety-rules.md).
+**12. D.** MHS is described with a reference file of measures, adjustables and limits. A PDF for customers is not something that software can use. (A) is one of the three ways in, and the startup's server already offers it. (B) doesn't exist. No specification is published, so there is nothing to test against. (C) is part of the shape, but the startup has it: the firmware checks the limits. *PCPAI-F Domain 1, Physical AI, MHS and the Reflex Architecture (1.3 Say what MHS is and isn't today, and build toward it honestly behind one adapter). Read:* [What the Model Hardware Standard is today: The shape, as Anthropic and Arm describe it](../docs/what-mhs-is-today.md#the-shape-as-anthropic-and-arm-describe-it)
 
 </details>
 

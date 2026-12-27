@@ -157,144 +157,170 @@ Use the work-checker skill on step-01-the-flour-store-and-its-day. Then run carg
 
 ## Practice questions
 
-> 📝 These questions are in the PCPAI-F style. They aren't graded and add nothing to the submission checklist. Answer each on your own first, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-physical-ai/practice/step-01.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** Shahid says the vent must open above 35 °C even when the bakery's Wi-Fi is down. Where should that rule live?
+> 📝 Twelve questions in the PCPAI-F style. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 27 December 2026, so if you answered them before that day, answer them again.
 
-- A. In the worker's standing duties, which wake on every reading and can act within a second.
-- B. In the site twin, which sees every reading the board sends and never needs the model to act.
-- C. In the policy gate, which already checks every vent command against the owner's limits.
-- D. On the board, in the rules crate, so it runs with no network, no cloud and no model at all.
+#### Case 1: Nine thousand chicks
 
-*Choose one.*
+> Safwan Poultry near Sahiwal raises 9,000 chicks in one shed. A startup has put a board on the wall. It reads the temperature every minute and moves the roof flaps. A site twin in the cloud keeps the shed's state, and an AI worker reads mails and makes requests.
+>
+> The board opens the flaps by itself above a set temperature. This value has to go down every Monday, because older birds need cooler air. On day one, the vet mailed the values for all six weeks. Rukhsana, the owner, approved them, and the board stored them with their dates.
+>
+> Every evening, the weather office sends a short text about the next day. If great heat is coming, Rukhsana wants the flaps open from ten in the morning. It helps, but the birds are safe without it.
+>
+> **Constraints**
+>
+> 1. The line to the cloud fails several times a month, for up to a day.
+> 2. For the first five weeks, cold air from open flaps can kill the chicks in an hour. These chicks are two weeks old.
+> 3. A command is valid for 30 seconds from the worker's request. The board closes the flaps on request only below 31 °C.
 
-**2.** Which statement about the Model Hardware Standard is accurate on 17 December 2026?
+**1.** Where does the early opening at ten belong? *Choose one.*
 
-- A. A driver and a reference file have been described, but no specification or SDK is published.
-- B. Version 1.0 of the specification is published, and the ESP32-S3 is among the certified boards.
-- C. MHS replaces OPC UA, so factory devices should plan to drop OPC UA once MHS arrives.
-- D. MHS is a Python SDK from Arm that every device must run, starting with Arm-based chips.
+- **A.** With the board, which keeps the last text in its flash
+- **B.** With the twin, which compares the text with a fixed number
+- **C.** With the board, which opens the flaps at ten on its own clock
+- **D.** With the worker, which reads the text and makes a request
 
-*Choose one.*
+**2.** The line fails on Sunday night and is still down on Monday. The board runs on without a break. Which value should its flap rule use on Monday? *Choose one.*
 
-**3.** A classmate writes "our firmware is MHS-compliant" in their capstone pitch. What should you tell them?
+- **A.** Last week's value, for now
+- **B.** The lowest value it has
+- **C.** None, with the flaps shut
+- **D.** This Monday's new value
 
-- A. Say "ready for MHS": no MHS specification is published yet to comply with.
-- B. Keep it: building to Anthropic's published description of the driver counts as compliance.
-- C. Change it to "MHS-certified", which is the accurate term while the standard is in preview.
-- D. Keep it, if the reference file follows the W3C Thing Description.
+**3.** Rukhsana asks the worker to close the flaps. The shed is at 29.4 °C the whole time. The logs, all on one clock, show:
 
-*Choose one.*
+```text
+10:59:44  worker: request, close flaps, from revision 14
+10:59:46  gate: Rukhsana may do this, allowed
+10:59:49  twin: still at revision 14, passed on
+11:00:21  board: command received, after a slow line
+```
 
-**4.** In the Reflex Architecture, what is the site twin's job?
+What should happen to the command? *Choose one.*
 
-- A. The brain: it decides what the store needs and plans the day's standing duties.
-- B. The spine: it holds the board's link and checks each command against state.
-- C. The reflexes: it opens the vent when the store gets hot, even with the model down.
-- D. The records: it is the source of truth for readings and the books, beside Neon.
+- **A.** The twin calls it back
+- **B.** The board closes the flaps
+- **C.** The board refuses it
+- **D.** The gate checks it again
 
-*Choose one.*
+#### Case 2: Wires in room four
 
-**5.** You wire a generic 5 V HC-SR04 to the ESP32-S3. What must you add?
+> Ilse builds a small control for room four of Pilzhof Adler, a mushroom farm near Kassel. A board gets its power over USB. A sensor above the water trough sends its echo pulse to the board. This pulse has the same voltage as the sensor's supply. The sensor gets 6 V from a holder with four cells, and the minus of that holder is joined to the board's ground.
+>
+> A small servo moves the air flap. It needs at least 4.8 V and has its own holder with four cells. The minus of this holder is joined to the board's ground too. In a first test, the holder gave 6.1 V at rest, and 4.0 V while the flap moved.
+>
+> A switch on the room's door closes when the door is shut. When the chip starts, it reads a few pins to choose how it starts. The switch's pin is not one of them.
+>
+> **Constraints**
+>
+> 1. An input of the board takes 3.3 V at most. It sees a pulse only from 2.5 V up.
+> 2. On Sundays, the door stands open to dry the floor. A blower then takes the board's usual place, so the board gets its power through a long, old USB cable.
 
-- A. A second USB cable to the sensor, so it has its own 5 V supply and can't load the board.
-- B. A voltage divider on its echo pin, since the board's inputs take 3.3 V, not 5 V.
-- C. A resistor in series with the trigger pin, because that is where the 5 V pulse enters.
-- D. Nothing extra: the ESP32-S3's inputs tolerate 5 V signals as long as the current is small.
+**4.** Ilse puts two resistors in line between the echo pin and ground. The board's input is joined between them. Which pair is right? *Choose one.*
 
-*Choose one.*
+- **A.** 2 kΩ on the sensor's side, 2 kΩ on the ground's side
+- **B.** 2 kΩ on the sensor's side, 1 kΩ on the ground's side
+- **C.** 1 kΩ on the sensor's side, 3 kΩ on the ground's side
+- **D.** 1 kΩ on the sensor's side, 2 kΩ on the ground's side
 
-**6.** Why does the vent servo get its own 4 x AA supply instead of the board's 3.3 V pin?
+**5.** In that test, the flap trembled and stopped at random places. What should Ilse do first? *Choose one.*
 
-- A. A servo's current spikes can brown out the board, so it shares only ground with it.
-- B. The servo needs about 12 V to move under load, which the board's pins can't supply.
-- C. The board's 3.3 V pin is an input only, so it can't power a servo or anything else.
-- D. A separate supply lets the servo hold its position when the board's commands are wrong.
+- **A.** Take the servo's plus and minus from the board's own pins
+- **B.** Lower the servo's signal with two resistors
+- **C.** Put four fresh cells into the servo's holder
+- **D.** Join the minus of the servo's holder to the board's ground
 
-*Choose one.*
+**6.** On the first Sunday, the board doesn't start, however often Ilse plugs it in. On Monday, it starts at the first try. What should Ilse change? *Choose one.*
 
-**7.** You are choosing a pin for the stop button. Claude suggests GPIO0. What is the problem?
+- **A.** The cable that powers the board
+- **B.** The door switch, for a new one
+- **C.** The firmware, by adding a watchdog
+- **D.** The pin that the door switch uses
 
-- A. GPIO0 is output-only on the ESP32-S3, so it can drive a light but can't read a button.
-- B. GPIO0 is reserved for the Wi-Fi radio on modules with PSRAM, so it can't be used at all.
-- C. GPIO0 is a strapping pin: holding it at boot can put the board into download mode.
-- D. Nothing: any free pin works for a button as long as it has a pull-up resistor.
+#### Single questions
 
-*Choose one.*
+**7.** A startup near Rosario offers a service to a barley cooperative. A board and an AI worker run the fans of its silos and log the temperature every minute. A silo is full for three to eight months a year. Some farmers bring barley that is too wet. Nobody measures that, and such barley can spoil in any silo. What should the price count? *Choose one.*
 
-**8.** Which part of the reference day should be checked without any network at all?
+- **A.** Each hour in which the worker runs a fan at the right time
+- **B.** Each silo that has a board, at one fixed fee per year
+- **C.** Each week in which a full silo stays in its agreed range
+- **D.** Each tonne of barley that is sold without any damage
 
-- A. 13:15, when the worker prepares a reorder for Nadia from Metro Flour's terms.
-- B. 14:10, when the readings from the Wi-Fi gap are sent and reconciled by the twin.
-- C. 07:30, when the morning readings are stored and the line for the brief is written.
-- D. 12:30, when the board opens the vent above 35 °C on its own, with no network and no model.
+**8.** A honey farm near Pécs has three drying rooms on one site. Each room has its own board and dryer, and a board sees only its own room. The site's supply can carry two dryers. If a third one starts, a breaker switches off all three for an hour, which does the honey no harm. Dryers start only when the worker asks. Where does the rule "two at a time" belong? *Choose one.*
 
-*Choose one.*
+- **A.** In each board, which refuses a third start
+- **B.** In the gate, as a limit for each dryer
+- **C.** In the worker's instructions, as a fixed rule
+- **D.** In the twin, which refuses a third start
 
-**9.** Ledger Desk prices the flour store service. Which unit fits outcome as a service best?
+**9.** Tariq left a mushroom farm near Sialkot on Friday, and was removed from the members' list the same day. On Saturday, the misters ran for five minutes. Nobody at the farm had asked for that. The records show:
 
-- A. Per sensor installed in the store.
-- B. Per model call the worker makes.
-- C. Per store-day kept inside Nadia's limits.
-- D. Per hour of Claude's time spent on the firmware.
+```text
+gate    Saturday: no requests
+twin    Saturday: no commands sent
+        06:31 board reports: misters on
+board   06:30 command "misters on, 5 min"
+        sender: a phone on the farm's Wi-Fi
+```
 
-*Choose one.*
+Which part has to be repaired first? *Choose one.*
 
-**10.** Why does `ARCHITECTURE.md` state its boundaries so a script can check them?
+- **A.** The Wi-Fi, which must get a new password today
+- **B.** The gate, which must read the list at each request
+- **C.** The board, which must listen only to its twin
+- **D.** The twin, which must know who has left the farm
 
-- A. The grader runs the script instead of reading the code, so it saves marking time.
-- B. Cargo refuses to build a workspace whose members don't declare their boundaries.
-- C. Agents write most of the code, so checks, not reading each line, govern it.
-- D. MHS requires an architecture file in this format.
+**10.** A startup in Tartu controls the fans of grain silos. The fans' limits are in the board's firmware. The worker calls the fan maker's own library in fourteen places of its code. No file describes what a fan can do. The founder wants one line for the website today. Which line is honest? *Choose one.*
 
-*Choose one.*
+- **A.** "With support for MHS from the first half of 2027."
+- **B.** "Built on the shape that Anthropic and Arm describe."
+- **C.** "No setting past a fan's limits, even with no internet."
+- **D.** "Ready for MHS, with a reference file for each fan."
 
-**11.** Arm says MHS can run on constrained chips. What has Arm not said?
+**11.** In January 2027, a dairy group in Leeuwarden asks for offers on the control of its cheese rooms. The work runs until 2029. One question is: "When will your system work with MHS? Give a date, or an event and a number of days." A startup has reference files and one adapter for its devices. What should it write? *Choose one.*
 
-- A. That fleets of devices can be operated across a network, not only one at a time.
-- B. Which chips it runs on, so on-chip ESP32-S3 support is still unknown today.
-- C. That each device keeps its own safety limits, whatever an agent asks of it.
-- D. That it contributed Device Connect, its Python framework, to the effort.
+- **A.** "Within 60 days after the specification is published."
+- **B.** Nothing, and leave this offer to a larger company.
+- **C.** "By 30 June 2027, when more details are expected."
+- **D.** "From the first day, through our driver's read and write."
 
-*Choose one.*
+**12.** An egg farm near Ballina has twelve sheds. The board in each shed has almost no free memory. Its chip maker has said nothing about MHS. A small computer in the farm's office already takes in the readings of all twelve. For which place should the farm plan an MHS driver? *Choose one.*
 
-**12.** Your teammate wants the worker's model to decide when the vent opens, "because it understands context". What is the best answer?
-
-- A. Agree, and give the model a fast path that skips the gate for urgent vent commands.
-- B. Agree, as long as the model comes from a provider with strong spatial reasoning.
-- C. Agree, but only during working hours, when Shahid is on site to watch the store.
-- D. The model may propose; the board decides, and opens the vent with the model down.
-
-*Choose one.*
+- **A.** The small computer in the office
+- **B.** New boards from a named chip partner
+- **C.** The AI worker's own code in the cloud
+- **D.** The present board in each shed
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **D.** A rule that must run continuously belongs in the reflexes, which keep working when the link is down. A is wrong: the worker needs the network to receive readings, so it can't act during the drop. B is wrong: the twin is in the cloud and loses the board when the Wi-Fi drops. C is wrong: the gate only checks commands; it never starts an action on its own. *PCPAI-F Domain 3, Safety by design (3.1 Put rules that must run continuously on the device, so the store is safe with no network).* Read: [40.7 The equipment contracts](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ai-workers-from-bricks/the-equipment-contracts/).
+**1. D.** Somebody has to understand a text, and the birds are safe if the opening fails once. So this job may depend on the line and the model. (A) protects against a broken line, but the board can't read a text, and nothing bad happens without the early opening. (B) is right when the forecast is a plain number. The twin only compares numbers, and this is a written text. (C) is right for something that must happen every day. On a cool day, this would let cold air in on the chicks (constraint 2). *PCPAI-F Domain 1, Physical AI, MHS and the Reflex Architecture (1.2 Place each job in the brain, the spine or the reflexes, and explain the three checks). Read:* [Key concepts](#key-concepts)
 
-2. **A.** It is a research preview; the shape has been described, nothing more. B is wrong: no specification is published and no board is certified. C is wrong: MHS is described as a layer over existing standards, not a replacement. D is wrong: Device Connect is Arm's Python contribution, not MHS itself, and nothing says every device runs it. *PCPAI-F Domain 1, Physical AI, MHS and the Reflex Architecture (1.3 Say what MHS is and isn't today, and build toward it honestly behind one adapter).* Read: [Anthropic: MHS research preview](https://www.anthropic.com/news/model-hardware-standard-research-preview).
+**2. D.** The board has all six values with their dates, and the owner has approved them. So the change needs no line. (A) is right when the new value still has to come over the line. Here the board stored it on day one, and older birds need cooler air. (B) is meant for birds of six weeks. For these chicks, the flaps would open too early and let cold air in (constraint 2). (C) avoids the cold, but it stops the rule that protects the birds from heat, for up to a day. *PCPAI-F Domain 3, Safety by design (3.1 Put rules that must run continuously on the device, so the store is safe with no network). Read:* [Safety rules: The rails in the system](../docs/safety-rules.md#the-rails-in-the-system)
 
-3. **A.** Compliance needs a published standard; the honest claim is readiness behind an adapter. B is wrong: a description isn't a specification you can be checked against. C is wrong: there is no certification either; that claim is worse. D is wrong: the Thing Description is a model for the file, not MHS itself. *PCPAI-F Domain 1, Physical AI, MHS and the Reflex Architecture (1.3 Say what MHS is and isn't today, and build toward it honestly behind one adapter).* Read: [Anthropic and Arm on MHS](https://www.anthropic.com/news/model-hardware-standard-arm).
+**3. C.** The request was made at 10:59:44, so the command ended at 11:00:14 (constraint 3). It was still good at the gate and at the twin, so only the board can stop it. (A) would be right if the twin still had it. The twin passed it on when it was valid. (B) seems fine, because person, revision and temperature are all in order. But the command is seven seconds too old. (D) is a check that comes before the twin, and the gate's answer was correct at that time. *PCPAI-F Domain 1, Physical AI, MHS and the Reflex Architecture (1.2 Place each job in the brain, the spine or the reflexes, and explain the three checks). Read:* [Safety rules: The rails in the system](../docs/safety-rules.md#the-rails-in-the-system)
 
-4. **B.** The twin is check 2, between the worker's gate and the board's limits. A is wrong: deciding is the worker's job, in the brain. C is wrong: the board's own rule opens the vent; the twin isn't on the board. D is wrong: the books live in Neon, not in the twin. *PCPAI-F Domain 1, Physical AI, MHS and the Reflex Architecture (1.2 Place each job in the brain, the spine or the reflexes, and explain the three checks).* Read: [40.7 The equipment contracts](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ai-workers-from-bricks/the-equipment-contracts/).
+**4. A.** The input gets the share of the resistor on the ground's side: 6 V x 2 / 4 = 3.0 V. That is under 3.3 V and over 2.5 V (constraint 1). (B) gives 2.0 V. That is safe, but the board would not see the pulse. (C) gives 4.5 V, which is far too much for the input. (D) is the usual pair for a sensor with a lower supply. From 6 V it lets 4.0 V through. *PCPAI-F Domain 2, Sensing and acting (2.4 Wire low-voltage parts safely: separate servo power, common ground, protected 3.3 V inputs). Read:* [Safety rules: Electrical safety (Kit track)](../docs/safety-rules.md#electrical-safety-kit-track)
 
-5. **B.** The echo pin sends 5 V back; a divider brings it to a safe level. A is wrong: power isn't the problem; the echo signal's voltage is. C is wrong: the trigger is an output from the board; the risk is on the echo input. D is wrong: the ESP32-S3's inputs are 3.3 V and can be damaged by 5 V. *PCPAI-F Domain 2, Sensing and acting (2.4 Wire low-voltage parts safely: separate servo power, common ground, protected 3.3 V inputs).* Read: [The Rust on ESP Book](https://docs.espressif.com/projects/rust/book/).
+**5. C.** The holder falls to 4.0 V as soon as the servo needs current, and the servo needs 4.8 V. Fresh cells hold their voltage better. (A) would end the trouble with the cells, but the servo would then draw its current through the board. (B) is for a voltage that is too high for an input of the board. This signal leaves the board. (D) is the usual cure for a servo that trembles. Here the two are already joined. *PCPAI-F Domain 2, Sensing and acting (2.4 Wire low-voltage parts safely: separate servo power, common ground, protected 3.3 V inputs). Read:* [Step 19, Key concepts](../step-19-from-simulator-to-the-bench/README.md#key-concepts)
 
-6. **A.** Separate power with a common ground keeps the board stable and the signal meaningful. B is wrong: a micro servo runs on about 5 V, not 12 V. C is wrong: pins can be outputs; the issue is current, not direction. D is wrong: the supply doesn't give the servo its own will; it still follows the signal. *PCPAI-F Domain 2, Sensing and acting (2.4 Wire low-voltage parts safely: separate servo power, common ground, protected 3.3 V inputs).* Read: [The Rust on ESP Book](https://docs.espressif.com/projects/rust/book/).
+**6. A.** Two things are different on Sundays: the open door and the cable (constraint 2). The chip doesn't look at the switch's pin when it starts, so the cable is left. (B) changes nothing. An open switch is normal on a Sunday, and it has no part in the start. (C) helps against a task that hangs while the firmware runs. Here the firmware never starts. (D) is right when the chip reads this pin at the start. An open door would then make it start in another way. *PCPAI-F Domain 2, Sensing and acting (2.4 Wire low-voltage parts safely: separate servo power, common ground, protected 3.3 V inputs). Read:* [Step 19, Key concepts](../step-19-from-simulator-to-the-bench/README.md#key-concepts)
 
-7. **C.** Strapping pins change how the board boots, so a held stop button could stop it starting. A is wrong: GPIO0 can read inputs; its boot role is the issue. B is wrong: Wi-Fi doesn't reserve GPIO0. D is wrong: boot, USB and flash pins aren't safe choices for every part. *PCPAI-F Domain 2, Sensing and acting (2.4 Wire low-voltage parts safely: separate servo power, common ground, protected 3.3 V inputs).* Read: [ESP-IDF programming guide (ESP32-S3)](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/).
+**7. C.** The logs prove the range, and the startup controls it. The state of the barley also depends on how wet it came in. (A) counts the work and not the result. A cool week with few fan hours would earn almost nothing. (B) is simple, but the cooperative pays the same for an empty silo or for one that got too hot. (D) is closer to what the cooperative earns, and is right when the startup controls it. Here wet barley would spoil at the startup's cost. *PCPAI-F Domain 1, Physical AI, MHS and the Reflex Architecture (1.1 Explain where AI-native factories and physical AI are heading, and price a physical outcome). Read:* [Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/)
 
-8. **D.** The 12:30 event is a reflex and must not depend on the link. A is wrong: the reorder needs the books and Nadia's approval, both in the cloud. B is wrong: reconciliation happens in the twin after reconnect. C is wrong: the brief is written by the worker in the cloud. *PCPAI-F Domain 1, Physical AI, MHS and the Reflex Architecture (1.2 Place each job in the brain, the spine or the reflexes, and explain the three checks).* Read: [40.7 The equipment contracts](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ai-workers-from-bricks/the-equipment-contracts/).
+**8. D.** The twin holds the state of the whole site, so it knows how many dryers are running. No harm comes if the rule fails once. (A) is the place for a rule about the board's own room. A board doesn't know what the other two are doing. (B) is the place for a value that one dryer may never pass. Each start here is allowed when it stands alone. (C) helps the worker to plan well, but instructions are only a request, and two tasks may ask at the same moment. *PCPAI-F Domain 1, Physical AI, MHS and the Reflex Architecture (1.2 Place each job in the brain, the spine or the reflexes, and explain the three checks). Read:* [Key concepts](#key-concepts)
 
-9. **C.** Nadia buys a store kept in range, so the price follows that outcome. A is wrong: sensors are inputs, not the outcome. B is wrong: model calls are Ledger Desk's cost, not the client's value. D is wrong: build time is a cost, not what the client gets. *PCPAI-F Domain 1, Physical AI, MHS and the Reflex Architecture (1.1 Explain where AI-native factories and physical AI are heading, and price a physical outcome).* Read: [Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/).
+**9. C.** The command never passed the gate or the twin. The board took it straight from the local network. (A) is a good idea, but any other phone on the Wi-Fi could still move the misters. (B) is right when a request of a former member has passed the gate. The gate saw no request. (D) sent nothing, so a better check there would not have stopped this command. *PCPAI-F Domain 1, Physical AI, MHS and the Reflex Architecture (1.2 Place each job in the brain, the spine or the reflexes, and explain the three checks). Read:* [Safety rules: The rails in the system](../docs/safety-rules.md#the-rails-in-the-system)
 
-10. **C.** Architecture is the control when nobody reads every line. A is wrong: graders read your code and evidence too; the script supports, not replaces. B is wrong: Cargo doesn't read it. D is wrong: MHS publishes no such requirement. *PCPAI-F Domain 1, Physical AI, MHS and the Reflex Architecture (1.2 Place each job in the brain, the spine or the reflexes, and explain the three checks).* Read: [40.1 A worker made of bricks](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ai-workers-from-bricks/a-worker-made-of-bricks/).
+**10. C.** The limits are in the firmware, so the board refuses such a setting by itself. This is the one thing in the list that is built. (A) promises a date that nobody has given. More details are expected then, not a finished standard. (B) names a shape in which a reference file describes each device. This product has no such file. (D) is a good line for a product with such files and one adapter. This one has neither. *PCPAI-F Domain 1, Physical AI, MHS and the Reflex Architecture (1.3 Say what MHS is and isn't today, and build toward it honestly behind one adapter). Read:* [What the Model Hardware Standard is today: How the bootcamp gets you ready](../docs/what-mhs-is-today.md#how-the-bootcamp-gets-you-ready)
 
-11. **B.** No chips are named; the chip partners named are Arm-based. A is wrong: Arm did describe fleets across a network. C is wrong: device-held limits are part of the described shape. D is wrong: Arm did contribute Device Connect. *PCPAI-F Domain 1, Physical AI, MHS and the Reflex Architecture (1.3 Say what MHS is and isn't today, and build toward it honestly behind one adapter).* Read: [Arm newsroom: MHS](https://newsroom.arm.com/news/arm-anthropic-model-hardware-standard).
+**11. A.** The work can start only when there is a specification, and nobody has given a date for that. The group accepts an event and a number of days. (B) is right when the group wants a working link at a fixed date. This question leaves room for an honest answer. (C) ties the startup to a date that depends on others. Details may come by then, or later. (D) sounds true, because MHS is described with read and write. But no driver format is published, so nothing can work with it yet. *PCPAI-F Domain 1, Physical AI, MHS and the Reflex Architecture (1.3 Say what MHS is and isn't today, and build toward it honestly behind one adapter). Read:* [What the Model Hardware Standard is today: What isn't published](../docs/what-mhs-is-today.md#what-isnt-published)
 
-12. **D.** The model proposes; three checks and the device decide. Reflexes can't wait for a model. A is wrong: skipping the gate breaks a rail and leaves no audit. B is wrong: no model is a substitute for a reflex; Anthropic itself says physical reasoning needs oversight. C is wrong: heat doesn't follow working hours, and the rule must run with nobody there. *PCPAI-F Domain 1, Physical AI, MHS and the Reflex Architecture (1.2 Place each job in the brain, the spine or the reflexes, and explain the three checks).* Read: [28.3 Layers of defense](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/layers-of-defense/).
+**12. A.** A driver may run on a computer beside the devices. This one already reaches all twelve boards, whatever chip they have. (B) may become a good way later. Today it means twelve new boards for something that the office computer can do. (C) puts the driver far away from the devices, and a driver sits between a computer and a device. (D) fits what Arm says about small chips. But no chips are named, and these boards have no room left. *PCPAI-F Domain 1, Physical AI, MHS and the Reflex Architecture (1.3 Say what MHS is and isn't today, and build toward it honestly behind one adapter). Read:* [What the Model Hardware Standard is today: Which board, and the routes into MHS](../docs/what-mhs-is-today.md#which-board-and-the-routes-into-mhs)
 
 </details>
 

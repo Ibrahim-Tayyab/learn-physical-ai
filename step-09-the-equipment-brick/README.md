@@ -156,144 +156,185 @@ Use the work-checker skill on step-09-the-equipment-brick. Then run cargo test i
 
 ## Practice questions
 
-> 📝 These questions are in the PCPAI-F style. They aren't graded and add nothing to the submission checklist. Answer each on your own first, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-physical-ai/practice/step-09.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** The worker sends a vent request, the link stalls and the worker retries with the same id. What should the twin do?
+> 📝 Twelve questions in the PCPAI-F style. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 27 December 2026, so if you answered them before that day, answer them again.
 
-- A. Return the first request's answer and send nothing new.
-- B. Send the request again, since the first one may have been lost.
-- C. Refuse it, since repeated ids are a sign of an attack.
-- D. Ask Nadia to confirm the retry before sending it.
+#### Case 1: Nights in the drying hall
 
-*Choose one.*
+> Nordlin Laundry in Tromso dries hospital sheets in one large hall. A board measures the humidity there once a minute, and moves the roof vent by its own rules. The worker may ask for a change too. The board writes its readings to flash, and sends them to the site twin over the hall's Wi-Fi. The table in the cloud stores each reading once, under the reading's key.
+>
+> The building's owner switches the Wi-Fi off every night from 21:00 to 07:00. The board has room for 400 entries in flash. An entry is one line, with its key, its times and up to four values.
+>
+> **Constraints**
+>
+> 1. The hospital's record needs an entry for every ten minutes of the night. It must also show the highest humidity in them, even if that lasted only one minute.
+> 2. The board restarts a few times a week, sometimes at night. Its counter then begins again at 1. Its clock has a battery of its own, and keeps the right time.
+> 3. A request to the vent expires 120 seconds after it is made. When the board has run a request, it writes a note in flash, with the time.
 
-**2.** Which answers should a device request be able to return through the equipment contract?
+**1.** What should the board write to flash during the night? *Choose one.*
 
-- A. True or false, so the worker's logic stays simple.
-- B. Done, refused, pending or expired, with a reason.
-- C. A free-text message from the board, passed through.
-- D. Done, or an exception that the worker must catch.
+- **A.** Every reading, and drop the oldest one when no room is left
+- **B.** One line for each ten minutes, with the highest and lowest value
+- **C.** Every reading, and stop saving new ones when no room is left
+- **D.** Every second reading, with a count of the ones that were left out
 
-*Choose one.*
+**2.** The board has one sensor. From what should an entry's key be made, so that the cloud can store it once? *Choose one.*
 
-**3.** The Wi-Fi is down from 14:00 to 14:10. What should Imran's humidity records show afterwards?
+- **A.** From the board's name and the time when it arrives
+- **B.** From the board's name and a hash of its values
+- **C.** From the board's name and the time on its own clock
+- **D.** From the board's name and the number on its counter
 
-- A. One reading at 14:10, since the latest value already covers the whole gap.
-- B. Ten readings, all timed 14:10 when they arrived.
-- C. Ten readings with their original times, each stored once.
-- D. A gap, since readings taken offline can't be trusted.
+**3.** The worker asked for the vent just before the Wi-Fi went off one evening. The logs show:
 
-*Choose one.*
+```text
+20:59:52  twin    request r-71, vent to 60, sent to the board
+21:00:00  twin    link lost, no answer to r-71
+07:00:04  board   hello: vent at 20, last note is r-71, 20:59:58
+```
 
-**4.** After a gap, desired state says vent 45° from a command that expired at 14:04, and the board reports 90°. What does reconciliation do?
+At 07:01, the worker calls `status` for r-71. What should it get? *Choose one.*
 
-- A. Resends the command, since desired and reported state must always match.
-- B. Changes desired to 90°, since the board's report is always right.
-- C. Restarts the board, so the mismatch clears and both sides start fresh.
-- D. Records the difference for a fresh decision; it never resends the expired command.
+- **A.** Refused, with the vent at 20 as the reason
+- **B.** Done, with the time in the note as the reason
+- **C.** Pending, until the vent has been looked at
+- **D.** Expired, with the lost link as the reason
 
-*Choose one.*
+#### Case 2: Two windows in the spa
 
-**5.** The board's offline buffer fills during an all-night outage. Which policy keeps the rules safe?
+> The Hotel Verano in Cadiz has a spa with a steam room and a pool hall. Each room has a roof window with a board of its own. The two boards can't hear each other. Both are linked to the hotel's one site twin.
+>
+> The hotel's worker looks at the spa every twenty minutes, and asks for changes through the equipment contract. The twin stores each request's id with its answer. When an id comes a second time, the worker gets the stored answer back, and nothing is sent to a board.
+>
+> **Constraints**
+>
+> 1. The windows must not both be open, because guests complain about the cold draught. It is not a danger, and a minute's delay does no harm.
+> 2. A window needs about three minutes to open. A switch at the end of its way tells the board that it is fully open.
+> 3. The steam room's board refuses to open its window while the room is hotter than 45 degrees.
+> 4. The worker is sometimes down for an hour when it is updated. The windows can also be moved by hand, at the wall.
 
-- A. Drop the oldest and count the drops, never blocking the rules.
-- B. Stop taking readings until the link returns, to save the buffer.
-- C. Pause the vent rule for a while to free memory for the buffer.
-- D. Grow the buffer into the heap until the board has to restart.
+**4.** At 10:00 the steam room was at 47 degrees. The worker asked for its window as w-10, and the board got the request. The worker then restarted, and never saw the answer. At 10:20 the room is at 41 degrees, and the worker still wants the window open. What should it send? *Choose one.*
 
-*Choose one.*
+- **A.** Nothing, until `status` says that w-10 has expired
+- **B.** A request with a new id, based on the twin's state now
+- **C.** A request with a new id, based on the state at 10:00
+- **D.** The same request again, still under the id w-10
 
-**6.** Why does the board send `hello` before its buffered readings on reconnect?
+**5.** The worker has asked for the pool hall's window. The log shows:
 
-- A. Because the twin can't accept any readings before a hello.
-- B. So the twin can delete readings older than the hello's time.
-- C. To ask the twin which of the buffered readings it wants.
-- D. So the twin knows the firmware, latch and reference version first.
+```text
+11:00:01  twin    both windows reported shut
+11:00:02  board   request accepted, motor on
+11:00:42  board   switch closed, motor off
+```
 
-*Choose one.*
+At 11:01, the worker calls `status`. What should the tool's text say about the window? *Choose one.*
 
-**7.** Why does the twin keep request ids for at least the longest command lifetime?
+- **A.** It is still on its way, and will be fully open at 11:03
+- **B.** The switch reports it open, but somebody should look
+- **C.** It is still shut, since the board has not run the request
+- **D.** It is fully open, since the switch at its end has closed
 
-- A. Because Durable Object storage can't delete keys any sooner than an hour after writing.
-- B. A retry can come any time before expiry and must find the first answer.
-- C. So the books can show every command the worker ever sent, forever.
-- D. Because the board resends recent command ids every hour as a check.
+**6.** On another day, the pool hall's window is shut. The steam room is at 47 degrees, and its window has been open since 10:40. At 11:20, the worker asks for the pool hall's window to be opened. What should happen to this request? *Choose one.*
 
-*Choose one.*
+- **A.** The hotel's site twin turns it down
+- **B.** The pool hall's board turns it down
+- **C.** The steam room's board turns it down
+- **D.** The pool hall's board runs it at once
 
-**8.** What does the equipment contract hide from the worker?
+#### Single questions
 
-- A. The store's limits, so the worker isn't tempted past them.
-- B. Refusals, so the worker isn't confused by them.
-- C. The link, revisions, buffers and retries.
-- D. Which company the device belongs to, so nothing leaks.
+**7.** An apartment block in Oran has a water tank on its roof. People use 3,000 litres between 07:00 and 09:00, and 150 an hour after that. At 06:10, the worker asks for a refill for the morning. The link is down, and the request expires. At 08:55 the link is back, and the tank holds 2,500 litres. It fills by itself at 22:00 every day, when water costs half as much. What should the worker do now? *Choose one.*
 
-*Choose one.*
+- **A.** Record the gap, and make no new request today
+- **B.** Ask for the refill again, on the tank's state now
+- **C.** Call the caretaker, to open the fill valve by hand
+- **D.** Send the 06:10 request once more, under its old id
 
-**9.** A test sends the same buffered batch twice after a reconnect. What should it assert?
+**8.** A firm in Porto runs three laundry shops with nine boards. Two shops stand side by side, each with its own address and Wi-Fi. They take hot water from one tank, which can feed only two machines at a time. The third shop is across the city, with a tank of its own. How many site twins should the team set up? *Choose one.*
 
-- A. Each reading is in Neon once; the second send changes nothing.
-- B. The second batch is refused with an error the board must handle.
-- C. The board crashes and restarts, then sends the batch again.
-- D. Neon holds both copies, with the second marked as a duplicate.
+- **A.** Three: every shop gets one of its own
+- **B.** Two: the shops side by side share one
+- **C.** Nine: every board gets one of its own
+- **D.** One: the firm's nine boards all share it
 
-*Choose one.*
+**9.** A school in Mendoza has a pool with one board. The caretaker switches the link off from Friday 18:00 to Monday 06:00. The board can keep 64,000 bytes in flash, and 5,000 of them are for alarms. Each reading takes 100 bytes. The school wants as many readings as possible, but none may be lost. How often should the board save one at weekends? *Choose one.*
 
-**10.** A reboot happens at 14:05, in the middle of the gap. What must be true at 14:10?
+- **A.** Every 10 minutes
+- **B.** Every 6 minutes
+- **C.** Every 5 minutes
+- **D.** Every 8 minutes
 
-- A. Readings before 14:05 are lost, which is acceptable after a reboot.
-- B. The board resends its whole history since 07:30 to be on the safe side.
-- C. Readings from before the reboot are still sent, since the buffer is in flash.
-- D. The board won't reconnect until a person resets it on site.
+**10.** A gym in Tartu has a board that reads the air once a minute. After a gap in the link, the log shows:
 
-*Choose one.*
+```text
+last confirmed reading           00:51
+link lost                        01:00
+link back                        03:00
+dropped by the board             0
+sent after the gap               128 readings, 00:52 to 02:59
+new rows in the table            120 readings, 01:00 to 02:59
+ids that had a row already       8 readings, 00:52 to 00:59
+```
 
-**11.** Crescent Sweets' worker sends a request with an id that Sunrise used earlier. What should happen?
+What should the team do about the eight readings? *Choose one.*
 
-- A. It gets Sunrise's stored answer, because the request ids match.
-- B. It is refused outright, because request ids must be unique across all the companies.
-- C. It cancels Sunrise's request, since the newer request wins.
-- D. It's a new request in Crescent's twin; it can't reach Sunrise's answer.
+- **A.** Leave them, since the night's record is complete
+- **B.** Send all 128 again, until 128 new rows are there
+- **C.** Give them new ids, and let the board send them again
+- **D.** Mark 00:52 to 00:59 as a gap in the night's record
 
-*Choose one.*
+**11.** At 16:30, a swimming teacher in Izmir asks the worker: "Is it warm enough for the small children?" Water changes slowly, so each measure has its own longest age. `read` returns:
 
-**12.** Which part of the system decides whether to try the vent again after reconciliation finds a difference?
+```text
+measure      value    taken    counts for
+pool water   29.5     16:06    30 minutes
+hall air     27.0     16:25     3 minutes
+```
 
-- A. The twin, automatically and repeatedly, until desired and reported state match.
-- B. The worker, as a fresh request through the gate, or a person.
-- C. The board, which retries until the vent obeys.
-- D. Neon, through a trigger on the readings table.
+What should the worker answer? *Choose one.*
 
-*Choose one.*
+- **A.** The water is at 29.5, and there is no fresh value for the air
+- **B.** The air was at 27.0, and there is no fresh value for the water
+- **C.** There is no fresh value for the water, and none for the air
+- **D.** The water is at 29.5, and the hall's air is at 27.0 degrees
+
+**12.** A startup in Accra runs one worker for forty small car washes, and each is a company of its own. The worker builds a request's id from the duty and the hour, such as `foam-0900`. So it can send the same request again after a crash. All requests go into one table with a unique id. At nine, only one car wash gets its row, and the other 39 fail. What should the startup change? *Choose one.*
+
+- **A.** Give each of the forty car washes a database of its own
+- **B.** Let the worker write the car wash's name at the start of the id
+- **C.** Build each id from a random number, so that no two are the same
+- **D.** Make the company, from the verified sign-in, part of the table's key
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **A.** An idempotency key makes a retry safe: one effect, however many sends. B is wrong: sending again could move the vent twice. C is wrong: retries are normal; refusing breaks honest callers. D is wrong: a retry isn't a new decision. *PCPAI-F Domain 4, The device link and the twin (4.4 Give every command an id, an expiry and a revision, checked by the twin and the board).* Read: [34.5 The handoff that can go wrong](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/the-handoff-that-can-go-wrong/).
+**1. B.** The night has 600 minutes, and there is room for 400 entries. Sixty lines cover the whole night, and each one still shows a peak of one minute (constraint 1). (A) is the usual rule for a full buffer, and it fits a gap of up to 400 minutes. Here the first 200 minutes of every night would be lost. (C) keeps the start of the night, but loses everything after about 03:40. (D) fits, with 300 entries. But a peak that lasts one minute may fall into a reading that was left out (constraint 1). *PCPAI-F Domain 4, The device link and the twin (4.5 Buffer readings offline with ids and store each once). Read:* [Instructions](#instructions)
 
-2. **B.** A fixed set of answers lets the worker act on each one clearly. A is wrong: true or false hides why. C is wrong: free text is hard to act on and may carry injected text. D is wrong: an exception doesn't say refused versus expired. *PCPAI-F Domain 5, Devices as tools (5.2 Design MCP tools for devices that discover, read and request rather than command).* Read: [40.7 The equipment contracts](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ai-workers-from-bricks/the-equipment-contracts/).
+**2. C.** The board's clock stays right through a restart (constraint 2). So the time is new for each entry, and it is the same when the entry is sent twice. (A) changes when the same entry is sent a second time, so it would be stored twice. (B) is the same for two entries with equal values, and one of them would be lost. On a quiet night, that is common. (D) is the simple way when the counter never goes back. Here it begins again at 1, so new entries would get old keys and be thrown away (constraint 2). *PCPAI-F Domain 4, The device link and the twin (4.5 Buffer readings offline with ids and store each once). Read:* [42.3 Time on a weak link](https://agentfactory.panaversity.org/physical-ai-workers/the-link-the-twin-and-mhs/time-on-a-weak-link/)
 
-3. **C.** Buffered readings keep their ids and the times they were taken. A is wrong: a single value hides two hours of humidity history. B is wrong: arrival time isn't when the reading was taken. D is wrong: the board's own readings are as trustworthy offline. *PCPAI-F Domain 4, The device link and the twin (4.5 Buffer readings offline with ids and store each once).* Read: [38.5 The business record](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ambient-ai-workers/the-business-record/).
+**3. B.** The board writes its note when it has run a request, and r-71 has one, six seconds after it was made (constraint 3). Only the answer was lost. Since then, the board has moved the vent by its own rules. (A) is for a request that a check has turned down. Nothing turned this one down. (C) is right while the request can still run. This one has run, and the vent's place in the morning can't change that. (D) is right when the board has no note of r-71. The link was lost only after the board had run it. *PCPAI-F Domain 4, The device link and the twin (4.4 Give every command an id, an expiry and a revision, checked by the twin and the board). Read:* [The brick: the equipment brick for devices](#the-brick-the-equipment-brick-for-devices)
 
-4. **D.** Expired means expired; reconciliation reports, a person or the worker decides anew. A is wrong: resending an expired command is queuing by another name. B is wrong: silently rewriting desired hides what happened. C is wrong: a restart doesn't resolve a disagreement about intent. *PCPAI-F Domain 3, Safety by design (3.5 Recover from faults without running stale commands).* Read: [40.7 The equipment contracts](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ai-workers-from-bricks/the-equipment-contracts/).
+**4. B.** At 47 degrees, the board refused w-10 (constraint 3). That answer is stored, so the old id can only bring the refusal back. This is a fresh decision on the state at 10:20. (A) waits for something that never comes. The answer to w-10 is a refusal, and it stays one. (C) names an old revision, and the twin refuses a request that was decided on an old picture. (D) is the usual way when an answer was lost, because nothing can run twice. Here it would only return the stored refusal. *PCPAI-F Domain 4, The device link and the twin (4.4 Give every command an id, an expiry and a revision, checked by the twin and the board). Read:* [The architecture](#the-architecture)
 
-5. **A.** A bounded buffer with an honest drop count protects the reflexes and tells Imran what's missing. B is wrong: the rules need fresh readings. C is wrong: the rules must never give way to the buffer. D is wrong: running out of memory is a crash. *PCPAI-F Domain 4, The device link and the twin (4.5 Buffer readings offline with ids and store each once).* Read: [ESP-IDF non-volatile storage](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/storage/nvs_flash.html).
+**5. B.** A window needs about three minutes, and this switch closed after 40 seconds (constraint 2). The report can't be true as it stands, so the text says what was reported and that it is not proved. (A) is right while the motor runs. The log shows that it went off at 11:00:42. (C) is right when the motor never started. This one ran for 40 seconds, so nobody knows where the window stands. (D) is right when the switch closes after about three minutes. Here it closed far too early, so the switch may be faulty. *PCPAI-F Domain 5, Devices as tools (5.2 Design MCP tools for devices that discover, read and request rather than command). Read:* [Step 2, What good looks like](../step-02-readings-you-can-trust/README.md#what-good-looks-like)
 
-6. **D.** State first, then history, then reconciliation. A is wrong: that's a design choice here, not a platform limit. B is wrong: old readings are kept, not deleted. C is wrong: the board sends all it has; the twin dedupes. *PCPAI-F Domain 4, The device link and the twin (4.2 Hold a site's link in a hibernating Durable Object with desired and reported state).* Read: [40.7 The equipment contracts](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ai-workers-from-bricks/the-equipment-contracts/).
+**6. A.** The two windows must not both be open (constraint 1). Only the twin knows the state of both, because the boards can't hear each other. (B) is right for a limit of the pool hall's own window. This board can't know that the other window is open. (C) never hears of the request, because it goes to another board. Its limit of 45 degrees is only about its own window. (D) is right when the other window is shut. Here guests would sit in a draught. *PCPAI-F Domain 1, Physical AI, MHS and the Reflex Architecture (1.2 Place each job in the brain, the spine or the reflexes, and explain the three checks). Read:* [Step 6, The brick: the site twin](../step-06-the-site-twin/README.md#the-brick-the-site-twin)
 
-7. **B.** The idempotency window must cover the whole life of a command. A is wrong: storage can delete any time. C is wrong: the audit, not the id table, is the permanent record. D is wrong: boards don't resend on a timer. *PCPAI-F Domain 4, The device link and the twin (4.4 Give every command an id, an expiry and a revision, checked by the twin and the board).* Read: [Durable Objects](https://developers.cloudflare.com/durable-objects/).
+**7. A.** The refill was for the morning, and the morning is over. Until 22:00 people need about 2,100 litres, so the 2,500 in the tank are enough. Then it fills at half the price. (B) is right when the reason for a request still holds after the gap. Here it is gone. (C) is right when the tank would run dry before the link is back. The link is back, and there is water enough. (D) would run a decision that is almost three hours old. An expired request is never sent again. *PCPAI-F Domain 3, Safety by design (3.5 Recover from faults without running stale commands). Read:* [The rails](#the-rails)
 
-8. **C.** A contract hides mechanics and keeps what the caller needs to decide. A is wrong: limits are part of describe, so the worker can explain them. B is wrong: refusals must be visible and explained. D is wrong: the company is fixed by identity; hiding it isn't the contract's job. *PCPAI-F Domain 5, Devices as tools (5.2 Design MCP tools for devices that discover, read and request rather than command).* Read: [40.1 A worker made of bricks](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ai-workers-from-bricks/a-worker-made-of-bricks/).
+**8. B.** A twin must see everything that decides whether a command is safe. The two shops use the same tank, so one twin has to count their machines together. (A) is right when nothing in one shop touches another. Here, two twins could each allow two machines, and four would draw from the tank. (C) leaves no place that knows how many machines are drawing hot water. (D) would join a shop that shares nothing with the others, so trouble there would touch all three. *PCPAI-F Domain 4, The device link and the twin (4.2 Hold a site's link in a hibernating Durable Object with desired and reported state). Read:* [42.2 The site twin: one Durable Object per site](https://agentfactory.panaversity.org/physical-ai-workers/the-link-the-twin-and-mhs/the-site-twin/)
 
-9. **A.** Idempotent storage makes a resend harmless. B is wrong: a resend is normal and shouldn't error. C is wrong: nothing about a resend should crash anything. D is wrong: keeping duplicates pollutes Imran's records. *PCPAI-F Domain 4, The device link and the twin (4.5 Buffer readings offline with ids and store each once).* Read: [33.6 Test it the hard way](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/building-a-durable-ai-worker/test-it-the-hard-way/).
+**9. D.** The gap is 60 hours, or 3,600 minutes. Every 8 minutes gives 450 readings, which take 45,000 of the 59,000 bytes that are free for readings. (A) is safe too, with 36,000 bytes. But it gives only 360 readings, and every 8 minutes gives 90 more. (B) gives 600 readings, or 60,000 bytes. That fits into the whole flash, but not beside the alarms. (C) gives 720 readings, or 72,000 bytes, and that is more than the board has. *PCPAI-F Domain 4, The device link and the twin (4.5 Buffer readings offline with ids and store each once). Read:* [Key concepts](#key-concepts)
 
-10. **C.** A flash-backed buffer survives a reboot, like the stop latch. A is wrong: losing them leaves a hole Imran will see. B is wrong: the twin already has the earlier ones. D is wrong: a reboot isn't a stop. *PCPAI-F Domain 4, The device link and the twin (4.5 Buffer readings offline with ids and store each once).* Read: [ESP-IDF non-volatile storage](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/storage/nvs_flash.html).
+**10. A.** The eight have rows with the same times, so they had arrived before the link broke. Only the confirmation was lost, and the board was right to send them again. (B) can never give 128 new rows, because every reading is stored once under its id. (C) is right when an old id is used for a new reading. These rows hold the same eight minutes, so new ids would store them twice. (D) would report a hole where there is none. The table has a row for each of these minutes. *PCPAI-F Domain 4, The device link and the twin (4.5 Buffer readings offline with ids and store each once). Read:* [Instructions](#instructions)
 
-11. **D.** Request ids live inside each twin, which is chosen by verified identity. A is wrong: returning another company's answer is a leak. B is wrong: ids only need to be unique within a twin. C is wrong: one company can't touch another's commands. *PCPAI-F Domain 6, Authority and approval (6.4 Keep every company's devices, readings and commands apart).* Read: [18.13 Proving the sign-in keeps companies apart](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/proving-the-sign-in-keeps-companies-apart/).
+**11. A.** The water's reading is 24 minutes old and counts for 30. The air's is five minutes old and counts for only three, so it says nothing about now. (B) looks only at which reading is newer. What counts is each measure's own limit. (C) is right when one short limit holds for everything. Here water has a longer one, for a good reason. (D) is right when both ages are inside their limits. The air's reading is two minutes past its own. *PCPAI-F Domain 5, Devices as tools (5.2 Design MCP tools for devices that discover, read and request rather than command). Read:* [Step 2, Key concepts](../step-02-readings-you-can-trust/README.md#key-concepts)
 
-12. **B.** Deciding is the brain's job; the spine reports. A is wrong: automatic retries would revive expired intent. C is wrong: the board obeys only fresh, valid commands. D is wrong: the database records; it doesn't act. *PCPAI-F Domain 1, Physical AI, MHS and the Reflex Architecture (1.2 Place each job in the brain, the spine or the reflexes, and explain the three checks).* Read: [40.7 The equipment contracts](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ai-workers-from-bricks/the-equipment-contracts/).
+**12. D.** The same id is fine in two companies, as long as the company belongs to the key. It comes from the sign-in, so no caller can choose it. (A) is right for a customer who must be kept apart by contract. For forty small ones, one more column in the key does the job. (B) trusts a text that the worker writes. With a wrong name, it would reach another company's request. (C) ends the clash. But after a crash, the worker would make a new id, and the request would run twice. *PCPAI-F Domain 6, Authority and approval (6.4 Keep every company's devices, readings and commands apart). Read:* [Step 6, The architecture](../step-06-the-site-twin/README.md#the-architecture)
 
 </details>
 

@@ -156,144 +156,199 @@ Use the work-checker skill on step-06-the-site-twin. Then run cargo test in firm
 
 ## Practice questions
 
-> 📝 These questions are in the PCPAI-F style. They aren't graded and add nothing to the submission checklist. Answer each on your own first, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-physical-ai/practice/step-06.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** Why is the site twin a Durable Object rather than a plain Worker?
+> 📝 Twelve questions in the PCPAI-F style. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 27 December 2026, so if you answered them before that day, answer them again.
 
-- A. It must hold the board's open link and keep state between messages.
-- B. Durable Objects run on the board itself, closer to the sensors they read.
-- C. A plain Worker can't validate the board's JSON envelopes with Zod 4.
-- D. Durable Objects are free, while plain Workers are billed per request.
+#### Case 1: Two doors and a clean room
 
-*Choose one.*
+> Farmacia Jacaranda in Pelotas mixes medicines in a clean room. Between the clean room and the corridor is a small lobby with an outer door and an inner door. Each door has a low-voltage latch and a board of its own. A board knows only its own door, and reports what the switch on the latch shows.
+>
+> The company has a second pharmacy across the river. It has two boards, one on a vaccine fridge and one on the door of its store room. A worker in the cloud passes on what the staff ask for.
+>
+> **Constraints**
+>
+> 1. Only one of the lobby's two doors may be unlocked at a time. A wire between the latches enforces this. But each blocked try counts as a fault, and then the room stands still for 20 minutes. So the cloud has to refuse such a request before it reaches a board.
+> 2. A latch needs at most eight seconds to move.
+> 3. The internet at the second pharmacy often fails. The clean room must not notice this.
+> 4. The revision goes up by one when a request is accepted. A reading doesn't change it.
 
-**2.** What does `setWebSocketAutoResponse` save?
+**1.** How many site twins does the company need, and for what? *Choose one.*
 
-- A. Storing readings in Neon one by one, because the runtime batches them.
-- B. Checking the board's certificate, because the runtime already trusts every known board.
-- C. Reconnecting the board, because the runtime holds every socket forever.
-- D. Waking the Durable Object for every ping, since the runtime answers itself.
+- **A.** One: a twin for the company, which sees all four boards at once
+- **B.** Four: one for each board, so that no board can disturb another one
+- **C.** Two: one for the clean room's two boards, one for the other pharmacy
+- **D.** Two: one for the boards on doors, one for the board on the fridge
 
-*Choose one.*
+**2.** At 10:15:16, a pharmacist asks the worker whether the inner door is locked. The twin holds:
 
-**3.** The board has been offline since 14:00. At 14:05 Nadia asks the worker what the vent is doing. What should the twin's answer rest on?
+```text
+                desired              reported
+inner door      locked               unlocked
+time            10:15:00             10:15:14
+link to board   open
+```
 
-- A. Reported state with its time: the vent was at 90° at 13:59, last heard then.
-- B. Desired state: the cloud asked for 90°, so the vent must be at 90° now.
-- C. The latest command the twin sent, because the board always obeys it.
-- D. Nothing: the twin should refuse to answer while the board is offline.
+What should the worker answer? *Choose one.*
 
-*Choose one.*
+- **A.** "It was told to lock, but it is still unlocked. Please look at the latch."
+- **B.** "It is being locked at this moment. Please ask me again in a few seconds."
+- **C.** "I can't say. The two states differ, so the board needs a restart first."
+- **D.** "It is locked. The request was accepted, and the link to the board is open."
 
-**4.** Nadia's change of the vent's opening angle is decided on revision 41. The twin is now at revision 43. What does the revision let the twin do?
+**3.** A delivery waits in the corridor. The twin's log shows:
 
-- A. Run both changes in revision order, so the history stays complete.
-- B. Tell the board to roll back to revision 41 first, and then run the change on top of it.
-- C. Spot that the decision was made on an old view and refuse or recheck it.
-- D. Nothing: revisions only matter for readings, not for commands.
+```text
+11:00:00  worker reads: revision 30, both doors locked
+11:00:03  reading: both doors locked, 21.4 degrees
+11:00:04  pharmacist asks: unlock inner door
+11:00:04  refused: pharmacist's sign-in has ended
+11:00:06  worker asks: unlock outer door
+          (decided on revision 30, valid until 11:00:30)
+```
 
-*Choose one.*
+What should the twin do with the worker's request? *Choose one.*
 
-**5.** Where should the twin's name come from?
+- **A.** Hold it until the pharmacist has signed in
+- **B.** Send it on to the board of the outer door
+- **C.** Refuse it, because the inner door is wanted
+- **D.** Refuse it, because its view is out of date
 
-- A. From the `site` field the board puts in its first envelope.
-- B. From the tenant helper, built from the verified company and site IDs.
-- C. From the name of the Wi-Fi network the board has joined.
-- D. From a site argument the worker sends with each request.
+#### Case 2: Forty sample freezers
 
-*Choose one.*
+> Malabar Diagnostics in Kochi keeps blood samples in 40 freezers. One room holds them all, and each freezer has a board with a link to the site twin. The twin sleeps between messages, and the laboratory pays each time it wakes. The boards' pings are answered without waking it.
+>
+> A screen on the wall shows the reported state of every freezer. All readings go to Neon, and so does every request with its answer. An auditor comes every quarter, and asks which requests were refused, and why.
+>
+> **Constraints**
+>
+> 1. Each freezer needs one temperature a minute in the records.
+> 2. A board that has gone silent must be noticed within two minutes.
+> 3. When a link comes back, the screen must be right within five seconds. The board sends the readings of the gap within two seconds, the oldest first and the newest last. It sends the state of its stop button only when somebody presses or resets it.
 
-**6.** Why do readings go to Neon instead of staying in the Durable Object's storage?
+**4.** For the whole room, the twin's log counts these events in an hour:
 
-- A. Durable Object storage holds only strings, so numbers lose their precision.
-- B. Neon is the business record under row-level security, read by the books.
-- C. Neon is faster than Durable Object storage for every write the twin makes.
-- D. Durable Objects clear their storage each night when they're evicted.
+```text
+pings, one every 20 s from each board          7,200
+temperatures, one a minute from each board     2,400
+other messages (door, power, fan, light)         600
+twin's own timer, looks for silent boards      3,600
+```
 
-*Choose one.*
+Which change saves the most wakes? *Choose one.*
 
-**7.** The same reading arrives twice after a reconnect. What stops it being stored twice?
+- **A.** Temperatures come in fives, every five minutes
+- **B.** The timer looks once a minute instead
+- **C.** All values of a minute share one message
+- **D.** Each board pings only once a minute
 
-- A. The twin hibernates between the two copies, so it never even sees the second one arrive.
-- B. Neon's autovacuum removes duplicate rows from the table every hour.
-- C. A unique key on the company and the reading's own id; the repeat is ignored.
-- D. Row-level security refuses a second insert of the same reading.
+**5.** The link of freezer 12 was gone from 09:04 to 09:30. Then its board sends the 26 temperatures that it has saved. What should the twin do with each of them? *Choose one.*
 
-*Choose one.*
+- **A.** Store it with its own time, and leave the reported state as it is
+- **B.** Store it with its own time, and set the reported state to it
+- **C.** Store it only if it was too warm, and leave the reported state
+- **D.** Store it with the time of arrival, and set the reported state to it
 
-**8.** Which is the right test that Crescent Sweets' store stays apart?
+**6.** The team decides what may live only in the twin's own storage. Suppose that storage is lost one night, while all links stay open. Which of these would still be missing the next morning? *Choose one.*
 
-- A. Check that the two companies have different names in the database.
-- B. Run both companies' boards together and assert nothing crosses either way.
-- C. Ask the worker whether it can see Crescent Sweets' store, and record the reply.
-- D. Confirm that Crescent Sweets' board uses a different Wi-Fi network.
+- **A.** The newest temperature that each board has sent
+- **B.** The state of the stop button on each freezer
+- **C.** The list of the boards that are silent right now
+- **D.** The refused requests, each with its reason
 
-*Choose one.*
+#### Single questions
 
-**9.** A twin hibernates with the board's socket open. A reading arrives. What happens?
+**7.** An optician in Vaasa has a board on a lens store. It sends a reading every ten minutes, and it pings every 20 seconds. The runtime answers the pings, so the twin sleeps. The staff's page shows "offline" when the twin has had no reading for two minutes. It shows "offline" nearly all day. The staff want to know within half an hour when the board is really gone. What should change? *Choose one.*
 
-- A. The reading is dropped, because a sleeping object has no open socket.
-- B. The board must reconnect first, then resend the reading it was sending.
-- C. The runtime holds the reading for it and passes it on at the object's next scheduled alarm.
-- D. The object wakes, handles the reading in `webSocketMessage`, then can sleep.
+- **A.** Show "online" for as long as the socket is still open
+- **B.** Let the twin itself answer each ping, and note the time
+- **C.** Send a reading every minute, and keep the two minutes
+- **D.** Show "offline" after 25 minutes without a reading
 
-*Choose one.*
+**8.** A blood bank in Entebbe shows the average of a fridge's last ten readings. A reading comes every five minutes. The twin's code keeps the ten numbers in an ordinary variable. On the test bench, with a reading every second, the average was right. At the blood bank, it is always equal to the newest reading. What should the team change? *Choose one.*
 
-**10.** Should the twin call a model to decide whether a reading looks wrong?
+- **A.** Wake the twin every second with a timer
+- **B.** Send all pings to the twin's own code
+- **C.** Keep the numbers in the twin's storage
+- **D.** Ask the board for a reading every minute
 
-- A. Yes: every reading should be reviewed by a model before it is stored.
-- B. Yes, but only for readings above 35 °C, where a mistake by the twin would matter the most.
-- C. No: the twin checks and records with plain code; the worker reasons later.
-- D. No, because models can't read numbers reliably from JSON envelopes.
+**9.** A dental workshop in Tacna moves to another street, and takes along its only board. In the contract, each address is a site. The health office wants the temperature records of each address kept apart. How should the maker of the system handle the move? *Choose one.*
 
-*Choose one.*
+- **A.** A new site with its own twin, and the old readings stay with the old one
+- **B.** The same site and twin, with the new address written over the old one
+- **C.** The same site and twin, since the workshop still has the same board
+- **D.** A new site with its own twin, and the old readings move over to it
 
-**11.** If the twin's Durable Object storage were wiped, what should be safe because of your design?
+**10.** In a laboratory in Batumi, everyone who opens the enzyme freezer types a reason on a small screen, in their own words. The door opens in any case. The head of the laboratory wants to know each evening which reasons don't fit the rules. Who should judge the reasons? *Choose one.*
 
-- A. Nothing: the twin is the only copy of the store's state and history.
-- B. Only the revision number, which Neon also keeps as a backup.
-- C. The board's stop latch, which the twin holds for the board.
-- D. Stored readings and the books, which live in Neon; the twin rebuilds the rest.
+- **A.** The board, which keeps the door shut in doubt
+- **B.** The twin, with a list of the words that are allowed
+- **C.** The worker, once a day, from the stored list
+- **D.** The twin, with a model call for each reason
 
-*Choose one.*
+**11.** A service in Verona watches fridges for opticians. Each shop has two boards, and one twin holds both. Two companies complain that they see each other's fridges. The log shows:
 
-**12.** Why does each site get its own twin rather than one twin for all of Sunrise's sites?
+```text
+board of Ottica Adige     company 14   site shop-1
+    -> twin "shop-1"
+board of Lenti Scala      company 31   site shop-1
+    -> twin "shop-1"
+both shops are in the same shopping centre
+```
 
-- A. One per site keeps each site's link, state and commands apart.
-- B. A Durable Object can hold only one WebSocket at a time.
-- C. Sunrise's two sites run different firmware versions on their boards, so they can't share.
-- D. Neon needs a separate connection pool for every site.
+From what should the twin's name be made? *Choose one.*
 
-*Choose one.*
+- **A.** From the serial number of the board, as the records give it
+- **B.** From company and site, as the board gives them in its first message
+- **C.** From company and site, as the service's own records give them
+- **D.** From the site and the street address, as the contracts give them
+
+**12.** Two pharmacies in Annaba belong to different companies, and each has one board. A test lets both boards send at the same time. The report says:
+
+```text
+                                   Pharmacy A   Pharmacy B
+readings sent, IDs 1 to 100           100          100
+rows in Neon                           63           37
+rows that show the other's data         0            0
+
+rule in the table: a reading's ID may appear only once
+```
+
+What should the team change? *Choose one.*
+
+- **A.** Let the table take every row, and remove repeats at night
+- **B.** Let the boards send one after the other, not at one time
+- **C.** Let each ID appear once for each company, not once in all
+- **D.** Let the table show each company its own rows, and no others
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **A.** A Worker forgets everything after each request; a Durable Object keeps state and sockets. B is wrong: Durable Objects run in Cloudflare's network, not on the board. C is wrong: Workers validate JSON fine. D is wrong: both are billed; hibernation is what keeps the twin cheap. *PCPAI-F Domain 4, The device link and the twin (4.2 Hold a site's link in a hibernating Durable Object with desired and reported state).* Read: [33.4 One object per conversation](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/building-a-durable-ai-worker/one-object-per-conversation/).
+**1. C.** To refuse a second open door, one twin has to see both doors (constraint 1). The other pharmacy is a site of its own, and its failures stay there (constraint 3). (A) sees both doors too. But it puts both pharmacies into one object, and the clean room would share the other one's trouble. (B) is right when each board stands at a site of its own. Here the twin of one door would not know about the other door. (D) sorts the boards by what they do. The store room's door across the river would then share a twin with the clean room, which must not notice that pharmacy's failures (constraint 3). *PCPAI-F Domain 4, The device link and the twin (4.2 Hold a site's link in a hibernating Durable Object with desired and reported state). Read:* [The brick: the site twin](#the-brick-the-site-twin)
 
-2. **D.** A board pinging every 20 s would otherwise wake the object thousands of times a day for nothing. A is wrong: the auto-response only answers a fixed request with a fixed reply. B is wrong: TLS is handled by Cloudflare's edge regardless. C is wrong: sockets still drop and boards still reconnect. *PCPAI-F Domain 4, The device link and the twin (4.2 Hold a site's link in a hibernating Durable Object with desired and reported state).* Read: [Durable Objects: WebSockets and hibernation](https://developers.cloudflare.com/durable-objects/best-practices/websockets/).
+**2. A.** The board's report came 14 seconds after the request, and a latch needs at most eight (constraint 2). So something holds the latch, and a person has to look. (B) is right in the first eight seconds after a request. They were over before the last report came. (C) gives up a fact that the twin has: the switch on the latch shows "unlocked". A restart wouldn't free a latch that is stuck. (D) takes the wish for the fact. An accepted request says what the cloud wants, not what the latch has done. *PCPAI-F Domain 4, The device link and the twin (4.2 Hold a site's link in a hibernating Durable Object with desired and reported state). Read:* [Key concepts](#key-concepts)
 
-3. **A.** Honesty comes from saying what was last reported and when. B is wrong: desired is a wish, not a fact about the device. C is wrong: a command isn't proof it ran. D is wrong: the last known state with its age is useful and honest. *PCPAI-F Domain 4, The device link and the twin (4.2 Hold a site's link in a hibernating Durable Object with desired and reported state).* Read: [38.5 The business record](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ambient-ai-workers/the-business-record/).
+**3. B.** The one request in between was refused, and a reading doesn't count. So the revision is still 30 (constraint 4), and both doors are locked. (A) gives a refused request a place in the queue. The delivery would wait for something that nobody may do now. (C) is right when the inner door has been unlocked, or is about to be. That request was refused. (D) is right when another request was accepted after 11:00:00. Then the revision would be 31. *PCPAI-F Domain 4, The device link and the twin (4.4 Give every command an id, an expiry and a revision, checked by the twin and the board). Read:* [Key concepts](#key-concepts)
 
-4. **C.** A revision catches commands based on a state that has since changed. A is wrong: running a stale command is exactly the risk. B is wrong: the board doesn't roll back state on request. D is wrong: revisions are about desired state and commands. *PCPAI-F Domain 4, The device link and the twin (4.4 Give every command an id, an expiry and a revision, checked by the twin and the board).* Read: [40.7 The equipment contracts](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ai-workers-from-bricks/the-equipment-contracts/).
+**4. B.** The timer wakes the twin 3,600 times an hour. Once a minute makes 60, which saves 3,540 and still finds a silent board in time (constraint 2). (A) saves 1,920 wakes. The records stay complete, but the screen falls behind. (C) is worth doing as well, but it saves at most the 600 other messages. (D) changes nothing in the bill, because pings don't wake the twin. *PCPAI-F Domain 4, The device link and the twin (4.2 Hold a site's link in a hibernating Durable Object with desired and reported state). Read:* [Key concepts](#key-concepts)
 
-5. **B.** A name from input would let a board or a model reach another company's twin. A is wrong: a board can claim any site it likes. C is wrong: network names are neither unique nor verified. D is wrong: a tool argument comes from the model, which can be steered. *PCPAI-F Domain 6, Authority and approval (6.4 Keep every company's devices, readings and commands apart).* Read: [18.10 Where the tenant comes from](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/where-the-tenant-comes-from/).
+**5. B.** The newest temperature comes last, after two seconds at most. So the reported state ends on the right value, and the screen is right in time (constraint 3). (A) is right when the board sends its newest reading first, and the gap after that. Here the screen would go on showing the temperature of 09:04. (C) leaves holes in the records. They need every minute (constraint 1). (D) makes 26 readings look as if they were all taken at 09:30. *PCPAI-F Domain 4, The device link and the twin (4.5 Buffer readings offline with ids and store each once). Read:* [42.3 Time on a weak link](https://agentfactory.panaversity.org/physical-ai-workers/the-link-the-twin-and-mhs/time-on-a-weak-link/)
 
-6. **B.** The twin holds the live view; the record of the store lives with the books. A is wrong: Durable Object storage holds any value. C is wrong: DO storage is often faster for one object; that isn't the reason. D is wrong: storage persists; it isn't cleared nightly. *PCPAI-F Domain 4, The device link and the twin (4.2 Hold a site's link in a hibernating Durable Object with desired and reported state).* Read: [38.5 The business record](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ambient-ai-workers/the-business-record/).
+**6. B.** A board sends its stop button only when somebody presses or resets it (constraint 3). Until then, nothing tells the twin again, so this state has to be kept in Neon as well. (A) comes back with the next message from each board, and it is in Neon too. (C) can be made again within two minutes, from the boards that report and those that don't. (D) would be missing if the twin alone kept them. Here every request goes to Neon with its answer, and the auditor can read it there. *PCPAI-F Domain 4, The device link and the twin (4.2 Hold a site's link in a hibernating Durable Object with desired and reported state). Read:* [The rails](#the-rails)
 
-7. **C.** Idempotence comes from the reading's id and a unique constraint. A is wrong: hibernation doesn't drop messages. B is wrong: Neon doesn't dedupe on its own. D is wrong: RLS separates companies; it doesn't dedupe. *PCPAI-F Domain 4, The device link and the twin (4.5 Buffer readings offline with ids and store each once).* Read: [Neon docs](https://neon.com/docs).
+**7. D.** In 25 minutes, two readings have failed to come. That is within the half hour, and the twin can go on sleeping. (A) trusts a socket that can stay open for a while after the board has lost its power. (B) is right when the staff must know within a minute. It would wake the twin about 4,300 times a day. (C) gives a right page too, but with ten times as many wakes, for a store that changes slowly. *PCPAI-F Domain 4, The device link and the twin (4.2 Hold a site's link in a hibernating Durable Object with desired and reported state). Read:* [Key concepts](#key-concepts)
 
-8. **B.** Isolation is proven by trying to cross and failing, under load from both sides. A is wrong: different names say nothing about access. C is wrong: a model's answer isn't proof. D is wrong: Wi-Fi networks don't decide which twin a board reaches. *PCPAI-F Domain 6, Authority and approval (6.4 Keep every company's devices, readings and commands apart).* Read: [18.13 Proving the sign-in keeps companies apart](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/proving-the-sign-in-keeps-companies-apart/).
+**8. C.** Between readings the twin goes to sleep and leaves memory, and the variable is empty when it wakes. Its storage stays. (A) may keep the variable alive, but the blood bank pays for it day and night. A new version of the code would still empty it. (B) has the same effect and the same price: the twin stays awake, just to remember ten numbers. (D) is right when the average has to follow the fridge more closely. The twin would still sleep between two readings. *PCPAI-F Domain 4, The device link and the twin (4.2 Hold a site's link in a hibernating Durable Object with desired and reported state). Read:* [Key concepts](#key-concepts)
 
-9. **D.** Hibernation keeps the socket; a message wakes the object to handle it. A is wrong: the socket survives hibernation. B is wrong: no reconnect is needed. C is wrong: messages are handled as they arrive, not at alarms. *PCPAI-F Domain 4, The device link and the twin (4.2 Hold a site's link in a hibernating Durable Object with desired and reported state).* Read: [Durable Objects: WebSockets and hibernation](https://developers.cloudflare.com/durable-objects/best-practices/websockets/).
+**9. A.** A twin belongs to a site, not to a board, and here a site is an address. The old readings were taken at the old one. (B) would show years of readings under an address where they were never taken. (C) is right when the workshop stays, and only the parts change. A board can come and go without a new twin. (D) looks tidy, but then the old address has no records left for the health office. *PCPAI-F Domain 4, The device link and the twin (4.2 Hold a site's link in a hibernating Durable Object with desired and reported state). Read:* [The brick: the site twin](#the-brick-the-site-twin)
 
-10. **C.** The spine is deterministic; judgement belongs to the brain, outside the path every reading takes. A is wrong: a model on every reading adds cost and a way in for bad data. B is wrong: hot readings matter, but the board's rules already act on them. D is wrong: models read numbers; the point is where judgement belongs. *PCPAI-F Domain 1, Physical AI, MHS and the Reflex Architecture (1.2 Place each job in the brain, the spine or the reflexes, and explain the three checks).* Read: [28.5 Hooks as deterministic enforcement](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/hooks-as-deterministic-enforcement/).
+**10. C.** To judge free text is work for a model, and the answer has time until the evening. So the worker does it, away from the path of the readings. (A) would change the rule, because the door opens in any case. And the board can't understand the words. (B) is right when people pick from a fixed list. In free text, the same reason comes in a hundred forms. (D) would get answers sooner, but nobody needs them sooner. The twin should check and record with plain code, and never wait for a model. *PCPAI-F Domain 1, Physical AI, MHS and the Reflex Architecture (1.2 Place each job in the brain, the spine or the reflexes, and explain the three checks). Read:* [The rails](#the-rails)
 
-11. **D.** Keeping the record in Neon makes the twin's storage a cache of the live view. A is wrong: that would make the twin a business database. B is wrong: readings and the record matter more than the revision. C is wrong: the latch lives on the board, in its own flash. *PCPAI-F Domain 4, The device link and the twin (4.2 Hold a site's link in a hibernating Durable Object with desired and reported state).* Read: [38.5 The business record](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ambient-ai-workers/the-business-record/).
+**11. C.** Two companies may use the same name for a site, so the company belongs in the twin's name. The records are verified, and a board's words are not. (A) keeps the companies apart, because no two boards share a serial number. But it gives each shop two twins, one for each board. (B) has the right parts, but a board could then name another company, and reach its twin. (D) works for most shops. These two have the same address, so their boards would still meet. *PCPAI-F Domain 6, Authority and approval (6.4 Keep every company's devices, readings and commands apart). Read:* [The rails](#the-rails)
 
-12. **A.** A Durable Object per thing that must be consistent is the pattern; the site is that thing. B is wrong: a Durable Object can hold many sockets. C is wrong: firmware isn't the reason. D is wrong: connections come through Hyperdrive or the pool, not one per site. *PCPAI-F Domain 4, The device link and the twin (4.2 Hold a site's link in a hibernating Durable Object with desired and reported state).* Read: [33.4 One object per conversation](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/building-a-durable-ai-worker/one-object-per-conversation/).
+**12. C.** Both boards count from 1. For each ID, the first row wins, and the other pharmacy's row is thrown away. So the company belongs in that rule. (A) can't tell a real repeat from another company's row. It would throw away the same rows, only later. (B) makes it worse. The IDs of the first board stay in the table, so all rows of the second would be refused. (D) is right when a company sees rows of another one. The report shows none, so this wall already stands. *PCPAI-F Domain 6, Authority and approval (6.4 Keep every company's devices, readings and commands apart). Read:* [The architecture](#the-architecture)
 
 </details>
 

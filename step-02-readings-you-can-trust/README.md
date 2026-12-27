@@ -152,144 +152,193 @@ Use the work-checker skill on step-02-readings-you-can-trust. Then run cargo tes
 
 ## Practice questions
 
-> 📝 These questions are in the PCPAI-F style. They aren't graded and add nothing to the submission checklist. Answer each on your own first, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-physical-ai/practice/step-02.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** The DHT22 returns 0% humidity at 07:30, though the store is normally about 55%. What should the board do?
+> 📝 Twelve questions in the PCPAI-F style. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 27 December 2026, so if you answered them before that day, answer them again.
 
-- A. Treat it as suspect: keep it in the log, flag it, and never feed it to a rule.
-- B. Send it to the twin as a fact; the worker will notice that it looks odd and ask.
-- C. Replace it with 55%, the store's usual value, so the brief and the rules stay clean.
-- D. Restart the board, since an impossible reading usually means the firmware is corrupt.
+#### Case 1: Milk before dawn
 
-*Choose one.*
+> Vlierhof Dairy near Zwolle has one milk tank. A board reads the tank's temperature every two minutes and starts the cooling when the milk gets too warm. The cows are milked twice a day. The morning milking is from three to half past four. At twenty to five, a truck empties the tank. Then the empty tank is washed for twenty minutes with water of 70 to 75 °C.
+>
+> The sensor can measure from -40 to 80 °C. About one read in five gives no answer, and the next one is nearly always fine. The board counts the seconds since its last start. It learns the time only when its line to the cloud is up, and the cloud sends UTC. This month, clocks at the dairy are one hour ahead of UTC.
+>
+> **Constraints**
+>
+> 1. The cooling rule may use a reading only while the milk can't have warmed by more than 1 °C since then. Without cooling, the milk warms by 0.2 °C a minute.
+> 2. The inspector gets a list of all readings with the time on the dairy's clock. A gap in the list counts against the dairy.
 
-**2.** Why give every reading a time from a monotonic clock as well as wall time?
+**1.** After how long should the board call a temperature stale? *Choose one.*
 
-- A. Monotonic time is more accurate than wall time for the timing a temperature sensor needs.
-- B. Wall time isn't available in Rust on ESP-IDF, so a monotonic count is the only choice.
-- C. Readings stay ordered and aged right before the date is known or after a clock jump.
-- D. The twin rejects any reading carrying a wall time, to stop boards faking their history.
+- **A.** After two minutes
+- **B.** After five minutes
+- **C.** After ten minutes
+- **D.** After three minutes
 
-*Choose one.*
+**2.** At 04:52, the sensor gives 72.4 °C. The reading before it was 4.1 °C. What should the board do with the new one? *Choose one.*
 
-**3.** Where should the rule "humidity outside 0 to 100% is impossible" live?
+- **A.** Store the mean of the two
+- **B.** Accept it as a good reading
+- **C.** Reject it as impossible for milk
+- **D.** Mark it as stale and keep it
 
-- A. Only in the DHT22 driver, since that is the sensor that produces humidity.
-- B. Only in the twin, which sees readings from every board and every company.
-- C. In the worker's prompt, so the model ignores them.
-- D. In the rules crate's reading check, shared by every board layer.
+**3.** The power failed in the night, and the board started again without its line. Later the line came back. The board's memory shows:
 
-*Choose one.*
+```text
+reading   since start   temperature   time from the cloud
+  58        6,960 s       4.2 °C        -
+  59        7,080 s       4.1 °C        -
+  60        7,200 s       4.1 °C        01:10:00
+```
 
-**4.** You call a vendor's C driver from Rust. What is the right way to handle `unsafe`?
+What should the inspector's list say for reading 58? *Choose one.*
 
-- A. Mark the whole firmware crate `unsafe`, so the C calls compile and nobody forgets they're there.
-- B. Avoid `unsafe` altogether by rewriting the vendor's C driver in Rust before you use it.
-- C. Put `unsafe` wherever a reading is used, so each caller checks the C driver's result itself.
-- D. Keep every `unsafe` call in one small module that exposes a safe function, each one justified.
+- **A.** 4.2 °C at 02:06
+- **B.** 4.2 °C at 01:06
+- **C.** 4.2 °C, time not known
+- **D.** 4.2 °C at 02:10
 
-*Choose one.*
+#### Case 2: Bad air, two boards
 
-**5.** What does `bindgen` do in this step?
+> Nestlea Controls in Shrewsbury makes a fan control for poultry sheds. A sensor measures CO2, and the fans run when the air has more than 3,000 ppm. The first kind of board uses a sensor with a driver in C from its maker. The second kind uses another sensor, with a library in Rust.
+>
+> On each board, a thin layer reads the sensor and gives the rules crate a number and its unit. The crate turns the number into ppm, checks it and decides about the fans. The C driver counts in steps of 100 ppm, so 9 steps mean 900 ppm. The library for the second sensor gives ppm.
+>
+> **Constraints**
+>
+> 1. Nestlea's largest customer accepts C code only from a maker that still repairs it. The maker of the first sensor closed in spring. Its driver has 60 lines, and its data sheet is complete.
+> 2. The first sensor's data sheet says 0 to 50,000 ppm. In Nestlea's own test, its values were wrong above 10,000 ppm, so the crate rejects those.
 
-- A. It generates Rust declarations from the C driver's header for Rust to call.
-- B. It compiles your Rust into C, so the vendor can read and support the code.
-- C. It checks the C driver for memory errors before Rust is allowed to call it.
-- D. It turns the DHT22's datasheet into Rust code that talks to the sensor.
+**4.** The C driver works, but it has a small mistake in how it prints errors. The team knows Rust much better than C. What should it do with the driver? *Choose one.*
 
-*Choose one.*
+- **A.** Write it again in Rust, with tests from the data sheet
+- **B.** Leave the files as they are, and call them from one Rust module
+- **C.** Correct the mistake in the C files, and note the change
+- **D.** Use the second sensor's Rust library for both kinds of board
 
-**6.** Why might calling C from Rust matter for MHS?
+**5.** In a shed with the first kind of board, the air is bad, but the fans stay off. The log says:
 
-- A. MHS has announced that its small-chip SDK will be written in C, with no Rust support.
-- B. Rust can't speak MHS without a C library in between.
-- C. If MHS ships a C library for small chips, the board can call it unchanged.
-- D. C drivers are required for every ESP32-S3 sensor, so the rules must be callable from C.
+```text
+sensor's driver   returned   36
+board layer       gave       36, unit: ppm
+rules crate       has        36 ppm
+rules crate       accepted: inside the range
+fans              off
+```
 
-*Choose one.*
+Where is the mistake? *Choose one.*
 
-**7.** The bin sensor reads 3% for one sample between two readings of 52%. What is the best handling?
+- **A.** In the board's thin layer
+- **B.** In the crate's check of the range
+- **C.** In the sensor's own driver
+- **D.** In the crate's change to ppm
 
-- A. Alert Nadia immediately, since any reading under 20% means the bin is low.
-- B. Treat one jump as suspect, and confirm with more samples before any alert.
-- C. Delete the reading so it never appears in the log or confuses the worker.
-- D. Average the three readings and report 36%, which smooths out the noise.
+**6.** The team writes a reference file for the first kind of board. What should it say about the CO2 values that this board can measure? *Choose one.*
 
-*Choose one.*
+- **A.** 0 to 3,000 ppm
+- **B.** 0 to 50,000 ppm
+- **C.** 0 to 100 steps
+- **D.** 0 to 10,000 ppm
 
-**8.** Your readings arrive every 60 s and your stale limit is 180 s. The DHT22 stops answering at 12:35. When must the vent rule stop trusting temperature?
+#### Single questions
 
-- A. At 12:35 exactly, because one missed sample means stale.
-- B. Never; the last reading stays valid until a new one arrives.
-- C. At about 12:38, when the last good reading passes 180 s old.
-- D. At 12:40, when Nadia asks about the vent.
+**7.** At a grain silo near Regina, trucks are filled from a small hopper. The full hopper empties into a truck in 20 seconds, and an elevator fills it again in 15. If the elevator gets blocked, the hopper stays empty, and a person has to free it. A board reads the level every minute:
 
-*Choose one.*
+```text
+10:00    88%
+10:01     4%
+10:02    90%
+10:03    89%
+```
 
-**9.** Which test can run on your laptop with `cargo test`, without any board?
+How should the board treat the reading of 10:01? *Choose one.*
 
-- A. That a humidity reading of 101% is refused by the rules crate's check.
-- B. That the DHT22 answers on its pin with the timing its datasheet gives.
-- C. That the board joins the bakery's Wi-Fi and keeps the link during readings.
-- D. That the servo moves at its rate limit when a hot reading arrives.
+- **A.** Keep it, and call a person at once to free the elevator
+- **B.** Replace it with 89%, the mean of the two beside it
+- **C.** Keep it, and call a person only if the next one is low too
+- **D.** Reject it, because no level can jump that far in one minute
 
-*Choose one.*
+**8.** A honey farm in Tasmania gets a new sensor for its warming room. The rules crate accepts temperatures from -40 to 80 °C, and rejects most readings of the new sensor. Someone compares it with a good hand thermometer:
 
-**10.** A reading arrives at the board with no time because the clock isn't synced yet. What should the board do?
+```text
+                 hand thermometer    new sensor
+in ice water           0 °C              32
+in the store          20 °C              68
+warming room          35 °C              95
+```
 
-- A. Drop it, since a reading without a wall time can't be placed on the reference day.
-- B. Stamp it with the monotonic clock and add wall time once synced; never invent it.
-- C. Stamp it with 1 January 1970 and send it, so the twin can see the clock wasn't set.
-- D. Hold every reading in memory until the clock is synced, then stamp them all at once.
+What should be changed? *Choose one.*
 
-*Choose one.*
+- **A.** The sensor, because its values are far too high
+- **B.** The age at which the readings become stale
+- **C.** The highest temperature that the crate accepts
+- **D.** The unit that the board assumes for this sensor
 
-**11.** Why do the laptop board's simulated sensors include fault switches?
+**9.** A mushroom farm in Loja reads its climate through a maker's C function. The function writes the values into two variables and returns a code. When a read fails, it leaves the variables as they were. On Tuesday, the room got warmer for 40 minutes. The board's log shows:
 
-- A. So the laptop board looks and behaves more like Wokwi, which also has fault switches.
-- B. So the rejection and staleness rules meet faults a real sensor rarely shows.
-- C. So the grader can switch off sensors during the defence to test the learner's nerve.
-- D. So the worker learns over time to ignore faulty sensors without being told.
+```text
+time     code   temperature   check
+09:10      0      18.2 °C      fresh
+09:20     -2      18.2 °C      fresh
+09:30     -2      18.2 °C      fresh
+09:40     -2      18.2 °C      fresh
+```
 
-*Choose one.*
+Which change repairs this? *Choose one.*
 
-**12.** Where should the 180-second stale limit be written so step 8's reference file stays true?
+- **A.** The rules reject a value that stays the same for too long
+- **B.** The Rust wrapper returns "missing" for any code but 0
+- **C.** The rules call a reading stale after a shorter time
+- **D.** The C function writes 0 °C when a read has failed
 
-- A. In the step folder's README, where every learner and grader can read it.
-- B. In the worker's prompt to the model, so every agent knows the limit.
-- C. In the DHT22's C driver, next to the sensor that measures it.
-- D. As a named constant in the rules crate, checked against the reference.
+**10.** A team in Bergamo builds a climate board for cheese rooms. It calls a sensor maker's C driver from Rust. The maker sends new files about once a month, and a script puts them into the project at night. In March, a function got a second number as input, and the board read nonsense for a week. The build had shown no error. What should the team change? *Choose one.*
 
-*Choose one.*
+- **A.** Test the wrapper on a laptop with a C function that acts for it
+- **B.** Put a comment on each unsafe block that says why it is sound
+- **C.** Make the Rust declarations from the C header at each build
+- **D.** Make the Rust declarations once with a tool, and keep them
+
+**11.** A team in Bendigo is about to fix the form of its silo readings: names, units and times. Forty boards will send them from next week. A consultant's article shows "the MHS reading message", with a name for every field. It names no source. Anthropic and Arm have published no such message. What should the team do? *Choose one.*
+
+- **A.** Hold the forty boards back until the names are confirmed
+- **B.** Send each value twice, under its own and the article's name
+- **C.** Keep its own names, and leave room for one adapter later
+- **D.** Use the article's names, so that nothing changes later
+
+**12.** A team in Kildare sells a level sensor for silos. The board times an echo, and the rules crate turns the time into a level. This week a customer bought a silo of five metres. All others have four. So the team changed the depth in the crate's sum, and nothing else. The sensor and the board's timing have already been tested up to eight metres. Which run tells the team most about this change? *Choose one.*
+
+- **A.** The crate's tests on a laptop, with echo times for five metres
+- **B.** The bench, with the real sensor over a full and an empty pipe
+- **C.** The simulator in the browser, with its own distance sensor
+- **D.** The emulated chip, with levels typed in over the console
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **A.** A reading is input to check; an implausible one is recorded and kept out of decisions. B is wrong: the worker shouldn't have to catch what the board could reject. C is wrong: inventing a value hides a failed sensor and is a false record. D is wrong: a bad reading is far more often a sensor or wiring fault than firmware. *PCPAI-F Domain 2, Sensing and acting (2.1 Hold readings with units, ranges, timestamps and staleness, and reject impossible values).* Read: [17.7 Untrusted output](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/untrusted-output/).
+**1. B.** The milk needs five minutes to warm by 1 °C (constraint 1). One missed read makes a gap of four minutes, and that must not stop the cooling rule. (A) gives the freshest values, but then one missed read in five stops the rule, many times a day. (C) would let the milk warm by 2 °C before anyone notices. (D) is safe for the milk, but every single missed read would make the temperature stale. *PCPAI-F Domain 2, Sensing and acting (2.1 Hold readings with units, ranges, timestamps and staleness, and reject impossible values). Read:* [The brick: the reading](#the-brick-the-reading)
 
-2. **C.** Ages and order must not depend on a wall clock that may be unset or corrected. A is wrong: accuracy of the sensor has nothing to do with the clock. B is wrong: wall time is available once synced. D is wrong: the twin accepts wall time; it needs a trustworthy order too. *PCPAI-F Domain 2, Sensing and acting (2.1 Hold readings with units, ranges, timestamps and staleness, and reject impossible values).* Read: [The Rust on ESP Book](https://docs.espressif.com/projects/rust/book/).
+**2. B.** At that time the empty tank is being washed with hot water. The value is right, and the sensor can measure it. (A) hides a jump that really happened, and 38 °C was never in the tank. (C) is right for a value that the sensor can't measure or the tank can't have. This tank has it every morning. (D) is about the age of a reading. This one is new. *PCPAI-F Domain 2, Sensing and acting (2.1 Hold readings with units, ranges, timestamps and staleness, and reject impossible values). Read:* [The brick: the reading](#the-brick-the-reading)
 
-3. **D.** Shared rules belong in the hardware-free crate, tested once. A is wrong: a driver-only check is lost when the sensor or board changes. B is wrong: the twin can double-check, but the board must not act on it first. C is wrong: a prompt is not enforcement. *PCPAI-F Domain 2, Sensing and acting (2.3 Keep the rules in a hardware-free Rust crate with a thin layer per board, and call or expose C).* Read: [28.5 Hooks as deterministic enforcement](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/hooks-as-deterministic-enforcement/).
+**3. A.** Reading 58 was taken 7,200 - 6,960 = 240 seconds before reading 60, so at 01:06 UTC. The dairy's clock is one hour ahead. (B) has the right sum, but it is in UTC. The inspector's list uses the dairy's clock (constraint 2). (C) is honest when the board started again after reading 58. Here all three readings are from one run, so the time is certain. (D) gives the time at which the board learned the time. The milk was measured four minutes earlier. *PCPAI-F Domain 2, Sensing and acting (2.1 Hold readings with units, ranges, timestamps and staleness, and reject impossible values). Read:* [Key concepts](#key-concepts)
 
-4. **D.** A small, documented boundary keeps the rest of the code checked by the compiler. A is wrong: that throws away the compiler's checks everywhere. B is wrong: rewriting is sometimes fine but not required; calling C safely is the skill. C is wrong: spreading `unsafe` multiplies the places that can go wrong. *PCPAI-F Domain 2, Sensing and acting (2.3 Keep the rules in a hardware-free Rust crate with a thin layer per board, and call or expose C).* Read: [The Rustonomicon: FFI](https://doc.rust-lang.org/nomicon/ffi.html).
+**4. A.** The largest customer doesn't accept C from a maker that has closed (constraint 1). The driver is short, and the data sheet says what it must do. (B) is the best way with a maker that still sends new versions. This one has closed, so the customer would refuse the files. (C) repairs the mistake, but the firmware still has C code that no maker looks after. (D) would save the work, but that library is made for another sensor. *PCPAI-F Domain 2, Sensing and acting (2.3 Keep the rules in a hardware-free Rust crate with a thin layer per board, and call or expose C). Read:* [41.5 How today's tools build it: Rust on the board, C drivers, simulators on a laptop](https://agentfactory.panaversity.org/physical-ai-workers/the-reflex-architecture/todays-tools/)
 
-5. **A.** bindgen reads C headers and writes the matching Rust `extern` declarations. B is wrong: the reverse direction is cbindgen. C is wrong: it doesn't analyse the C for safety. D is wrong: it reads headers, not datasheets. *PCPAI-F Domain 2, Sensing and acting (2.3 Keep the rules in a hardware-free Rust crate with a thin layer per board, and call or expose C).* Read: [The bindgen user guide](https://rust-lang.github.io/rust-bindgen/).
+**5. A.** This driver counts in steps of 100 ppm, so 36 means 3,600 ppm. The layer passed the number on with the wrong unit. (B) did what it should. 36 ppm lies inside the range that the crate accepts. (C) seems likely, because 36 ppm is far too low for bad air. But 36 steps are 3,600 ppm, which fits such air. (D) would be the place if the layer had said "steps of 100 ppm". The crate was told ppm, so it had nothing to change. *PCPAI-F Domain 2, Sensing and acting (2.3 Keep the rules in a hardware-free Rust crate with a thin layer per board, and call or expose C). Read:* [The brick: the reading](#the-brick-the-reading)
 
-6. **C.** Nobody knows MHS's language yet; C interop keeps one door open. A is wrong: no SDK or language has been announced. B is wrong: Rust speaks protocols natively. D is wrong: many sensors have Rust drivers too. *PCPAI-F Domain 1, Physical AI, MHS and the Reflex Architecture (1.3 Say what MHS is and isn't today, and build toward it honestly behind one adapter).* Read: what MHS is today (docs/what-mhs-is-today.md).
+**6. D.** The file describes what the firmware accepts, and the crate rejects everything above 10,000 ppm (constraint 2). (A) is the value at which the fans start. The board also measures above it. (B) is the maker's claim. An agent that trusts it would wait for values that this board never reports. (C) is the same range in the driver's own unit. The rules, the fans and the second kind of board all use ppm. *PCPAI-F Domain 5, Devices as tools (5.1 Write a driver with read and write and a reference file of measures, adjustables and limits). Read:* [What the Model Hardware Standard is today: The shape, as Anthropic and Arm describe it](../docs/what-mhs-is-today.md#the-shape-as-anthropic-and-arm-describe-it)
 
-7. **B.** Ultrasonic sensors give stray echoes; a rule should need agreement, and the log keeps the odd value. A is wrong: one stray echo would wake Nadia for nothing. C is wrong: deleting hides evidence of a sensor problem. D is wrong: averaging a stray value with good ones gives a number that is wrong too. *PCPAI-F Domain 2, Sensing and acting (2.1 Hold readings with units, ranges, timestamps and staleness, and reject impossible values).* Read: [24.7 Naming the failure](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/naming-the-failure/).
+**7. C.** This hopper can empty and fill again within a minute, so 4% is a real level between two trucks. Only a level that stays low means a block. (A) is right when an empty hopper always means a fault. Here it is empty after each truck. (B) gives a smooth line, but the log would then hide that a truck was filled. (D) is right for a large silo that needs hours to empty. This hopper needs 20 seconds. *PCPAI-F Domain 2, Sensing and acting (2.1 Hold readings with units, ranges, timestamps and staleness, and reject impossible values). Read:* [The brick: the reading](#the-brick-the-reading)
 
-8. **C.** Staleness is measured from the last good reading's time. A is wrong: one missed sample is within the limit you chose. B is wrong: an old reading can't stand in for the current store forever. D is wrong: the limit doesn't depend on who asks. *PCPAI-F Domain 2, Sensing and acting (2.1 Hold readings with units, ranges, timestamps and staleness, and reject impossible values).* Read: [28.6 Fail closed](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/fail-closed/).
+**8. D.** 32, 68 and 95 are the same temperatures in degrees Fahrenheit. The sensor is good, and the board has to convert its values to °C. (A) is right when the difference follows no rule. Here all three values fit the other unit exactly. (B) has nothing to do with it. The readings are new, but their unit is wrong. (C) would let 95 through as 95 °C, and the room would look far too hot. *PCPAI-F Domain 2, Sensing and acting (2.1 Hold readings with units, ranges, timestamps and staleness, and reject impossible values). Read:* [The brick: the reading](#the-brick-the-reading)
 
-9. **A.** The rules crate has no hardware, so its checks test anywhere. B is wrong: that needs a sensor or a simulator. C is wrong: that needs a network and a board or emulator. D is wrong: that needs an actuator or a simulator. *PCPAI-F Domain 2, Sensing and acting (2.3 Keep the rules in a hardware-free Rust crate with a thin layer per board, and call or expose C).* Read: [The Rust Book: writing tests](https://doc.rust-lang.org/book/ch11-01-writing-tests.html).
+**9. B.** From 09:20 on, each read failed, and the wrapper gave the old value a new time. It has to look at the code. (A) helps when a sensor is stuck and still reports success. Here the code tells at once that there is no reading. (C) changes nothing, because each old value gets a new time and looks fresh. (D) makes things worse. 0 °C is a possible value, so the rules would act on it. *PCPAI-F Domain 2, Sensing and acting (2.3 Keep the rules in a hardware-free Rust crate with a thin layer per board, and call or expose C). Read:* [The architecture](#the-architecture)
 
-10. **B.** The monotonic stamp keeps order and age; wall time can be added later. A is wrong: it still has an order and an age. C is wrong: a fake date makes the record wrong. D is wrong: holding readings could lose them and delays the local rules. *PCPAI-F Domain 2, Sensing and acting (2.1 Hold readings with units, ranges, timestamps and staleness, and reject impossible values).* Read: [The Rust on ESP Book](https://docs.espressif.com/projects/rust/book/).
+**10. C.** The declarations in Rust no longer fitted the new header. If each build makes them again, a changed function stops the build at the wrapper. (A) tests the wrapper, but the team's own C function would still have the old form. (B) is needed too, but a comment stays the same when the maker's file changes. (D) is fine for a header that never changes. This one changes every month. *PCPAI-F Domain 2, Sensing and acting (2.3 Keep the rules in a hardware-free Rust crate with a thin layer per board, and call or expose C). Read:* [The architecture](#the-architecture)
 
-11. **B.** Faults you can inject are faults you can test every time. A is wrong: looks aren't the point; tests are. C is wrong: faults are for your tests, not the grader's demo. D is wrong: the rule is enforced in code, not learned by the model. *PCPAI-F Domain 9, Proof (9.1 Move from simulation to the bench and log the gaps).* Read: [33.6 Test it the hard way](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/building-a-durable-ai-worker/test-it-the-hard-way/).
+**11. C.** Nobody knows the real names yet, and an adapter can translate them later in one place. The boards can start next week. (A) waits for something without a date, while forty silos have no readings. (B) looks safe for both cases, but it makes every message longer for a form that may never exist. (D) would save work if the names came from the published standard. These are one person's guess. *PCPAI-F Domain 1, Physical AI, MHS and the Reflex Architecture (1.3 Say what MHS is and isn't today, and build toward it honestly behind one adapter). Read:* [What the Model Hardware Standard is today: How the bootcamp gets you ready](../docs/what-mhs-is-today.md#how-the-bootcamp-gets-you-ready)
 
-12. **D.** One source for the limit lets a test confirm the reference file matches the firmware. A is wrong: a README isn't checked by code. B is wrong: a prompt doesn't enforce anything. C is wrong: the driver is one board's detail, not the shared rule. *PCPAI-F Domain 5, Devices as tools (5.1 Write a driver with read and write and a reference file of measures, adjustables and limits).* Read: [40.7 The equipment contracts](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ai-workers-from-bricks/the-equipment-contracts/).
+**12. A.** Only a sum has changed, and the sum has no hardware in it. Known echo times show at once if it gives the right level. (B) is right for a change in how the board times the echo. That part is the same as before, and it is tested for longer distances than this. (C) shows wiring and movement well, but it tests the sum with fewer exact values. (D) skips the sum, because the levels are typed in and not worked out from an echo. *PCPAI-F Domain 9, Proof (9.1 Move from simulation to the bench and log the gaps). Read:* [Kit and costs: The Virtual track](../docs/kit-and-costs.md#the-virtual-track)
 
 </details>
 

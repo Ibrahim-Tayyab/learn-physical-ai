@@ -36,7 +36,7 @@ Bench video: <link>   (Kit track, from step 19)
 ## Practice
 
 Practice: 9 of 12 (1 B, 2 D, 3 A, …)
-Missed: 4 (3.2, re-read docs/safety-rules.md), 9 (4.4, re-read 28.6)
+Missed: 4 (Domain 3, 3.2, re-read Key concepts), 9 (Domain 4, 4.4, re-read 42.3), …
 
 ## Reflection
 
@@ -49,6 +49,6 @@ Steps 30 to 32 keep a short `NOTES.md` (route, hours, your verdict and the refle
 
 **Why the Decisions table first?** Your design call is written and committed before you ask Claude about it. A change of mind is a new dated row, never a rewrite ([Design calls](design-calls.md)).
 
-**Why the `Practice:` lines?** The practice questions aren't graded, but the record of what you missed shows you where to revise before the mocks in step 32: steps 30 and 31 group your practice results by PCPAI-F objective to build your revision plan. The [practice-questions skill](practice-questions.md) gives you both lines at the end of a step's questions.
+**Why the `Practice:` lines?** The practice questions aren't graded, but the record of what you missed shows you where to revise before the mocks in step 32: steps 30 and 31 group your practice results by PCPAI-F objective to build your revision plan. The [step's practice page](https://panaversity.github.io/learn-physical-ai/practice/) and the [practice-questions skill](practice-questions.md) both give you these lines at the end of a step's questions.
 
 The [work-checker skill](work-checker.md) checks that the URLs, the track, the route and the hours are filled in, that the Decisions table has this step's design call marked **Me** and that it was committed before the code, that the defence link is there where the step needs one, and that the three reflection lines are written.

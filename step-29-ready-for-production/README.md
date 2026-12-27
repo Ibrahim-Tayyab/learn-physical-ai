@@ -165,144 +165,199 @@ Use the work-checker skill on step-29-ready-for-production. Then run cargo test 
 
 ## Practice questions
 
-> 📝 These questions are in the PCPAI-F style. They aren't graded and add nothing to the submission checklist. Answer each on your own first, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-physical-ai/practice/step-29.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** Why pin the ESP-IDF version as well as the Rust crates?
+> 📝 Twelve questions in the PCPAI-F style. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 27 December 2026, so if you answered them before that day, answer them again.
 
-- A. Cargo refuses to build any ESP32 project without an ESP-IDF pin.
-- B. Newer ESP-IDF versions don't support the S3.
-- C. The image depends on both; either can change it.
-- D. It makes the first build download faster.
+#### Case 1: Doors in the frost
 
-*Choose one.*
+> Rimfrost Lager in Alta has a cold hall with six fast doors, and a startup makes the firmware of their boards. Each release is tested on a simulator, down to minus 30 degrees.
+>
+> Now Rimfrost wants the boards to count the pallets that pass. The customs office asks for this count in ten days. The new code works, but the slowest rule now takes 240 milliseconds. The limit in the startup's budget is 200, so CI stops the change. A faster rule would take three weeks.
+>
+> **Constraints**
+>
+> 1. A door must stand still 600 milliseconds after its light barrier sees something. The motor needs 150 of them, and the slowest rule gets the rest.
+> 2. The 200 is the startup's own number. It is twice the first measurement, so that a slow change is noticed early.
+> 3. A board must keep 60 KB of memory free, and be safe 3 seconds after the start. It may send 3,200 messages a day. Its firmware must fit into 1,536 KB.
+> 4. Release 4.1 ran on a real door for nine days, at minus 24 degrees. Release 4.2 changed the rule that stops a door. Release 4.3 added new reports, and changed no rule.
 
-**2.** Two clean builds give different hashes. What's the likely cause?
+**1.** What should the startup do about the change that CI has stopped? *Choose one.*
 
-- A. The release key changed between the builds.
-- B. The board's flash was full during the build.
-- C. A time, a path or a random value in the image.
-- D. The model wrote different code each time.
+- **A.** Move the limit to 300, with a written reason and a name
+- **B.** Make the rule faster first, and deliver the count later
+- **C.** Release it now, with this one check switched off for once
+- **D.** Take this budget out, and keep only the 600 of the door
 
-*Choose one.*
+**2.** Rimfrost's insurer asks about release 4.3: "Has the rule that stops the doors worked on a real door in the frost?" What is the true answer? *Choose one.*
 
-**3.** A change makes CI fail on the free-heap budget. What should you do?
+- **A.** "Yes, a real door in the hall ran for nine days, at minus 24 degrees."
+- **B.** "No, a real door ran in the frost only before this rule changed."
+- **C.** "No, nothing that we make has run in real frost so far."
+- **D.** "Yes, the rule was tested down to minus 30 degrees."
 
-- A. Raise the limit so the run goes green again.
-- B. Skip the budget check for this one release.
-- C. Delete the budget, since memory is cheap.
-- D. Fix the change, or decide on record to move it.
+**3.** The team looks at the last releases, before the pallet count. Each new release seems to change the numbers by about the same step:
 
-*Choose one.*
+```text
+release             4.0     4.1     4.2     4.3
+lowest free memory  84      80      76      72 KB
+firmware size       1300    1350    1400    1450 KB
+messages a day      2350    2450    2550    2650
+boot to safe        2.1     2.2     2.1     2.2 s
+```
 
-**4.** Which budget best protects the store in a June power cut?
+Which budget needs work first? *Choose one.*
 
-- A. Flash used by the firmware image.
-- B. Lines of code in the rules crate.
-- C. Number of crates in `Cargo.lock`.
-- D. Time from boot to a safe state.
+- **A.** Lowest free memory
+- **B.** Boot to safe
+- **C.** Messages a day
+- **D.** Firmware size
 
-*Choose one.*
+#### Case 2: What is in the shops
 
-**5.** A flaw is announced in a TLS library. What helps you answer "are we affected?"
+> Takel Verhuur in Kortrijk lends tools from twelve shops. In each shop, four boards guard the cabinets, and a gateway speaks for them. A board only opens links itself, and accepts none. The gateway opens a link to the twin, and also accepts the links of its boards.
+>
+> CI builds the firmware twice, in two clean jobs that start in the same second, and compares the hashes. The insurer wants to see that others can repeat this. So Ana, a developer, builds the same release on a laptop three days later. Ana uses a copy of the CI container, with the same folders, names and settings.
+>
+> **Constraints**
+>
+> 1. An extra release costs a night's work in all twelve shops. It is only for a fault that somebody can use against a shop.
+> 2. The normal way of a release takes one day of checks. Then come three days in one shop, and five days in three more shops. In the night after the last of these days, the other eight get it.
+> 3. After the last shops have it, the team wants four full days before the spring rush.
 
-- A. The release notes, grouped by change.
-- B. The budget results for the last build.
-- C. The rollout record of the last release, with its stages.
-- D. The bill of materials for each release.
+**4.** Ana compares the three builds:
 
-*Choose one.*
+```text
+                CI, job 1    CI, job 2    Ana's laptop
+source          8c1f         8c1f         8c1f
+compiler        as pinned    as pinned    as pinned
+libraries       lockfile     lockfile     lockfile
+image hash      d41a         d41a         77be
+```
 
-**6.** Where does signing a release happen?
+What should the team do? *Choose one.*
 
-- A. In your own terminal, outside CI.
-- B. In CI, with the key stored as a secret.
-- C. On the gateway, before the rollout.
-- D. On each board, after download.
+- **A.** Let the insurer repeat the build in CI only
+- **B.** Keep the time of the build out of the image
+- **C.** Keep the folder's name out of the image
+- **D.** Pin the libraries on the laptop as well
 
-*Choose one.*
+**5.** A flaw is found in the library "tls-lib", versions 1.2 to 1.5. An attacker can use it only against a program that accepts links. The release that runs in all shops lists:
 
-**7.** Why share ESP-IDF in one global folder?
+```text
+part of release 2.3     component   version
+firmware of the boards  tls-lib     1.4
+gateway                 tls-lib     1.6
+gateway                 broker      2.0
+twin                    no tls-lib  -
+```
 
-- A. ESP-IDF won't build from a step folder.
-- B. Each copy takes gigabytes of disk.
-- C. Global folders build faster in QEMU.
-- D. The work-checker can only read one copy.
+What should the team do? *Choose one.*
 
-*Choose one.*
+- **A.** Prepare an extra release for the boards, and send it this week
+- **B.** Put the new library in the next normal release, and note why
+- **C.** Take the boards off the network, until the library is replaced
+- **D.** Prepare an extra release for the gateways, and send it this week
 
-**8.** What makes v1.0.0 a release rather than a build?
+**6.** The spring rush begins on 1 April. The next release goes the normal way, and its day of checks is the day of its tag. What is the last day for the tag? *Choose one.*
 
-- A. It's the first build that has passed every one of the tests.
-- B. Tagged, checked, signed, staged and recorded.
-- C. It has the highest version number so far.
-- D. The owner said it was ready in the chat.
+- **A.** 19 March
+- **B.** 24 March
+- **C.** 28 March
+- **D.** 23 March
 
-*Choose one.*
+#### Single questions
 
-**9.** A dependency is pre-1.0 and community-maintained. What's the right response?
+**7.** A guard at a warehouse in Chittagong checks the cold rooms by hand. This costs the owner 40 dollars a day. A startup's worker can do it on 27 of 30 days. On the other three, the guard does it as before, and the startup gets nothing. The owner wants to pay 900 dollars a month at most for everything, instead of 1,200. What is the highest price for a good day? *Choose one.*
 
-- A. Pin it, name the risk and have a switch rule.
-- B. Remove it at once, since pre-1.0 code is never safe to ship.
-- C. Upgrade it on every release to stay current.
-- D. Ignore it, since it compiles and tests pass.
+- **A.** 33 dollars
+- **B.** 40 dollars
+- **C.** 28 dollars
+- **D.** 30 dollars
 
-*Choose one.*
+**8.** Only Joana can sign releases for a maker of parcel lockers in Porto. The release key is in a small device in Joana's desk. Twice this year, a repair waited while Joana was on holiday. The boards were made to trust either of two keys, and the second one has not been given out. The client's contract says that a person signs, and that the record shows which one. What should the maker do? *Choose one.*
 
-**10.** Which budget would a slow drift over ten releases most likely break first?
+- **A.** Let CI sign, but only a release that Joana has tagged
+- **B.** Give a second key device to Rui, with a key of its own
+- **C.** Put a copy of Joana's key into a safe that Rui can open
+- **D.** Let Rui install urgent repairs by cable, without a signature
 
-- A. The number of steps in `RELEASE.md`.
-- B. The image signing time on your laptop.
-- C. The free heap's low-water mark.
-- D. The count of tests in the rules crate.
+**9.** A battery tag in a warehouse in Gdansk uses 5 units a day while it sleeps. Sending once a minute adds 6 units a day, and twice as often adds twice as much. The battery has 4,500 units. The budget says that it lasts at least 365 days. The client wants readings as often as possible. How often should the tag send? *Choose one.*
 
-*Choose one.*
+- **A.** Every 60 seconds
+- **B.** Every 40 seconds
+- **C.** Every 30 seconds
+- **D.** Every 50 seconds
 
-**11.** At the defence you're asked what still worries you. What's the strongest answer?
+**10.** A depot's CI measures how long the slowest rule takes. The limit is 50 milliseconds. The same commit was measured several times:
 
-- A. Name real risks, and what you'd do about each.
-- B. Say nothing worries you, since every test passed.
-- C. List every library the release depends on.
-- D. Say the client should hire a security firm.
+```text
+CI, run 1     38    CI computer: 1 job
+CI, run 2     97    CI computer: 9 jobs
+CI, run 3     41    CI computer: 1 job
+CI, run 4     88    CI computer: 8 jobs
+real board, 200 runs    between 36 and 42
+```
 
-*Choose one.*
+What should the team change? *Choose one.*
 
-**12.** After step 29, what does your Domain Switch Fork keep?
+- **A.** Keep the limit, and count the best of five runs in CI
+- **B.** Find the slow part of the rule before the next release
+- **C.** Measure where no other job runs, and keep the limit
+- **D.** Raise the limit to 100, and measure in the same way
 
-- A. The bakery's reference day and its people.
-- B. The checks, rails, release process and budgets.
-- C. Sunrise's devices and their exact limits.
-- D. Ledger Desk's client list and prices.
+**11.** A maker of tool cabinets uses a small library for its door locks, pinned at 0.7. The team's written rule says: "We replace it when it has had no release for six months." Today is 20 October. The last release, 0.8, came on 2 June, and it brings nothing that the cabinets need. Two questions on its page have no answer since August. What should the team do? *Choose one.*
 
-*Choose one.*
+- **A.** Stay on 0.7 now, and look at it again in December
+- **B.** Copy 0.7 into their own code, and care for it alone
+- **C.** Replace it now with a library of a larger team
+- **D.** Move to 0.8 now, to be close to the newest state
+
+**12.** Two bus depots near Leipzig have the same release. But the devices of depot 2 lose their link every hour. The team compares:
+
+```text
+                     depot 1, set up in March  depot 2, set up in June
+firmware hash        a90c                      a90c
+gateway program      3.2, with lockfile        3.2, with lockfile
+broker               "newest"                  "newest"
+cloud                one Worker for both       one Worker for both
+```
+
+What should the team do about its release? *Choose one.*
+
+- **A.** Set up both depots again, so that they have the broker of today
+- **B.** Send depot 2 the firmware from before, and watch its links
+- **C.** Build the firmware twice, and look for a value that has changed
+- **D.** Name one exact version of the broker, and install it at both
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **C.** Pin every input to the build. A is wrong: Cargo would pick a default. B is wrong: newer versions do support it. D is wrong: speed isn't the reason. *PCPAI-F Domain 10, Production firmware (10.4 Release with pinned toolchains, reproducible builds and measured budgets).* Read: [24.3 Checks and regression tests in CI](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/checks-and-regression-tests-in-ci/).
+**1. A.** The door leaves 600 - 150 = 450 milliseconds for the rule, so 240 is safe. The 200 is the startup's own number, and a recorded decision may change it. (B) is right when the door itself needs the 200. Here it costs the client three weeks and makes no door safer. (C) gives the same firmware, but nobody has decided anything, and the next change can be slower without a sign. (D) keeps the door safe today. But a rule that gets slower with each release would be noticed only at 450. *PCPAI-F Domain 10, Production firmware (10.4 Release with pinned toolchains, reproducible builds and measured budgets). Read:* [The rails](#the-rails)
 
-2. **C.** Remove what varies between builds. A is wrong: signing comes after the build. B is wrong: the board isn't involved in building. D is wrong: the source is the same commit. *PCPAI-F Domain 10, Production firmware (10.4 Release with pinned toolchains, reproducible builds and measured budgets).* Read: [Reproducible builds](https://reproducible-builds.org/).
+**2. B.** The nine days belong to release 4.1, and 4.2 changed this rule. So the present rule has only been on the simulator (constraint 4). (A) is what the startup would like to say. The door ran with the older rule. (C) is too modest, as 4.1 did run on a real door. (D) leaves out the word that the insurer asked about. The minus 30 were on the simulator. *PCPAI-F Domain 9, Proof (9.4 Give a client evidence and a price per outcome). Read:* [45.5 Ready for production: a release process with measured budgets](https://agentfactory.panaversity.org/physical-ai-workers/sites-gateways-and-production-firmware/ready-for-production/)
 
-3. **D.** Budgets change by decision, not to pass. A is wrong: that's moving the goalposts. B is wrong: skipping hides the regression. C is wrong: the board's memory isn't cheap. *PCPAI-F Domain 10, Production firmware (10.4 Release with pinned toolchains, reproducible builds and measured budgets).* Read: [24.6 Metrics you can defend](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/metrics-you-can-defend/).
+**3. D.** After 4.3 the size goes to 1,500 and then to 1,550, which is over the limit (constraint 3). The memory reaches 60 after three releases, and that still holds. (A) is what often fails first over many releases. Here it breaks only at the fourth release from now. (B) goes up and down by a tenth of a second, and shows no trend. (C) has room for five more releases of 100 messages. *PCPAI-F Domain 10, Production firmware (10.4 Release with pinned toolchains, reproducible builds and measured budgets). Read:* [45.5 Ready for production: a release process with measured budgets](https://agentfactory.panaversity.org/physical-ai-workers/sites-gateways-and-production-firmware/ready-for-production/)
 
-4. **D.** Measure what keeps the store safe. A is wrong: flash is a budget, but not this one. B is wrong: line counts don't protect anything. C is wrong: crate counts don't protect anything. *PCPAI-F Domain 10, Production firmware (10.4 Release with pinned toolchains, reproducible builds and measured budgets).* Read: [28.6 Fail closed](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/fail-closed/).
+**4. B.** Ana's container has the same folders, names and settings as CI. What differs is the time. The two CI jobs start in the same second, so their equal hashes don't show this fault. (A) hides the difference. Then only this one CI could ever repeat the build. (C) is another common cause, and right when each person builds in a folder of their own. Here the folders are the same. (D) is worth a check, but the table shows the same lockfile in all three builds. *PCPAI-F Domain 10, Production firmware (10.4 Release with pinned toolchains, reproducible builds and measured budgets). Read:* [Instructions](#instructions)
 
-5. **D.** A bill of materials lists every component. A is wrong: notes describe changes, not components. B is wrong: budgets don't list libraries. C is wrong: rollouts don't list libraries. *PCPAI-F Domain 10, Production firmware (10.4 Release with pinned toolchains, reproducible builds and measured budgets).* Read: [24.3 Checks and regression tests in CI](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/checks-and-regression-tests-in-ci/).
+**5. B.** The boards have a version with the flaw, but they accept no links. The gateway accepts links, but its version is not one of these. So nobody can use the flaw against a shop (constraint 1). (A) is what the version number alone suggests. But the boards only open links themselves. (C) stops the cabinets' reports for a flaw that can't be used there. (D) has the right idea about who accepts links, but the gateway already has 1.6. *PCPAI-F Domain 10, Production firmware (10.4 Release with pinned toolchains, reproducible builds and measured budgets). Read:* [Key concepts](#key-concepts)
 
-6. **A.** The release key stays with a person. B is wrong: CI would then hold the key. C is wrong: the gateway must never hold it. D is wrong: boards verify, they don't sign. *PCPAI-F Domain 10, Production firmware (10.2 Lock boards down with secure boot, flash encryption and per-device keys).* Read: [When a human must sign](https://agentfactory.panaversity.org/managing-ai-workers/governance-and-responsible-use/when-a-human-must-sign/).
+**6. A.** 19 March for the checks, 20 to 22 in one shop, 23 to 27 in three. The others get it in the night before the 28th, and the 28th to the 31st are four full days. (B) forgets the five days in the three shops. (C) is the first full day on which the last eight shops must have it already. (D) forgets the four days before the rush. The last shops would get it in the night before 1 April. *PCPAI-F Domain 10, Production firmware (10.4 Release with pinned toolchains, reproducible builds and measured budgets). Read:* [The brick: the release process and budgets](#the-brick-the-release-process-and-budgets)
 
-7. **B.** One copy saves disk for every step. A is wrong: it builds per project too. C is wrong: QEMU doesn't care. D is wrong: the checker doesn't read it. *PCPAI-F Domain 10, Production firmware (10.4 Release with pinned toolchains, reproducible builds and measured budgets).* Read: [Reproducible builds](https://reproducible-builds.org/).
+**7. C.** Three days with the guard cost 120 dollars. 900 - 120 = 780, and 780 / 27 is a little under 29. (A) divides 900 by the 27 good days, and forgets the guard's 120 dollars. (B) is today's cost, so the owner would save nothing. (D) divides 900 by all 30 days. With the guard's three days, the owner would pay 930. *PCPAI-F Domain 1, Physical AI, MHS and the Reflex Architecture (1.1 Explain where AI-native factories and physical AI are heading, and price a physical outcome). Read:* [Step 25, Key concepts](../step-25-capstone-ii-a-site-of-many-devices/README.md#key-concepts)
 
-8. **B.** A release is a process, not a build. A is wrong: passing tests is one step of it. C is wrong: a number isn't a process. D is wrong: a chat message isn't a record. *PCPAI-F Domain 10, Production firmware (10.4 Release with pinned toolchains, reproducible builds and measured budgets).* Read: [How the Panaversity team works](https://agentfactory.panaversity.org/claude-and-chatgpt-2/new-way-of-working/how-the-panaversity-team-works/).
+**8. B.** The boards already trust a second key, so Rui can sign alone. The record shows whose key it was. (A) is quick, but the key would live in CI, and no person signs. (C) keeps the key out of CI and chats, but then nobody can see from a signature who gave it. (D) can't work on boards that start only signed firmware, and must not. *PCPAI-F Domain 10, Production firmware (10.2 Lock boards down with secure boot, flash encryption and per-device keys). Read:* [45.3 Updates you can trust: signed, staged and rolled back](https://agentfactory.panaversity.org/physical-ai-workers/sites-gateways-and-production-firmware/updates-you-can-trust/)
 
-9. **A.** Name risks you can't remove, and plan the exit. B is wrong: removing may not be possible. C is wrong: chasing versions breaks repeatability. D is wrong: passing tests don't remove the risk. *PCPAI-F Domain 10, Production firmware (10.4 Release with pinned toolchains, reproducible builds and measured budgets).* Read: [24.6 Metrics you can defend](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/metrics-you-can-defend/).
+**9. D.** 4,500 / 365 is about 12.3 units a day. Every 50 seconds needs 5 + 6 x 60 / 50 = 12.2, which just fits. (A) needs 11 units and fits too, but the client could have more readings. (B) needs 14 units a day, and the battery is empty after 321 days. (C) needs 17 units a day, and the battery is empty after 264 days. *PCPAI-F Domain 10, Production firmware (10.4 Release with pinned toolchains, reproducible builds and measured budgets). Read:* [The architecture](#the-architecture)
 
-10. **C.** Memory creeps release by release. A is wrong: that's a document, not a budget. B is wrong: signing time doesn't matter to the store. D is wrong: test count isn't a budget. *PCPAI-F Domain 10, Production firmware (10.4 Release with pinned toolchains, reproducible builds and measured budgets).* Read: [24.6 Metrics you can defend](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/metrics-you-can-defend/).
+**10. C.** The rule is slow only when the CI computer is busy, and the real board never needs more than 42. So the way of measuring is wrong, and not the rule or its limit. (A) hides a rule that is slow only now and then. (B) is right when the real board has such times as well. It has none in 200 runs. (D) makes CI green, but then a rule that really takes 90 would pass too. *PCPAI-F Domain 10, Production firmware (10.4 Release with pinned toolchains, reproducible builds and measured budgets). Read:* [The brick: the release process and budgets](#the-brick-the-release-process-and-budgets)
 
-11. **A.** Readiness includes honest limits. B is wrong: passing tests isn't the whole picture. C is wrong: a list isn't an assessment. D is wrong: deferring isn't an answer. *PCPAI-F Domain 9, Proof (9.4 Give a client evidence and a price per outcome).* Read: [Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/).
+**11. A.** The last release is less than five months old, so the rule is not met. Version 0.8 has nothing for the cabinets, and any change needs a full test. (B) takes over all the work of a library that still gets releases. (C) is what the rule asks for from 2 December on. Today it would be work for a risk that is only a feeling. (D) changes a pinned part without a need, and only because it is newer. *PCPAI-F Domain 10, Production firmware (10.4 Release with pinned toolchains, reproducible builds and measured budgets). Read:* [Rust on the board: The risks, and how the bootcamp handles each](../docs/rust-on-the-board.md#the-risks-and-how-the-bootcamp-handles-each)
 
-12. **B.** Keep the invariants; rewrite the work. A is wrong: the reference day is rewritten. C is wrong: devices and limits are rewritten. D is wrong: clients and prices are yours to find. *PCPAI-F Domain 1, Physical AI, MHS and the Reflex Architecture (1.1 Explain where AI-native factories and physical AI are heading, and price a physical outcome).* Read: [40.8 The AI Worker factory](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ai-workers-from-bricks/the-ai-worker-factory/).
+**12. D.** "Newest" meant one broker in March, and it can mean another one in June. It is the only part that the release doesn't fix. (A) makes the two equal for now, but nobody has chosen or tested that version, and the next depot would again get whatever is newest on that day. (B) changes a part that works at depot 1. The difference is somewhere else. (C) is right when the two hashes differ. Both depots run the same image. *PCPAI-F Domain 10, Production firmware (10.4 Release with pinned toolchains, reproducible builds and measured budgets). Read:* [Key concepts](#key-concepts)
 
 </details>
 

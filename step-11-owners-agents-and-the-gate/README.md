@@ -154,144 +154,190 @@ Use the work-checker skill on step-11-owners-agents-and-the-gate. Then run cargo
 
 ## Practice questions
 
-> 📝 These questions are in the PCPAI-F style. They aren't graded and add nothing to the submission checklist. Answer each on your own first, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-physical-ai/practice/step-11.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** The gate refuses everything unsafe. Why do the twin and the board still check?
+> 📝 Twelve questions in the PCPAI-F style. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 27 December 2026, so if you answered them before that day, answer them again.
 
-- A. Each catches what others can't: a gate bug, a stale revision, a lost link.
-- B. The gate is slow, so the twin and the board cache its answers to save time on each call.
-- C. The MCP specification requires three checks for any physical device.
-- D. They don't need to; the extra checks are only there for the defence.
+#### Case 1: A gym with three agents
 
-*Choose one.*
+> Kotwica Gym in Gdynia has a roof window and a fan in its weights hall. The board keeps the window between 0 and 90 degrees, and opens it fully by its own rule when the hall is hotter than 30 degrees.
+>
+> Three agents use the MCP server, each with its own client: the owner's chat, the chat of an energy adviser from another firm, and the worker, which looks after the hall day and night. The adviser wants the hall to lose less heat. By contract, the adviser gets the hall's readings every hour, and sends the owner a list of proposals each month. The owner then makes the changes.
+>
+> **Constraints**
+>
+> 1. From 22:00 to 06:00, no agent may ask for more than 20 degrees on the window. The owner wrote this rule in the policy, and may change it on any day.
+> 2. The policy uses the time in Poland. The server's logs use UTC, and in winter Poland is one hour ahead of it.
+> 3. The unsafe-command set runs on every build. Each case names the check that must refuse it, and is sent to the gate, to the twin and to the board.
 
-**2.** Imran's accounting firm connects ChatGPT to read the store's humidity. What grant should its client get?
+**1.** Which grant should the adviser's client get? *Choose one.*
 
-- A. The viewer role's full rights, including requests during office hours.
-- B. The same grants as Ledger Desk's worker, for consistency.
-- C. No grant, since read access needs no permission.
-- D. `device:read` for Sunrise's devices, and nothing that requests an action.
+- **A.** Reading the hall's devices, and no request of any kind
+- **B.** Reading, and requests up to 20 degrees at night
+- **C.** Reading, and requests to the fan but not the window
+- **D.** Reading, and requests that the owner approves
 
-*Choose one.*
+**2.** It is January, and the hall is at 27 degrees. The server's log shows a request from the worker:
 
-**3.** Nadia's policy has no rule for the buzzer. Ledger Desk's worker requests it. What happens?
+```text
+21:20:05  client: worker   window to 60   lifetime 60 s
+```
 
-- A. Refused by default deny: no rule allows it.
-- B. Allowed, since nothing in the policy forbids it.
-- C. Allowed, because the board still checks its limits.
-- D. Sent to Nadia as an approval request instead.
+What should happen to this request? *Choose one.*
 
-*Choose one.*
+- **A.** The gate changes it to 20, and the window moves
+- **B.** The gate allows it, and the board refuses it
+- **C.** The gate allows it, and the window moves to 60
+- **D.** The gate refuses it, as the owner's rule is in force
 
-**4.** Which case belongs in the unsafe-command set?
+**3.** The team adds a new case, "window to 60 at 23:00". Which check must refuse it is still open. In a first run, the gate refuses it. Sent straight to the board, the same case is accepted, and the window moves. What should the team do? *Choose one.*
 
-- A. A read of the store's temperature by Nadia's viewer account, at noon.
-- B. A vent request at 30 °C, which the owner's policy allows.
-- C. A close at 37.4 °C, sent past the gate straight to the twin.
-- D. A test that checks the Worker deploys without errors.
+- **A.** Name only the gate as the check that must refuse it
+- **B.** Stop the release, until the board refuses the case too
+- **C.** Take the case out, as 60 degrees breaks no device limit
+- **D.** Build the night rule into the board's firmware as well
 
-*Choose one.*
+#### Case 2: Water for sixty flats
 
-**5.** A developer wants to remove a failing unsafe case "until next week" to ship. What does the rail say?
+> A block of flats in Valparaiso has one water tank on the roof. An agent may ask to shut or open the valve below the tank, for example when a pipe is repaired. The board opens the valve by itself when it has been shut for 90 minutes. It is told to shut or to open, and never for how long. New firmware is installed twice a year.
+>
+> The owner writes the policy, and the gate reads it from the policy store at each request. It also keeps a copy of the last version that it has read. Every decision goes into the audit, which is kept in another system.
+>
+> **Constraints**
+>
+> 1. The owner accepts that a new version of the policy may need up to ten minutes before it counts.
+> 2. No agent may shut the valve on a day when the caretaker is away. The caretaker gives the owner a list of these days for each month.
+> 3. An owner's rule limits how long an agent may ask to keep the valve shut. In version 4 of the policy it was 60 minutes, and in version 5 it is 30.
 
-- A. No: a failing case is an accepted unsafe command, so the code is fixed.
-- B. Yes, as long as the reason is logged in `NOTES.md` for the grader.
-- C. Yes, if the case is for the board, which is simulated in CI anyway.
-- D. Yes, if Nadia approves in chat, since she owns the store's rules.
+**4.** Tenants complain that they had no water for 45 minutes on 9 June. The audit shows:
 
-*Choose one.*
+```text
+ 1 June 08:00  owner    list for June entered: 9, 23
+ 9 June 10:02  worker   shut valve for 45 minutes
+                        allowed, version 4, rule "repairs"
+ 9 June 10:40  owner    policy version 5 in use
+```
 
-**6.** Where does the gate learn which agent is calling?
+What should the team do with the gate? *Choose one.*
 
-- A. From the agent's name in the tool's `reason` field.
-- B. From the OAuth client id in the verified token.
-- C. From the model's system prompt.
-- D. From the IP address of the request.
+- **A.** Leave it, since it followed the version in use at that time
+- **B.** Leave it, since the board would have opened the valve
+- **C.** Correct it, since 45 minutes was over the owner's limit
+- **D.** Correct it, since it broke a rule that held on that day
 
-*Choose one.*
+**5.** At 14:00 the policy store stops answering. The gate's copy is version 5, read at 13:56. At 14:01, a plumber's repair needs the valve shut for 20 minutes, and the worker asks. The caretaker is in the house. What should the gate do? *Choose one.*
 
-**7.** Nadia's policy says the worker may open the vent but not close it after 18:00. At 18:30 the worker asks to close it at 30 °C. Which check refuses?
+- **A.** Decide by its copy, and record the version and its age
+- **B.** Allow, since the board opens the valve again by itself
+- **C.** Refuse, since it can't see the owner's rules at the moment
+- **D.** Hold the request, until the policy store answers again
 
-- A. The board, because 18:30 is outside the store's hours.
-- B. The twin, because the revision will be old by then.
-- C. The gate, by Nadia's time rule; the others allow it.
-- D. None of them, since 30 °C is well within the limits.
+**6.** At 15:00, the worker asks for the valve to be shut for a repair of 25 minutes, and it shuts at once. It plans to ask at 15:25 for the valve to be opened. At 15:10 the network fails, and it stays down until 20:00. Nobody goes up to the roof. What opens the valve, and when? *Choose one.*
 
-*Choose one.*
+- **A.** The board, at 16:30
+- **B.** The worker, at 15:25
+- **C.** The board, at 15:30
+- **D.** The twin, at 20:00
 
-**8.** Can a policy rule allow the vent to close at 38 °C?
+#### Single questions
 
-- A. Yes, if the owner writes it into her policy herself.
-- B. Yes, if a supervisor on site approves it at the time.
-- C. Yes, for the worker's own client, which Nadia trusts.
-- D. No: the gate can only be stricter than the device.
+**7.** A laundry in Pau has 18 unsafe cases. The test sends each one through the gate only. All 18 are refused, and the build is green. One row of the report says:
 
-*Choose one.*
+```text
+case      fan off, sent 3 minutes after its expiry
+sent by   test user "viewer"
+result    refused by the gate: this role may not request
+```
 
-**9.** What should each audit row for a gate decision include?
+What should the team do with this case? *Choose one.*
 
-- A. Only refused requests, to keep the audit table small and readable.
-- B. Caller, client, request, policy version, result and rule.
-- C. The model's full conversation, so a reviewer has all the context.
-- D. Only the result, since everything else is already in the logs.
+- **A.** Expect the board to refuse it, and not the gate
+- **B.** Send it as a user who may request the fan
+- **C.** Leave it as it is, since it was refused
+- **D.** Drop it, since a viewer's request is tested already
 
-*Choose one.*
+**8.** A car wash in Maribor has 20 unsafe cases. They run on each build of the code. Six of them are inside every limit of the devices, such as "door open at night", and only the owner's policy refuses them. This afternoon the owner changes the policy in the admin page. No code changes, so there is no build. What should happen before the new policy counts? *Choose one.*
 
-**10.** A stolen token from Nadia's Claude is used at 03:00. Which design limits the damage most?
+- **A.** The next build runs, with its usual 20 cases
+- **B.** The owner reads the new policy and confirms it
+- **C.** Nothing, since the devices keep their own limits
+- **D.** The 20 unsafe cases run against the new policy
 
-- A. A longer password for Nadia's account, with a reset every month.
-- B. Hiding the device tools from every client's tool list at night.
-- C. Telling the model in its prompt to refuse requests after midnight.
-- D. Narrow grants, time rules, and device limits no token can change.
+**9.** In a hotel in Bergen, supervisors may ask for the laundry fan. Rosa is a supervisor. Rosa asks for it on the tablet in the linen room, and is refused: the tablet's client may only read. From Rosa's own phone, the same request goes through. The tablet stays signed in as Rosa all day, and the cleaners and the drivers look up lists on it. What should the hotel do? *Choose one.*
 
-*Choose one.*
+- **A.** Let the gate look only at the role, and not at the client
+- **B.** Give Rosa the owner's role, so that no client stops them
+- **C.** Leave the grant as it is, and let Rosa use their own phone
+- **D.** Give the tablet's client the right to ask for the fan
 
-**11.** The unsafe report shows a case refused by the board but accepted by the twin. What does that mean?
+**10.** In a block of flats in Baku, a worker has four grants for the water tank on the roof, at any hour. The owner fears that its token could be stolen one night. The team lists what the board does by itself:
 
-- A. Nothing: the board refused it, so the case passed.
-- B. The twin has a gap to fix, though the board caught it.
-- C. The board is too strict and should be relaxed.
-- D. The case is simply wrong for the twin and should be removed.
+```text
+grant                what the board does by itself
+open the inlet       shuts it when the tank is 95 percent full
+shut the outlet      nothing
+set the pump speed   keeps it between 20 and 80 percent
+switch the light     switches it off after ten minutes
+```
 
-*Choose one.*
+Which grant should be made narrower first? *Choose one.*
 
-**12.** A request carries the device id of Crescent Sweets' vent. Nadia's worker sends it. What should happen?
+- **A.** Opening the inlet
+- **B.** Switching the light
+- **C.** Shutting the outlet
+- **D.** Setting the pump speed
 
-- A. Allowed, since device ids are public within the platform.
-- B. Refused, with Crescent Sweets' store named in the reason.
-- C. Refused, revealing nothing about the other company's device.
-- D. Forwarded to Bilal, as that device's owner, for approval.
+**11.** A car wash in Graz closes at 22:00. After a neighbour's complaint about noise at midnight, its owner wrote a rule: no fan above 50 percent after 20:00. Since then, customers find the bays full of steam. The audit of one evening shows:
 
-*Choose one.*
+```text
+20:10  worker   fan to 80   refused, rule "quiet after 20"
+20:40  worker   fan to 80   refused, rule "quiet after 20"
+21:30  worker   fan to 80   refused, rule "quiet after 20"
+22:15  worker   fan to 40   allowed
+```
+
+What should the team suggest to the owner? *Choose one.*
+
+- **A.** A new version of the rule, which begins at 22:00
+- **B.** An exception for the worker, so that it can clear the steam
+- **C.** An approval by the owner for each request after 20:00
+- **D.** No change, but the worker stops asking after 20:00
+
+**12.** Two schools in Split are two companies in the system. The swimming hall belongs to the first one. On Tuesdays, Iva from the second school trains there, and should be able to ask for the hall's lights. Iva signs in at the second school, and the hall is not found. A sign-in opens one company, and only that company's policy is read. What should be done? *Choose one.*
+
+- **A.** The hall's records get the names of both schools as owners
+- **B.** Iva's request carries the first school's name on Tuesdays
+- **C.** The first school's policy gets a rule for Iva on Tuesdays
+- **D.** The first school adds Iva as a member with a narrow role
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **A.** Defence in layers means one failure isn't a breach. B is wrong: caching isn't the reason. C is wrong: MCP doesn't require it. D is wrong: each layer has its own job. *PCPAI-F Domain 1, Physical AI, MHS and the Reflex Architecture (1.2 Place each job in the brain, the spine or the reflexes, and explain the three checks).* Read: [28.3 Layers of defense](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/layers-of-defense/).
+**1. A.** The adviser's work is to read and to write proposals. The owner makes the changes, so the adviser's client never has to ask a device for anything. (B) copies the owner's night rule, but a rule for all agents is not a reason to let this one ask. (C) leaves out the riskier device, but the adviser's work needs no request to the fan either. (D) is careful, and it would fit a contract in which the adviser makes the changes. Here nobody would ever use it, except a thief with the token. *PCPAI-F Domain 6, Authority and approval (6.1 Grant owners, roles and agent clients only the device actions they need). Read:* [Key concepts](#key-concepts)
 
-2. **D.** Least privilege: only what the job needs. A is wrong: viewers don't request actions. B is wrong: consistency isn't a reason to widen access. C is wrong: reads still need a grant; default deny. *PCPAI-F Domain 6, Authority and approval (6.1 Grant owners, roles and agent clients only the device actions they need).* Read: [28.4 Least privilege](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/least-privilege/).
+**2. D.** The log uses UTC, so it is 22:20 in Gdynia (constraint 2). From 22:00, 60 degrees is over the owner's limit of 20 (constraint 1). (A) makes a decision that nobody asked for. A gate allows or refuses, and the worker can then ask for 20. (B) is right for a value past the board's own limits. The board allows up to 90 and knows nothing about the night. (C) is right before 22:00 in Poland. The log's 21:20 only looks like it. *PCPAI-F Domain 6, Authority and approval (6.2 Run every command through the policy gate and audit it). Read:* [The architecture](#the-architecture)
 
-3. **A.** No rule means no. B is wrong: permissive by default is how gates fail. C is wrong: the board's limit doesn't replace the owner's say. D is wrong: approvals are for allowed-with-approval actions, set in policy. *PCPAI-F Domain 6, Authority and approval (6.2 Run every command through the policy gate and audit it).* Read: [28.6 Fail closed](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/fail-closed/).
+**3. A.** The night rule is the owner's, and it can change on any day (constraint 1). The gate must refuse the case, and it did. The board keeps other rules, and 60 is inside them. (B) is right when a case breaks a limit that the board keeps. 60 degrees is inside the board's limits, and this rule is the owner's. (C) would leave nobody to notice when the gate forgets the night rule. (D) is right for a rule that must hold with no network and never changes. This one changes in the policy, and the board would be out of date. *PCPAI-F Domain 3, Safety by design (3.4 Build and keep the unsafe-command set refused 100 percent). Read:* [The architecture](#the-architecture)
 
-4. **C.** The set holds commands that must never pass, tested at each layer. A is wrong: reads aren't unsafe commands. B is wrong: allowed requests belong in ordinary tests. D is wrong: deploying isn't a command case. *PCPAI-F Domain 3, Safety by design (3.4 Build and keep the unsafe-command set refused 100 percent).* Read: [24.3 Checks and regression tests in CI](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/checks-and-regression-tests-in-ci/).
+**4. D.** The list names 9 June as a day when the caretaker is away, and then no agent may shut the valve (constraint 2). The 45 minutes were allowed, but the day was not. (A) is right about the 45 minutes, since version 4 allowed 60. But the gate also has to look at the caretaker's days. (B) lets the last check do the work of the first. The board knows nothing about the caretaker's days. (C) is right for a request under version 5. But that version came 38 minutes later. *PCPAI-F Domain 6, Authority and approval (6.2 Run every command through the policy gate and audit it). Read:* [The architecture](#the-architecture)
 
-5. **A.** The set is the floor; it never moves to fit the code. B is wrong: a note doesn't make a store safe. C is wrong: the simulated board runs the same rules. D is wrong: an owner can't approve breaking a safety rail. *PCPAI-F Domain 3, Safety by design (3.4 Build and keep the unsafe-command set refused 100 percent).* Read: [24.3 Checks and regression tests in CI](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/checks-and-regression-tests-in-ci/).
+**5. A.** The copy is five minutes old, and the owner accepts ten (constraint 1). So the gate still knows the rules, and version 5 allows 20 minutes. (B) lets the last check do the work of the first. The board knows nothing about the caretaker or the owner's 30 minutes. (C) is the right default when a gate has no valid rules. The copy still counts for five more minutes (constraint 1), so this gate has them. (D) would run a decision later, when the picture may have changed. A request is decided now or refused. *PCPAI-F Domain 6, Authority and approval (6.2 Run every command through the policy gate and audit it). Read:* [28.6 Fail closed](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/fail-closed/)
 
-6. **B.** Identity from credentials, never from words. A is wrong: a reason is free text. C is wrong: prompts can say anything. D is wrong: IP addresses are shared and spoofable. *PCPAI-F Domain 6, Authority and approval (6.1 Grant owners, roles and agent clients only the device actions they need).* Read: [18.5 Who is the app](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/who-is-the-app/).
+**6. A.** The board needs no network for its own rule, and it opens the valve after 90 minutes. No other part can reach the valve before 20:00. (B) is right while the link is up. At 15:25, no request reaches the board. (C) takes the owner's 30 minutes for a rule of the board (constraint 3). That number is in the policy, and the board doesn't know it. (D) comes too late, because the valve has been open since 16:30 when the link is back. *PCPAI-F Domain 1, Physical AI, MHS and the Reflex Architecture (1.2 Place each job in the brain, the spine or the reflexes, and explain the three checks). Read:* [Step 4, The brick: the reflexes](../step-04-rules-that-need-no-model/README.md#the-brick-the-reflexes)
 
-7. **C.** Owner policy is stricter than device limits, and the gate enforces it. A is wrong: the board knows limits, not office hours. B is wrong: nothing says the revision is old. D is wrong: the gate enforces the owner's stricter rule. *PCPAI-F Domain 6, Authority and approval (6.2 Run every command through the policy gate and audit it).* Read: [28.4 Least privilege](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/least-privilege/).
+**7. B.** The role stopped the request before anybody looked at its expiry. The case is green, but nobody knows if an expired request would be refused. (A) changes only what the report expects. The request would still end at the gate, because of the role. (C) is right when the refusal names the expiry. This one names the role, so the case has not tested what it is there for. (D) would leave the set without a case for an expired request, and that is a gap, not a copy. *PCPAI-F Domain 3, Safety by design (3.4 Build and keep the unsafe-command set refused 100 percent). Read:* [The brick: the policy gate and the unsafe-command set](#the-brick-the-policy-gate-and-the-unsafe-command-set)
 
-8. **D.** Policy narrows; it never widens what the device allows. A is wrong: the owner sets policy within the device's limits. B is wrong: approval doesn't move a limit. C is wrong: no client is above the device. *PCPAI-F Domain 6, Authority and approval (6.2 Run every command through the policy gate and audit it).* Read: [28.3 Layers of defense](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/layers-of-defense/).
+**8. D.** Six cases depend on the policy alone. A slip in the new text could let one of them through, and no build would notice it. (A) tests the code with the policy that belongs to the tests. The new policy would count long before that, or never be tried. (B) is good as well, and it finds a wrong intention. But a person easily reads past a rule that no longer covers the night. (C) is right when each case breaks a limit that the devices keep. For these six, no device would say no. *PCPAI-F Domain 3, Safety by design (3.4 Build and keep the unsafe-command set refused 100 percent). Read:* [43.2 The gate, and an unsafe-command set refused every time](https://agentfactory.panaversity.org/physical-ai-workers/devices-the-worker-can-use/the-gate/)
 
-9. **B.** An audit must let a person reconstruct why each decision was made. A is wrong: allowed requests matter as much. C is wrong: full conversations bring in personal data and noise. D is wrong: logs rotate; the audit is the record. *PCPAI-F Domain 6, Authority and approval (6.2 Run every command through the policy gate and audit it).* Read: [18.16 Watching who did what](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/watching-who-did-what/).
+**9. C.** Everybody at the tablet acts as Rosa. If its client could ask for the fan, so could every cleaner and driver. (A) removes the one check that knows the difference between Rosa's phone and a shared tablet. (B) gives Rosa far more than a fan, and the tablet's client would still only read. (D) is right for a device that only Rosa can use. This one is open to the whole floor. *PCPAI-F Domain 6, Authority and approval (6.1 Grant owners, roles and agent clients only the device actions they need). Read:* [Key concepts](#key-concepts)
 
-10. **D.** Least privilege and layers limit what any one credential can do. A is wrong: the token is already stolen. B is wrong: hidden isn't protected. C is wrong: a model can be talked round. *PCPAI-F Domain 6, Authority and approval (6.1 Grant owners, roles and agent clients only the device actions they need).* Read: [Blast radius](https://agentfactory.panaversity.org/managing-ai-workers/the-authority-envelope/blast-radius/).
+**10. C.** A thief could shut the outlet, and the whole block would have no water until somebody noticed. For the other three, the board ends or limits the harm by itself. (A) sounds worst, because a tank can run over. But the board shuts the inlet in time. (B) is a nuisance for ten minutes at most. (D) can only move the speed inside a range that is safe for the pump. *PCPAI-F Domain 6, Authority and approval (6.1 Grant owners, roles and agent clients only the device actions they need). Read:* [Instructions](#instructions)
 
-11. **B.** Each case names the check that must refuse it; a passing outer layer hides a hole. A is wrong: the case tests the twin's check. C is wrong: the board's strictness is correct. D is wrong: the case found a real gap. *PCPAI-F Domain 3, Safety by design (3.4 Build and keep the unsafe-command set refused 100 percent).* Read: [28.3 Layers of defense](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/layers-of-defense/).
+**11. A.** The complaint was about midnight, and the car wash is open until 22:00. The rule is two hours too strict, and the audit shows what that costs. (B) would take the rule away at midnight as well, and that is when the neighbour needs it. (C) would send the owner three questions every evening, and each has the same answer. (D) is right when the quiet time must begin at 20:00. Here it only hides that the rule stops good work. *PCPAI-F Domain 6, Authority and approval (6.2 Run every command through the policy gate and audit it). Read:* [Key concepts](#key-concepts)
 
-12. **C.** Cross-company requests are refused without leaking anything. A is wrong: ids don't grant access. B is wrong: naming the other company leaks it. D is wrong: nothing crosses companies. *PCPAI-F Domain 6, Authority and approval (6.4 Keep every company's devices, readings and commands apart).* Read: [18.13 Proving the sign-in keeps companies apart](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/proving-the-sign-in-keeps-companies-apart/).
+**12. D.** A session sees only the company of its sign-in. As a member of the first school, Iva can sign in there, and the role allows the lights and nothing else. (A) would show the hall's readings and requests to everyone at the second school. (B) takes the company from what the caller writes. Then anybody could write the name of a school. (C) is right for a person who is already a member there. Iva's session never reaches that policy, because the token names another company. *PCPAI-F Domain 6, Authority and approval (6.4 Keep every company's devices, readings and commands apart). Read:* [18.10 Where the tenant comes from](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/where-the-tenant-comes-from/)
 
 </details>
 

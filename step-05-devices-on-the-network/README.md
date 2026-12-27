@@ -156,144 +156,191 @@ Use the work-checker skill on step-05-devices-on-the-network. Then run cargo tes
 
 ## Practice questions
 
-> 📝 These questions are in the PCPAI-F style. They aren't graded and add nothing to the submission checklist. Answer each on your own first, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-physical-ai/practice/step-05.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A teammate sets the board's TLS option to accept any certificate "just for development". What is the main risk?
+> 📝 Twelve questions in the PCPAI-F style. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 27 December 2026, so if you answered them before that day, answer them again.
 
-- A. The link will be slower, because it skips the cache of trusted root certificates.
-- B. Anyone on the bakery's network can pose as the server and send the board commands.
-- C. The board will use more heap, because it keeps a copy of every certificate it sees.
-- D. The Worker will refuse the board, because Cloudflare expects a checked client.
+#### Case 1: Nine village clinics
 
-*Choose one.*
+> Kelimutu Care looks after medicines in nine village clinics on Flores. Each clinic has a vaccine fridge, and a cupboard for other medicines. One board reads both temperatures every minute, and sends them to a cloud service. On 1 March 2027 the service moves to a new certificate issuer, Toduk. A new list of issuers for the boards is ready.
+>
+> Four jobs run in the cloud today. It starts a small fan in the cupboard when the cupboard gets warm. It writes to the nurse when a fridge gets warm. It lists the day's temperatures, and it calls the nurse when a board has been silent for an hour.
+>
+> Each message has an ID. The cloud ignores a message if this board has already used its ID.
+>
+> **Constraints**
+>
+> 1. Each fridge has its own thermostat and siren, which work without the board. A nurse lives next door.
+> 2. The medicines in the cupboard spoil after 20 minutes above 30 degrees. At noon nobody is there.
+> 3. On rainy days the link can be gone for three hours, and often the power too. A board that starts again gets the right time before its first reading. Its program can't write to its flash.
 
-**2.** Why does the board open a WebSocket instead of sending each reading as an HTTPS request?
+**1.** After a storm, one board doesn't come back. Its log shows:
 
-- A. HTTPS requests can't carry JSON bodies from a microcontroller running ESP-IDF.
-- B. WebSockets need no TLS, so they use far less of the board's heap than HTTPS.
-- C. The cloud will need to reach the board, and an open connection is the way in.
-- D. Cloudflare Workers don't accept POST requests from devices without a browser.
+```text
+board's clock         4 March 2027, 09:12
+server's name         as expected
+issuer                Toduk, not in the board's list
+certificate valid     1 March 2027 to 1 March 2028
+result                refused, unknown issuer
+```
 
-*Choose one.*
+What should happen next? *Choose one.*
 
-**3.** The Wi-Fi drops at 14:00. What should the board's rules do during the drop?
+- **A.** Load the new list of issuers by cable, and connect again
+- **B.** Keep the link closed, and report a possible fake server
+- **C.** Get the time from the time service, and run the same check again
+- **D.** Let the board accept this certificate, and load a list later
 
-- A. Pause until the link returns, so the board never acts without the cloud's view.
-- B. Keep running exactly as before, because they never depend on the link.
-- C. Switch every actuator to its safe state until the board reconnects.
-- D. Slow the reading rate, so the offline buffer lasts longer.
+**2.** The team has time to move one of the four cloud jobs onto the board this week. Which one should it be? *Choose one.*
 
-*Choose one.*
+- **A.** The warning about a warm fridge
+- **B.** The start of the cupboard's fan
+- **C.** The call about a silent board
+- **D.** The list of the day's temperatures
 
-**4.** Forty boards lose Wi-Fi together and all retry every 2 seconds exactly. What goes wrong when the Wi-Fi returns?
+**3.** After a power cut at one clinic, the link is back within a minute. The temperatures look like this:
 
-- A. They each reach a different twin, because identical timing confuses the router.
-- B. Nothing, because Cloudflare Workers queue reconnects and admit them in order.
-- C. They reconnect in the same instant, and the burst can overload the server.
-- D. Their certificates expire early, because the retries came faster than allowed.
+```text
+Sent by the board        Kept by the cloud
+ID 2309    5.1           ID 2309    5.1
+ID 2310    5.2           ID 2310    5.2
+--- power cut ---
+ID 1       5.9           nothing
+ID 2       5.8           nothing
+```
 
-*Choose one.*
+From what should the board make its IDs? *Choose one.*
 
-**5.** Your envelope schema is written in Zod for the Worker and in serde for the board. How do you stop them drifting apart?
+- **A.** The temperature that it read, and a message number
+- **B.** The date and time of the reading, and the name of the sensor
+- **C.** Its own name, the name of the sensor, and a message number
+- **D.** A count of its starts, kept in flash, and a message number
 
-- A. Write the Zod schema only, since the board just sends JSON and never reads it.
-- B. Generate the serde types from the Zod schema once, then maintain them by hand.
-- C. Agree the format in `NOTES.md`, and trust both sides to follow what it says.
-- D. Keep shared sample messages that both must accept or reject alike, tested in CI.
+#### Case 2: Freezers in a hospital cellar
 
-*Choose one.*
+> Vidda Cold makes monitors for plasma freezers. A hospital in Bodo has 60 of them in its cellar, all on the hospital's network. Each freezer has a board that measures the temperature, and watches the door. A WebSocket carries the readings to Vidda's server, and once or twice a day it brings a command back.
+>
+> Each board pings the server every 20 seconds. On the board, the rules and the link run in two separate tasks. A beeper tells the staff that a door has been open for 60 seconds.
+>
+> **Constraints**
+>
+> 1. The hospital's firewall ends every connection after 90 seconds, also a busy one. The hospital won't change this before autumn.
+> 2. In Vidda's tests, a board hung after about 200 reopened WebSockets. Short HTTPS requests ran for three weeks without a fault.
+> 3. Vidda's server blocks a hospital for an hour when more than 30 tries come from it in one second. After a repair, all boards must be back within 30 seconds.
+> 4. The beeper must sound within three seconds of its time. Staff often leave the cellar right after that.
 
-**6.** The board reports 210 KB of free heap before the link opens and 150 KB after. What should you do with these numbers?
+**4.** The boards at this hospital hang several times a day. What should Vidda change there this summer? *Choose one.*
 
-- A. Record them in `NOTES.md`, so later steps can be measured against a budget.
-- B. Nothing: an ESP32-S3 with 8 MB of PSRAM always has heap to spare for TLS.
-- C. Delete the link code and switch to the HTTPS fallback, which needs less heap.
-- D. Halve the reading rate to win back the heap that the TLS buffers took.
+- **A.** Let the boards ask the server over HTTPS, at random every 5 to 15 seconds
+- **B.** Let the boards ping the server every 5 seconds, not 20
+- **C.** Let the boards wait longer before they open the next WebSocket
+- **D.** Let the boards open a port, so that the server can call them
 
-*Choose one.*
+**5.** Vidda's server is down for one hour, and every board tries again and again to reach it. How long should a board wait before each new try? *Choose one.*
 
-**7.** Which of these belongs in the envelope for every message?
+- **A.** A wait of exactly 10 seconds each time, on every board
+- **B.** A random wait each time, between 10 and 20 seconds
+- **C.** A random wait each time, between 1 and 2 seconds
+- **D.** A random wait that doubles each time, up to 5 minutes
 
-- A. The Wi-Fi network's name, so the cloud knows which site the board is in.
-- B. A signature from the board's key, so the cloud can check who sent each one.
-- C. The last ten readings, so any message that is lost can be rebuilt from the next.
-- D. A message id and the time it was sent, so it can be stored once and aged.
+**6.** One door was opened at 10:00:00. The board's log shows:
 
-*Choose one.*
+```text
+10:01:00   door open for 60 s
+10:01:00   sending alarm to server
+10:01:31   server has the alarm
+10:01:31   beeper on
+```
 
-**8.** Wokwi's free public gateway reaches the internet. What does that mean for where your step 5 Worker must run?
+What should Vidda change? *Choose one.*
 
-- A. It can run with `cf dev` on your laptop, because the gateway forwards to local ports.
-- B. It must run inside Wokwi's own cloud, which hosts Workers for simulated boards.
-- C. Deployed on Cloudflare: the simulated board can't reach a Worker on your laptop.
-- D. It doesn't matter, because Wokwi's simulated boards can't open network connections.
+- **A.** Move the door rule into a task of its own, away from the link
+- **B.** Send the alarm as a short HTTPS request of its own
+- **C.** Stop waiting for the server's answer after five seconds
+- **D.** Sound the beeper first, and send the alarm after that
 
-*Choose one.*
+#### Single questions
 
-**9.** The board connects to a server and the certificate check fails. What should it do?
+**7.** A firm in Olomouc makes boards that watch the drying cabinets of opticians. It tests whether a board refuses a server with the wrong certificate. The report says:
 
-- A. Connect anyway, but refuse any commands that arrive over the link.
-- B. Drop the connection, log why, and try again later with backoff.
-- C. Ask the worker in chat whether the server should be trusted this time.
-- D. Fall back to an unencrypted WebSocket on another port, then retry TLS.
+```text
+test            wrong-certificate server
+step 1          look up the server's name
+error           name not found
+link            not opened
+result          PASS, the board has refused
+```
 
-*Choose one.*
+What does this run show, and what should the firm do? *Choose one.*
 
-**10.** Why do the reconnect logic and the vent rule run in separate tasks on the board?
+- **A.** The check works here: repeat it on the other boards
+- **B.** Nothing yet: run it with the right server instead
+- **C.** Nothing yet: make the name work, and run it again
+- **D.** The check works: keep the report as the evidence
 
-- A. So a slow or hung network call can never delay a rule that protects the store.
-- B. Because Rust on ESP-IDF can't run network code and GPIO in the same task.
-- C. Because the task watchdog only watches the network task, not the rules.
-- D. Because the vent rule needs the network's synced clock before it can run.
+**8.** A pharmacy in Sligo has a board on its vaccine fridge. When the link comes back, the board must be connected again within two minutes, or a guard drives out. A failure can last ten hours, and the mobile plan allows 900 tries in that time. Each wait is twice the last one, up to a highest wait. Then up to a quarter is added at random. Which highest wait keeps both limits? *Choose one.*
 
-*Choose one.*
+- **A.** 120 seconds
+- **B.** 90 seconds
+- **C.** 30 seconds
+- **D.** 300 seconds
 
-**11.** The laptop board and QEMU both open the link successfully. What does QEMU's run show that the laptop board's doesn't?
+**9.** In a pharmacy in Tlemcen, staff can ask an AI worker to change the fan of the storeroom. The board keeps the room below 25 degrees by itself, so a wrong request costs only some noise. The owner has a new rule: trainees may ask for the fan only before noon, and pharmacists at any time. The staff change nearly every month. Where does the new rule belong? *Choose one.*
 
-- A. That the chip's own TLS, certificate bundle and heap work for this link.
-- B. That the Wi-Fi radio and antenna work, which the laptop board can't show.
-- C. That the servo still moves on time while the link is busy sending.
-- D. That the Worker accepts connections from devices out on the internet.
+- **A.** In the gate, before a request goes on
+- **B.** In the worker's instructions, with a list
+- **C.** In the twin, beside the fan's state
+- **D.** In the board, beside its own rule
 
-*Choose one.*
+**10.** A dental practice in Udine wants a board in its X-ray room, behind walls with lead in them. In the emulator, the chip's program kept its secure link for a week. In the workshop, the real board did the same. The dentist asks whether the link will hold. Which run should come next? *Choose one.*
 
-**12.** Nadia asks, "if the bakery's Wi-Fi is down, is the flour safe?" Which answer is true after step 5?
+- **A.** The emulator again, with random breaks in the link
+- **B.** The laptop program, on the network of the practice
+- **C.** The real board, for some days in the X-ray room
+- **D.** The real board, for a month on the workshop bench
 
-- A. Yes: the Worker keeps the last command and repeats it until the Wi-Fi returns.
-- B. No: the board turns off every actuator until it can reach the cloud again.
-- C. No: without the link, the board can't read its sensors or run its rules.
-- D. Yes: the vent and the stop run on the board; only her view waits for the link.
+**11.** A laboratory in Suva will decide on Friday about new monitors for its sample fridges. It asks for proof that the chip itself refuses a server with a wrong certificate. So far, only the laptop version was tested. It refused, using the laptop's own list of issuers. The first real board arrives in two weeks. What should the maker do by Friday? *Choose one.*
 
-*Choose one.*
+- **A.** Run the chip's program in an emulator against that server
+- **B.** Send the laptop's log, since both versions share the rules
+- **C.** Ask for two weeks more, until a real board is on the bench
+- **D.** Run the laptop version again with the chip's list of issuers
+
+**12.** A clinic in Nakuru wants its fridge board to save readings while the link is gone. The board has 210 KB of free memory. The secure link holds 44 KB at all times, also while it is gone, and the screen takes 40 KB. The maker always keeps 60 KB free. An hour of readings needs 7 KB, and the longest failure so far was eight hours. For how long a failure can the maker promise to save every reading? *Choose one.*
+
+- **A.** Nine hours
+- **B.** Fifteen hours
+- **C.** Eight hours
+- **D.** Eighteen hours
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **B.** Without a server check, the board can't tell the real twin from an impostor, and development builds have a way of reaching sites. A is wrong: skipping a check doesn't slow the link; it removes a protection. C is wrong: an unchecked client keeps no extra certificates. D is wrong: the Worker can't see whether the board checked the server's certificate. *PCPAI-F Domain 4, The device link and the twin (4.1 Open a secure WebSocket from the board with certificate checking on, and reconnect with backoff).* Read: [ESP-IDF certificate bundle](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/protocols/esp_crt_bundle.html).
+**1. A.** The service changed its issuer on 1 March, and this board still has the old list. With the new list, the same check passes. Loading it by cable needs neither the link nor the board's own program. (B) is right when an unknown issuer turns up and nobody has announced a change. Here the service has moved to this issuer. (C) is right when the clock is wrong after a power cut. This clock lies well inside the certificate's dates. (D) opens the link by leaving out one part of the check. A fake certificate would then pass too. *PCPAI-F Domain 4, The device link and the twin (4.1 Open a secure WebSocket from the board with certificate checking on, and reconnect with backoff). Read:* [Key concepts](#key-concepts)
 
-2. **C.** Readings could be posted, but commands must flow the other way without the board polling all the time. A is wrong: HTTPS carries JSON fine; that's the fallback. B is wrong: this link uses TLS (wss); a WebSocket isn't a way around it. D is wrong: Workers accept POST requests from anything. *PCPAI-F Domain 4, The device link and the twin (4.1 Open a secure WebSocket from the board with certificate checking on, and reconnect with backoff).* Read: [Durable Objects: WebSockets and hibernation](https://developers.cloudflare.com/durable-objects/best-practices/websockets/).
+**2. B.** The link can be gone for three hours, and the medicines in the cupboard spoil after 20 minutes (constraints 2 and 3). Nothing else starts that fan. (A) sounds more urgent, because vaccines are worth more. But the fridge has a siren that needs no network, and the nurse hears it (constraint 1). (C) can't move there. A board without a link can't report that it has no link. (D) can wait until the link is back. A late list spoils nothing. *PCPAI-F Domain 3, Safety by design (3.1 Put rules that must run continuously on the device, so the store is safe with no network). Read:* [Step 4, The brick: the reflexes](../step-04-rules-that-need-no-model/README.md#the-brick-the-reflexes)
 
-3. **B.** Rules that must run continuously live on the device and don't notice the link. A is wrong: pausing would leave the store unprotected at the worst moment. C is wrong: the safe state is for a stop or a fault, not a normal drop. D is wrong: the readings stay every 60 s; buffering is planned for it. *PCPAI-F Domain 3, Safety by design (3.1 Put rules that must run continuously on the device, so the store is safe with no network).* Read: [28.6 Fail closed](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/fail-closed/).
+**3. B.** The numbers begin at 1 again after each start, and the cloud already has an ID 1 from this board. A date and time never come back, and the board has the right time before its first reading (constraint 3). (A) still repeats whenever the same number and the same temperature come together again. (C) helps when several boards share one list. The cloud already keeps the IDs of each board apart, and the number still begins again. (D) is the usual cure, and it needs no clock. But this program can't write to its flash, so the count would be the same after each start (constraint 3). *PCPAI-F Domain 4, The device link and the twin (4.5 Buffer readings offline with ids and store each once). Read:* [42.3 Time on a weak link](https://agentfactory.panaversity.org/physical-ai-workers/the-link-the-twin-and-mhs/time-on-a-weak-link/)
 
-4. **C.** Backoff plus jitter spreads reconnects out so the recovery doesn't cause a second outage. A is wrong: the twin is chosen by key, not by timing. B is wrong: a burst of connections still costs and can still be refused. D is wrong: retry timing has nothing to do with certificate lifetimes. *PCPAI-F Domain 4, The device link and the twin (4.1 Open a secure WebSocket from the board with certificate checking on, and reconnect with backoff).* Read: [The Rust on ESP Book](https://docs.espressif.com/projects/rust/book/).
+**4. A.** A cut every 90 seconds makes 200 new WebSockets in five hours, and then a board hangs (constraints 1 and 2). Short requests end by themselves, and they can fetch commands too. At random times, 60 boards make about 6 requests a second, far below the server's limit (constraint 3). (B) is right when a firewall ends connections that are silent. This one also ends busy ones. (C) makes the hangs rarer, but each wait is a gap in which no command arrives. The connection is still cut each time. (D) lets anything on the hospital's network talk to a freezer's board. *PCPAI-F Domain 4, The device link and the twin (4.1 Open a secure WebSocket from the board with certificate checking on, and reconnect with backoff). Read:* [Kit and costs: 3. Wokwi in the browser](../docs/kit-and-costs.md#3-wokwi-in-the-browser)
 
-5. **D.** Two schemas are fine if one set of examples tests both on every change. A is wrong: the board must also read commands, so it needs real types. B is wrong: a one-time generation drifts as soon as either side changes. C is wrong: a note in a file checks nothing. *PCPAI-F Domain 4, The device link and the twin (4.1 Open a secure WebSocket from the board with certificate checking on, and reconnect with backoff).* Read: [Zod 4](https://zod.dev/).
+**5. B.** With 15 seconds on average, 60 boards make about 4 tries a second, and each one is back within 20 seconds (constraint 3). (A) fits on average. But the server fails for all boards at once, so all 60 try in the same second. (C) brings the boards back sooner, but 60 boards with 1.5 seconds on average make about 40 tries a second. (D) is the usual advice, and it spares the server most. But after an hour, a board may wait five minutes more. *PCPAI-F Domain 4, The device link and the twin (4.1 Open a secure WebSocket from the board with certificate checking on, and reconnect with backoff). Read:* [Key concepts](#key-concepts)
 
-6. **A.** A measured baseline lets you see what each later feature costs. B is wrong: PSRAM helps, but TLS buffers often need internal RAM, and nobody knows the budget without measuring. C is wrong: 60 KB for a TLS WebSocket isn't a reason to give up on it. D is wrong: the reading rate barely affects the link's fixed cost. *PCPAI-F Domain 10, Production firmware (10.4 Release with pinned toolchains, reproducible builds and measured budgets).* Read: [esp-idf-svc on docs.rs](https://docs.rs/esp-idf-svc/).
+**6. D.** The rule turned the beeper on only after the server's answer. The beeper has three seconds (constraint 4), and it needs no server. (A) is the usual cure when a slow message stops the rules. Here the rules and the link have separate tasks already, and the order of the two actions would stay wrong. (B) may open faster than a broken WebSocket. The beeper would still wait for an answer that can take any time. (C) makes the delay shorter, but five seconds are still more than three (constraint 4). *PCPAI-F Domain 3, Safety by design (3.1 Put rules that must run continuously on the device, so the store is safe with no network). Read:* [The rails](#the-rails)
 
-7. **D.** An id and a sent time make deduplication and staleness checks possible. A is wrong: the twin knows the site from the key, not from Wi-Fi. B is wrong: a private key is never sent anywhere. C is wrong: history in every message wastes the link; buffering handles gaps. *PCPAI-F Domain 4, The device link and the twin (4.5 Buffer readings offline with ids and store each once).* Read: [17.6 Specify, generate, verify](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/specify-generate-verify/).
+**7. C.** The board never saw a certificate, because it didn't find the server. It would fail in the same way with no check at all. (A) spreads a test that has not yet tested anything. (B) is a useful second test, and it shows that the link can open. It can't show that a wrong server is refused. (D) is right when the log says that the certificate has the wrong name. Here the run ended before that. *PCPAI-F Domain 4, The device link and the twin (4.1 Open a secure WebSocket from the board with certificate checking on, and reconnect with backoff). Read:* [42.1 A secure link: one WebSocket per device, its own key, its certificate checked](https://agentfactory.panaversity.org/physical-ai-workers/the-link-the-twin-and-mhs/a-secure-link/)
 
-8. **C.** The free gateway goes out to the internet, not back to your machine; the private gateway that would is paid. A is wrong: the free gateway doesn't reach your laptop's ports. B is wrong: Wokwi doesn't host Workers. D is wrong: Wokwi simulates Wi-Fi through its gateway. *PCPAI-F Domain 9, Proof (9.1 Move from simulation to the bench and log the gaps).* Read: [Wokwi: ESP32 Wi-Fi networking](https://docs.wokwi.com/guides/esp32-wifi).
+**8. B.** With 90 seconds, the longest wait is 112.5 seconds, and ten hours bring only about 400 tries. (A) looks like two minutes exactly. With the random quarter, a wait can last 150 seconds. (C) reconnects soonest, but ten hours bring between 960 and 1,200 tries. (D) uses the fewest tries, and it fits when nobody waits for the board. Here the guard would be on the road. *PCPAI-F Domain 4, The device link and the twin (4.1 Open a secure WebSocket from the board with certificate checking on, and reconnect with backoff). Read:* [Key concepts](#key-concepts)
 
-9. **B.** Fail closed: no trusted server, no link, and a clear log line. A is wrong: an untrusted server can still read the store's data. C is wrong: the worker can't vouch for a server it can't see. D is wrong: dropping encryption is never a fallback. *PCPAI-F Domain 4, The device link and the twin (4.1 Open a secure WebSocket from the board with certificate checking on, and reconnect with backoff).* Read: [28.6 Fail closed](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/fail-closed/).
+**9. A.** The rule is about who may ask for what, and that is the gate's check. The staff list can change there without new firmware. (B) helps the worker to explain the rule, but instructions are only a request. A trainee could talk the worker round. (C) is right for a rule about the state of the site, such as a request made on an old view. This one is about a person's role. (D) is right for a rule that must hold for everybody, also with no network. This one depends on the person, and the board doesn't know the staff. *PCPAI-F Domain 1, Physical AI, MHS and the Reflex Architecture (1.2 Place each job in the brain, the spine or the reflexes, and explain the three checks). Read:* [Safety rules: The rails in the system](../docs/safety-rules.md#the-rails-in-the-system)
 
-10. **A.** Separation keeps the reflexes independent of the link. B is wrong: Rust can; the choice is about safety, not ability. C is wrong: the watchdog should watch both. D is wrong: the rule uses the board's own monotonic clock. *PCPAI-F Domain 3, Safety by design (3.1 Put rules that must run continuously on the device, so the store is safe with no network).* Read: [The Rust on ESP Book](https://docs.espressif.com/projects/rust/book/).
+**10. C.** Program and board are proven. The open question is the radio behind those walls, and only a board in that room can answer it. (A) is right for testing how the program comes back after a break. It has no radio, so it can't say how often breaks come. (B) uses the right network, but a laptop's radio, and not the board's. (D) is a good test of whether the board runs for long. The workshop has no lead in its walls. *PCPAI-F Domain 9, Proof (9.1 Move from simulation to the bench and log the gaps). Read:* [Kit and costs: 2. QEMU, Espressif's emulator](../docs/kit-and-costs.md#2-qemu-espressifs-emulator)
 
-11. **A.** QEMU runs the chip's firmware; the laptop board runs the rules with the laptop's network stack. B is wrong: QEMU emulates Ethernet, not the radio. C is wrong: the laptop board can show that too, with simulated parts. D is wrong: both runs show that. *PCPAI-F Domain 9, Proof (9.1 Move from simulation to the bench and log the gaps).* Read: [ESP-IDF QEMU emulator (ESP32-S3)](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-guides/tools/qemu.html).
+**11. A.** An emulator runs the chip's own program, with its own certificate check, and it is ready before Friday. (B) is enough for the rules that both versions share. The certificate check is not one of them, because each version uses its own. (C) gives good proof, and it is needed for radio and wiring. This question doesn't need them, and the answer would come too late. (D) tests the right list, but still in the laptop's program. *PCPAI-F Domain 9, Proof (9.1 Move from simulation to the bench and log the gaps). Read:* [The architecture](#the-architecture)
 
-12. **D.** The point of the architecture is that the link affects visibility, not safety. A is wrong: the Worker doesn't send commands yet, and nothing is ever queued offline. B is wrong: the board doesn't go to a safe state just because the link dropped. C is wrong: sensors are read locally. *PCPAI-F Domain 1, Physical AI, MHS and the Reflex Architecture (1.2 Place each job in the brain, the spine or the reflexes, and explain the three checks).* Read: [40.7 The equipment contracts](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ai-workers-from-bricks/the-equipment-contracts/).
+**12. A.** 210 - 44 - 40 - 60 leaves 66 KB. Nine hours take 63 KB, and ten would take 70 KB. (B) leaves 60 KB free, but it forgets the screen: 210 - 44 - 60 is 106 KB. (C) is the longest failure so far, which says how much the clinic needs. The memory has room for one hour more. (D) uses all 126 KB that link and screen leave, and nothing stays free. *PCPAI-F Domain 10, Production firmware (10.4 Release with pinned toolchains, reproducible builds and measured budgets). Read:* [42.3 Time on a weak link](https://agentfactory.panaversity.org/physical-ai-workers/the-link-the-twin-and-mhs/time-on-a-weak-link/)
 
 </details>
 

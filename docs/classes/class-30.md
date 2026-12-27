@@ -51,7 +51,7 @@ Today: instructions 1 to 4; instructions 5 and 6 at home. The [step itself](../.
 This is step 30 of the Physical AI Workers bootcamp. Read AGENTS.md, exam/pcpai-f-guide.md and step-30-know-the-exam/README.md. Create step-30-know-the-exam/work/ and a NOTES.md from docs/notes-template.md. Don't copy any earlier step's code, don't open step-32-timed-practice/mock-a/ or mock-b/, and don't commit or push.
 ```
 
-**2. Map the objectives to your fork yourself first.** In `work/objective-map.md`, write one row per objective (43 rows): the step that taught it, a file in your fork where you built it, a test that proves it, and your confidence from 1 to 5. Commit it in GitHub Desktop before you ask Claude.
+**2. Map the objectives to your fork yourself first.** In `work/objective-map.md`, write one row per objective (41 rows): the step that taught it, a file in your fork where you built it, a test that proves it, and your confidence from 1 to 5. Commit it in GitHub Desktop before you ask Claude.
 
 ```text
 I've written step-30-know-the-exam/work/objective-map.md myself. Check each row against my fork: does the file exist, does it do what the objective says, and does the test I named really test it? List rows where my evidence is weak or wrong, and objectives where my confidence looks too high for the evidence. Don't change my file.
@@ -60,10 +60,10 @@ I've written step-30-know-the-exam/work/objective-map.md myself. Check each row 
 **3. Build the scorer.** A small TypeScript program with Zod 4 for the input files and Vitest tests.
 
 ```text
-In step-30-know-the-exam/work/scorer/, write a TypeScript scorer (Node.js 24, Zod 4, Vitest). Input: a sitting file (one line per question, like `12. B`) and an answer key in the format the bootcamp's answers use, where each answer names its domain as "PCPAI-F Domain N". Output: the total out of the number of questions, the score and percentage for each domain, and whether the readiness gate in exam/pcpai-f-guide.md section 9 is met (56 of 70 and each domain's minimum, rounded up). Write tests first: a perfect sitting, an empty sitting, a sitting that passes the total but fails one domain, and a malformed key. Run them. Don't read any mock's answers to build it; make your own test keys.
+In step-30-know-the-exam/work/scorer/, write a TypeScript scorer (Node.js 24, Zod 4, Vitest). Input: a sitting file (one line per question, like `12. B`; ignore any other line, such as a title, `Started:` and `Finished:`, and count a question without a line as wrong) and an answer key in the format the bootcamp's answers use, where each answer names its domain as "PCPAI-F Domain N". Output: the total out of the number of questions, the score and percentage for each domain, and whether the readiness gate in exam/pcpai-f-guide.md section 9 is met (56 of 70 and each domain's minimum, rounded up). Write tests first: a perfect sitting, an empty sitting, a sitting that passes the total but fails one domain, and a malformed key. Run them. Don't read any mock's answers to build it; make your own test keys.
 ```
 
-**4. Sit the diagnostic.** Thirty-five practice questions, timed, from steps 1 to 29, chosen across all ten domains in the exam's proportions, with no AI and no notes.
+**4. Sit the diagnostic.** Thirty-five practice questions, timed, from steps 1 to 29, chosen across all ten domains in the exam's proportions, with no AI and no notes. Half of the practice questions share a case, so the skill keeps the questions of a case together.
 
 ```text
 Use the practice-questions skill to build me a 35-question timed diagnostic from the practice questions of steps 1 to 29, in the exam's domain proportions, mixed order. Ask them one at a time with no feedback, and time me for 60 minutes. When I've finished, write my answers to step-30-know-the-exam/work/diagnostic-sitting.md and the key to work/diagnostic-key.md, then run my scorer on them and save the report to work/diagnostic-report.md.
@@ -149,13 +149,13 @@ This whole step is home work.
 This is step 32 of the Physical AI Workers bootcamp. Read AGENTS.md and step-32-timed-practice/README.md, but don't open mock-a/ or mock-b/. Create step-32-timed-practice/work/ and NOTES.md. Don't commit or push.
 ```
 
-**2. Sit Mock A under exam conditions.** Either on paper (print `mock-a/questions.md`, set a 120-minute timer, write your letters, then type them into `work/mock-a/my-answers.md`, one line per question like `12. B`), or as a timed sitting with the practice-questions skill. Close every other window and every AI chat.
+**2. Sit Mock A under exam conditions.** Sit it in one of three ways. On [its own page](https://panaversity.github.io/learn-physical-ai/practice/mock-a.html), which keeps the time, shows no answer before the end and then gives you the lines to copy into `work/mock-a/my-answers.md`. Or on paper: print `mock-a/questions.md`, set a 120-minute timer, write your letters, then type them into the same file, one line per question like `12. B`. Or as a timed sitting with the practice-questions skill. Close every other window and every AI chat, except the skill's own session if you use it.
 
 ```text
 Use the practice-questions skill to run Mock A as a timed sitting: mock-begin for mock-a, 120 minutes, one question at a time, no feedback and no help until mock-finish. It writes my answers to step-32-timed-practice/work/mock-a/my-answers.md.
 ```
 
-**3. Score it with your own scorer.**
+**3. Score it with your own scorer.** The answer files got a new form on 27 December 2026 (`**12. B.**` in place of `12. **B.**`). If your scorer is older, ask Claude to make it read the new form, and test it with your own test keys.
 
 ```text
 Run my scorer from step-30-know-the-exam/work/scorer/ on step-32-timed-practice/work/mock-a/my-answers.md and mock-a/answers.md. Save the report to work/mock-a-report.md with the total, every domain and whether the readiness gate is met.
@@ -167,7 +167,7 @@ Run my scorer from step-30-know-the-exam/work/scorer/ on step-32-timed-practice/
 Read my review in step-32-timed-practice/work/mock-a-review.md, the report and mock-a/answers.md. Tell me where I named the wrong cause, any pattern across my misses (a domain, a kind of exhibit, the last twenty minutes), and which two objectives to revise before Mock B. Don't show me any Mock B question.
 ```
 
-**5. Revise, then sit Mock B the same way.** Revise the objectives from your review (a drill from step 31 is a good way), then repeat steps 2 to 4 for Mock B.
+**5. Revise, then sit Mock B the same way.** Revise the objectives from your review (a drill from step 31 is a good way), then, at least two days after Mock A, repeat instructions 2 to 4 for Mock B ([its own page](https://panaversity.github.io/learn-physical-ai/practice/mock-b.html)).
 
 **6. Decide whether to book.** Write `work/booking-decision.md` yourself: both reports, the gate (met or not, on each mock), and your decision. If you're not ready, write what you'll revise and when you'll sit a Claude-written third mock from the practice-questions skill.
 
@@ -179,7 +179,7 @@ Read my booking decision and both mock reports. Check my gate arithmetic against
 
 ### 4. Finish the evidence
 
-Go through each step's **Evidence to commit**, **Acceptance: tests and evals** and **Submission checklist** in its README. Do the practice questions and `NOTES.md` below before the step's last instruction, so the commit and the tag `step-NN-done` come last.
+Go through each step's **Evidence to commit**, **Acceptance: tests and evals** and **Submission checklist** in its README. Do the practice questions, on their own pages ([step 30](https://panaversity.github.io/learn-physical-ai/practice/step-30.html), [step 31](https://panaversity.github.io/learn-physical-ai/practice/step-31.html), [step 32](https://panaversity.github.io/learn-physical-ai/practice/step-32.html)) or with the practice-questions skill, and `NOTES.md` below before the step's last instruction, so the commit and the tag `step-NN-done` come last.
 
 ### 5. Your notes and reflection
 

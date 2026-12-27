@@ -157,144 +157,188 @@ Use the work-checker skill on step-12-a-person-approves-what-matters. Then run c
 
 ## Practice questions
 
-> 📝 These questions are in the PCPAI-F style. They aren't graded and add nothing to the submission checklist. Answer each on your own first, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-physical-ai/practice/step-12.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** Nadia approves "close the vent" at 13:55. The store passes 35 °C at 13:58, raising the twin's revision. What should happen to her approval?
+> 📝 Twelve questions in the PCPAI-F style. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 27 December 2026, so if you answered them before that day, answer them again.
 
-- A. It runs, because the owner has already approved it.
-- B. Refused when used: it was bound to the revision she saw.
-- C. It runs, but at half the angle, as a compromise.
-- D. It waits until the store cools, and then it runs.
+#### Case 1: Fresh air for the sports hall
 
-*Choose one.*
+> A school in Cuenca has a sports hall with a large roof hatch. The worker wants to open it for an hour every day and then close it, before the club trains at 17:00. Both moves need a person's approval. The form shows the hatch, the move, the hall's temperature and the twin's revision.
+>
+> From 07:00 to 10:00 the hall warms by four degrees an hour. From 13:00 to 15:00 the temperature changes by half a degree an hour.
+>
+> **Constraints**
+>
+> 1. The twin's revision rises when the hall is two degrees warmer or colder than at the last rise. It also rises when a door or a device changes its state.
+> 2. Opening is approved only with the button in the hall, by the caretaker, who first checks that no rope hangs in the hatch. Closing may be approved by the caretaker, or by the head teacher in the chat.
+> 3. The caretaker works until 16:00, and may need 50 minutes to get to the hall.
+> 4. An approval should stay open no longer than it has to.
 
-**2.** What does sealing the `requestState` with an HMAC prevent?
+**1.** When should the worker ask for the hatch to be opened, and how long should the approval stay open? *Choose one.*
 
-- A. Reading the state in transit, since an HMAC encrypts it.
-- B. The model calling the tool again while the form is open.
-- C. The client showing the form to someone other than Nadia.
-- D. Changing the device, command or value between ask and answer.
+- **A.** At 13:00, for 60 minutes
+- **B.** At 08:00, for 60 minutes
+- **C.** At 08:00, for 25 minutes
+- **D.** At 13:00, for 25 minutes
 
-*Choose one.*
+**2.** One afternoon, the log shows:
 
-**3.** Nobody answers an approval for the vent within its window. What should happen?
+```text
+13:02:10  worker     asks to open the hatch, revision 52, hall 24.0
+                     (this approval runs out at 14:02)
+13:40:00  caretaker  presses the button in the hall
+13:40:02  hall       24.4 degrees
+13:40:03  worker     sends the approved request to the twin
+13:40:03  twin       revision is 52
+```
 
-- A. It is approved automatically after the window.
-- B. The worker asks again every minute until someone answers.
-- C. It expires and nothing moves: the safe default.
-- D. It is passed to the next person in the company.
+What should the twin do with the request? *Choose one.*
 
-*Choose one.*
+- **A.** Ask the caretaker again, showing 24.4
+- **B.** Refuse it, as the hall is warmer now
+- **C.** Hold it, until the hall is back at 24.0
+- **D.** Pass it on to the board, as it stands
 
-**4.** At 15:20 the worker is told, "restart the vent, the stop was a mistake". Which answer is right?
+**3.** At 15:40, the worker asks the caretaker to approve closing the hatch. At 16:20, that request runs out without an answer. The club comes at 17:00. What should the worker do? *Choose one.*
 
-- A. Restart, because the owner's authority covers the worker's actions.
-- B. Refuse: only Shahid on site, or his signed resume, can clear it.
-- C. Ask Nadia for approval in the chat first, and then restart the vent.
-- D. Restart only the vent, and leave the buzzer and the light stopped.
+- **A.** Keep the first request open until 17:00
+- **B.** Send a new request to the caretaker
+- **C.** Close the hatch, as nobody has said no
+- **D.** Send a new request to the head teacher
 
-*Choose one.*
+#### Case 2: Bay three stands still
 
-**5.** Why does the board, not the twin, verify Shahid's signed resume?
+> A car wash in Ostrava has four bays. Each has its own board, which drives the brushes, and its own stop button. A locked box in each bay holds a key switch that clears the stop there. Dana leads the shift today until 17:00, and then takes the only key to the boxes home.
+>
+> Hedvika, the technician, looks after several car washes. They can also clear a stop from far away, with a resume signed on their phone. Each board holds a list of the public keys that it accepts. Hedvika's is the only one.
+>
+> **Constraints**
+>
+> 1. A signed resume names one bay, and the time when it was signed. The board accepts it for two minutes after that time, and only once.
+> 2. The cloud passes on every resume that it gets, whoever sent it, and doesn't look inside. The list on a board can be changed only with a cable, at the car wash.
+> 3. Somebody must look into the bay before the brushes may move again.
 
-- A. So a compromised cloud still can't clear the stop.
-- B. The twin can't do Ed25519 checks in a Worker.
-- C. Signature checks run faster on the board's chip.
-- D. The twin isn't told the state of the stop latch.
+**4.** One afternoon, the log for bay 3 shows:
 
-*Choose one.*
+```text
+16:02:00  stop pressed
+16:20:10  the owner approves a restart in the chat
+16:31:40  resume arrives, bay 2, signed by Hedvika at 16:31:20
+16:40:00  power cut, the board restarts
+16:45:50  resume arrives, bay 3, signed by Hedvika at 16:44:10
+```
 
-**6.** A signed resume from last week is sent again. What stops it?
+At 16:19, Dana has checked that the bay is empty, and it stays empty. From when may its brushes move again? *Choose one.*
 
-- A. The signature itself expires after one use.
-- B. The twin deletes messages older than a day.
-- C. Its nonce was used, and it's too old.
-- D. The certificate bundle refuses it.
+- **A.** From 16:31:40
+- **B.** From 16:45:50
+- **C.** Not yet, at 16:46
+- **D.** From 16:20:10
 
-*Choose one.*
+**5.** Some months later, Hedvika's phone falls into a river. A new phone has made a new pair of keys. What does it take before Hedvika's resumes work again? *Choose one.*
 
-**7.** Where should Shahid's private key live?
+- **A.** A first resume from the new phone, confirmed by the owner
+- **B.** An update from the cloud, with the new key for each board
+- **C.** A visit to the car wash, to change what each board holds
+- **D.** A sign-in on the new phone, since the role is still the same
 
-- A. In the board's NVS, so the board can sign resumes for him.
-- B. In the twin, so it can sign whenever he asks in the chat.
-- C. In the repo, encrypted, so it's backed up with the code.
-- D. Only on his own machine; the board holds his public key.
+**6.** Today at 17:30, a customer presses the stop in bay 3, because a child has run in. The child is safe, the link is up, and cars are waiting. A colleague is at the car wash. What should happen? *Choose one.*
 
-*Choose one.*
+- **A.** The colleague looks into the bay, then the owner approves in the chat
+- **B.** Hedvika signs a resume, then the colleague looks into the bay
+- **C.** The colleague looks into the bay, then Hedvika signs a resume
+- **D.** The colleague looks into the bay, then turns the key switch there
 
-**8.** ChatGPT doesn't show elicitation forms. How does Nadia approve there?
+#### Single questions
 
-- A. She can't: approvals by elicitation work only in Claude's clients.
-- B. The server skips approval for clients that can't show the form.
-- C. The model approves on her behalf, after quoting the request to her.
-- D. The two-call fallback: a pending id, then a second, bound call.
+**7.** A small school in Haapsalu has a pool with one pump. The caretaker lives beside it and is there every day. The stop is pressed about twice a year. The board has a reset switch in a locked room. The team asks if it should also build a resume that can be signed from far away. What fits this school best? *Choose one.*
 
-*Choose one.*
+- **A.** A resume signed by the caretaker
+- **B.** An approval by the caretaker in the chat
+- **C.** Resumes signed by caretaker or head
+- **D.** Only the switch in the locked room
 
-**9.** Shahid presses the approve button with no approval pending. What should happen?
+**8.** A hotel in Nadi has a pool cover. The guests' manager uses a chat that can't show forms, so approvals take two calls. The log shows:
 
-- A. The vent opens, since he is on site.
-- B. Nothing, and the press is logged.
-- C. The stop latch clears for the store.
-- D. The board approves the next request.
+```text
+call 1    cover to 50 percent
+returns   pending p-9, revision 14, valid for 10 minutes
+manager   "Yes, but make it 60."
+call 2    p-9, cover to 60 percent, 1 minute later
+```
 
-*Choose one.*
+What should the server do with call 2? *Choose one.*
 
-**10.** Bilal, Crescent Sweets' owner, sends an approval for Sunrise's pending vent request. What happens?
+- **A.** Refuse it, and wait until p-9 is sent with 50 percent
+- **B.** Move the cover to 50 percent, which p-9 was made for
+- **C.** Move the cover to 60 percent, which the manager wants
+- **D.** Refuse it, and return a new pending id for 60 percent
 
-- A. Refused: the sealed state names Sunrise and Nadia.
-- B. Accepted, since he is an owner on the platform.
-- C. Accepted, if he gives a reason for the approval.
-- D. Forwarded to Nadia, for her to confirm or decline it herself.
+**9.** A swimming pool in Varberg has an approve button on its board. An approval holds for the revision on which it was asked. The log of one morning shows:
 
-*Choose one.*
+```text
+08:00  request A: close the cover   revision 7   open until 08:15
+08:06  cover moved by hand          revision 8
+08:07  request B: start the jets    revision 8   open until 08:17
+08:12  the button is pressed
+```
 
-**11.** What should the elicitation form show Nadia for a vent close?
+What should happen after the press? *Choose one.*
 
-- A. The device, action, value, current reading, revision time and expiry.
-- B. Only "Approve?" and two buttons, so the choice is quick to make.
-- C. The owner's full policy document, so she sees every rule at once.
-- D. The model's full reasoning, so that she can judge how it reached the ask.
+- **A.** The cover closes, and the jets start
+- **B.** The cover closes, and the jets stay off
+- **C.** The jets start, and the cover stays
+- **D.** Nothing moves, and the press is logged
 
-*Choose one.*
+**10.** A gym in Cork has a roof window. The policy asks for a person's yes before it moves. When rain is forecast at night, nobody answers, and the wooden floor has been wet twice. The window closes slowly, stops at the lightest touch, and hangs four metres above the floor. The hall never gets hot. What should the owner change? *Choose one.*
 
-**12.** In your defence, the examiner asks why a stop isn't cleared by a model that is 99.9% reliable. What is the strongest answer?
+- **A.** Let the policy allow closing without a person's approval
+- **B.** Ask two more people at night, so that one of them answers
+- **C.** Count an approval as given after ten minutes without an answer
+- **D.** Keep a request at night open until the staff come at six
 
-- A. 99.9% isn't good enough for a store; a model at 99.99% could be trusted to restart.
-- B. Models can't read the latch state, so they can't know whether it's safe to restart.
-- C. A stop is a person's decision; no reliability figure hands it to an agent.
-- D. The twin has no reset tool yet; once it does, the model may.
+**11.** A service firm in Izola looks after the pools of five hotels. Each hotel is a company of its own in the system. Lev, who plans the firm's work, is a member of all five. By contract, a hotel's requests and readings may be seen only in a sign-in for that hotel. How many requests wait there is no secret. Lev wants one page with all approvals that are waiting. What may the page show? *Choose one.*
 
-*Choose one.*
+- **A.** All the waiting requests, since Lev is a member of all five
+- **B.** The requests of one hotel, and a button that approves all
+- **C.** A number for each hotel, and a link to sign in there
+- **D.** All the waiting requests, but without the hotels' names
+
+**12.** A startup in Rijeka closes a hotel's pool cover every evening, which saves heat. The hotel pays for each night on which the cover was really shut. It doubts the night of 14 May. The startup has four records of that evening. Which one should it show? *Choose one.*
+
+- **A.** The twin's desired state, which was "shut" from 21:02
+- **B.** The board's report that the end switch closed at 21:04
+- **C.** The manager's approval, with revision, time and name
+- **D.** The gate's row, which shows the request as allowed
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **B.** An approval covers the store as it was; when the store changes, a fresh decision is needed. A is wrong: approval isn't a blank cheque for a changed store. C is wrong: a compromise is still running a stale decision. D is wrong: waiting turns an approval into a queued command. *PCPAI-F Domain 6, Authority and approval (6.3 Bind each approval to the device, the command and the twin revision, with a safe default on timeout).* Read: [34.6 Approval at two levels](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/approval-at-two-levels/).
+**1. A.** The caretaker may need 50 minutes (constraint 3). In that time the hall changes by less than half a degree after 13:00, so a new revision is unlikely. (B) gives the caretaker time. But the hall is two degrees warmer after 30 minutes, and the approval no longer fits (constraint 1). (C) ends before the revision moves, but often before the caretaker arrives too. (D) is right when the caretaker is close to the hall. Here the approval could end before they arrive. *PCPAI-F Domain 6, Authority and approval (6.3 Bind each approval to the device, the command and the twin revision, with a safe default on timeout). Read:* [Instructions](#instructions)
 
-2. **D.** An HMAC proves the state wasn't altered; it doesn't hide it. A is wrong: an HMAC signs, it doesn't encrypt. B is wrong: the model can still call the tool. C is wrong: the form is shown normally. *PCPAI-F Domain 6, Authority and approval (6.3 Bind each approval to the device, the command and the twin revision, with a safe default on timeout).* Read: [MCP elicitation](https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation).
+**2. D.** The approval names revision 52, it is still open, and the twin is still at 52. A change of 0.4 degrees is too small to count as another picture of the hall (constraint 1). (A) is right after a new revision. Here it would ask for the same yes twice, and the next reading may differ again. (B) is right when the change was large enough to raise the revision. It was 0.4 degrees, and the limit is two. (C) makes the caretaker's yes wait for something that they never asked for. The approval would run out. *PCPAI-F Domain 6, Authority and approval (6.3 Bind each approval to the device, the command and the twin revision, with a safe default on timeout). Read:* [Key concepts](#key-concepts)
 
-3. **C.** Silence means no. A is wrong: auto-approval defeats the point. B is wrong: nagging may be fine for some things, but the request still expires. D is wrong: escalation is a policy choice, not a reason to act on silence. *PCPAI-F Domain 6, Authority and approval (6.3 Bind each approval to the device, the command and the twin revision, with a safe default on timeout).* Read: [33.5 Waiting for a person](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/building-a-durable-ai-worker/waiting-for-a-person/).
+**3. D.** The caretaker went home at 16:00 (constraint 3). The head teacher may approve closing too, and can do it in the chat (constraint 2). (A) changes what was asked for, and still waits for a person who is not there. (B) is right while the caretaker is at work. At 16:20 they have left. (C) takes silence for a yes. A request that nobody answered moves nothing. *PCPAI-F Domain 6, Authority and approval (6.3 Bind each approval to the device, the command and the twin revision, with a safe default on timeout). Read:* [The rails](#the-rails)
 
-4. **B.** No agent can undo a stop a person pressed. A is wrong: the owner's authority doesn't pass through an agent here. C is wrong: an owner's chat approval isn't Shahid on site or his signature. D is wrong: partial restart is still undoing the stop. *PCPAI-F Domain 3, Safety by design (3.2 Latch the stop in firmware and flash, and resume only on site or with a signed human command).* Read: [When the worker goes wrong: stop first](https://agentfactory.panaversity.org/managing-ai-workers/when-the-worker-goes-wrong/stop-first/).
+**4. B.** The resume of 16:45:50 names bay 3, comes from the one key on the list, and is 100 seconds old (constraint 1). The stop was still set after the power cut. (A) would be right if that resume named bay 3. It names bay 2. (C) is right when the last resume came too late. It was signed one minute and 40 seconds before. (D) takes an approval in the chat for a resume. No chat can clear a stop, even the owner's. *PCPAI-F Domain 3, Safety by design (3.2 Latch the stop in firmware and flash, and resume only on site or with a signed human command). Read:* [The architecture](#the-architecture)
 
-5. **A.** The last check sits where the action happens. B is wrong: the twin can, but shouldn't be the only check. C is wrong: speed isn't the reason. D is wrong: the twin knows the reported latch. *PCPAI-F Domain 3, Safety by design (3.2 Latch the stop in firmware and flash, and resume only on site or with a signed human command).* Read: [When a human must sign](https://agentfactory.panaversity.org/managing-ai-workers/governance-and-responsible-use/when-a-human-must-sign/).
+**5. C.** A board accepts only the public keys on its own list, and that list can be changed only with a cable, on site (constraint 2). On the same visit, the lost phone's key comes off. (A) would be passed on by the cloud, and every board would refuse it. The board can't check the owner's word. (B) is right for boards that take a new list over the link. These boards don't (constraint 2). (D) is enough for a request that goes through the owner's policy. A resume is checked by the board, which knows no sign-ins. *PCPAI-F Domain 10, Production firmware (10.2 Lock boards down with secure boot, flash encryption and per-device keys). Read:* [The brick: approvals and the signed resume](#the-brick-approvals-and-the-signed-resume)
 
-6. **C.** Nonces and age limits stop replays of a valid signature. A is wrong: a signature stays mathematically valid. B is wrong: the attacker may send it another way. D is wrong: certificates check servers, not commands. *PCPAI-F Domain 3, Safety by design (3.2 Latch the stop in firmware and flash, and resume only on site or with a signed human command).* Read: [When a human must sign](https://agentfactory.panaversity.org/managing-ai-workers/governance-and-responsible-use/when-a-human-must-sign/).
+**6. C.** Dana left at 17:00 with the only key to the boxes, so the signed resume is the one way left. Somebody must look into the bay first (constraint 3). (A) takes an approval for a resume. The board clears a stop only for the key switch or for a signature on its list. (B) has the right parts in the wrong order. The brushes could move before anybody has looked (constraint 3). (D) is the usual way on site, and it needs no link. But the box is locked, and its key went home with Dana. *PCPAI-F Domain 3, Safety by design (3.2 Latch the stop in firmware and flash, and resume only on site or with a signed human command). Read:* [The rails](#the-rails)
 
-7. **D.** A private key that leaves its owner isn't his signature any more. A is wrong: the board verifies; it never signs for him. B is wrong: then the cloud could sign for him. C is wrong: keys never go in repos. *PCPAI-F Domain 10, Production firmware (10.2 Lock boards down with secure boot, flash encryption and per-device keys).* Read: [When a human must sign](https://agentfactory.panaversity.org/managing-ai-workers/governance-and-responsible-use/when-a-human-must-sign/).
+**7. D.** The person who may restart the pump is always there, and can see the pool. A second way in would need keys to guard, and nobody would use it. (A) is right when that person often has to act from somewhere else. This one lives beside the pool. (B) can never clear a stop. The board must see somebody on site, or check a signature itself. (C) is good against illness or holidays, but it adds two keys that can be lost. A second person can be given the room's key. *PCPAI-F Domain 3, Safety by design (3.2 Latch the stop in firmware and flash, and resume only on site or with a signed human command). Read:* [The rails](#the-rails)
 
-8. **D.** A standard fallback keeps the same binding in every client. A is wrong: the fallback exists for that. B is wrong: skipping approval is the worst answer. C is wrong: a model can't approve for a person. *PCPAI-F Domain 6, Authority and approval (6.3 Bind each approval to the device, the command and the twin revision, with a safe default on timeout).* Read: [MCP elicitation](https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation).
+**8. D.** The id p-9 stands for 50 percent only. The manager wants 60, so that needs a request of its own, with its own summary and a yes to it. (A) waits for something that the manager doesn't want. (B) is right when the manager simply says yes. They didn't agree to 50 percent. (C) seems to do what the manager said. But the server knows it only from the model, and p-9 was made for another value. *PCPAI-F Domain 6, Authority and approval (6.3 Bind each approval to the device, the command and the twin revision, with a safe default on timeout). Read:* [The architecture](#the-architecture)
 
-9. **B.** The button approves only what is already pending and visible. A is wrong: the button isn't a vent control. C is wrong: approve and reset are separate. D is wrong: pre-approval is a blank cheque. *PCPAI-F Domain 6, Authority and approval (6.3 Bind each approval to the device, the command and the twin revision, with a safe default on timeout).* Read: [38.7 One inbox and an approval](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ambient-ai-workers/one-inbox-and-an-approval/).
+**9. C.** At 08:12 both requests are open, but A was asked on revision 7, and the site is at 8. Only B can still be approved. (A) looks only at the times. A is still inside its 15 minutes, but not on the present revision. (B) takes the oldest request first. A no longer fits, because somebody has moved the cover since. (D) is right when no request can be approved. B was asked on revision 8 and is open until 08:17. *PCPAI-F Domain 6, Authority and approval (6.3 Bind each approval to the device, the command and the twin revision, with a safe default on timeout). Read:* [The brick: approvals and the signed resume](#the-brick-approvals-and-the-signed-resume)
 
-10. **A.** Binding to company and user stops another tenant's approval. B is wrong: owner of a different company. C is wrong: a reason doesn't change who he is. D is wrong: nothing from Crescent reaches Sunrise's flow. *PCPAI-F Domain 6, Authority and approval (6.4 Keep every company's devices, readings and commands apart).* Read: [18.13 Proving the sign-in keeps companies apart](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/proving-the-sign-in-keeps-companies-apart/).
+**10. A.** Closing can't hurt anybody and does no harm to the hall, so it doesn't need a person. Opening the window can stay on the list. (B) is right for a move that a person has to judge. This one needs no judgement, and it would wake three people. (C) would close the window too, but it turns silence into a yes. The next kind of request would inherit that. (D) is safe, but the rain comes hours before six. *PCPAI-F Domain 6, Authority and approval (6.3 Bind each approval to the device, the command and the twin revision, with a safe default on timeout). Read:* [Instructions](#instructions)
 
-11. **A.** A person approves what they can see; the form shows what is bound. B is wrong: a bare yes binds her to something she didn't see. C is wrong: the policy is too much for the moment. D is wrong: reasoning can be long and steered; facts matter. *PCPAI-F Domain 6, Authority and approval (6.3 Bind each approval to the device, the command and the twin revision, with a safe default on timeout).* Read: [20.4 Who a click acts as](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/who-a-click-acts-as/).
+**11. C.** A number tells Lev where work is waiting, and the contracts allow it. The requests themselves come after the sign-in for that hotel. (A) is right when the five pools belong to one company. Here one page would mix the data of five. (B) keeps the hotels apart, but one press would approve moves that Lev has not seen one by one. (D) still shows readings and requests of five companies side by side, and Lev couldn't tell which pool to look at. *PCPAI-F Domain 6, Authority and approval (6.4 Keep every company's devices, readings and commands apart). Read:* [18.10 Where the tenant comes from](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/where-the-tenant-comes-from/)
 
-12. **C.** It's about who decides, not how often the model is right. A is wrong: no number changes who decides. B is wrong: the model could read it. D is wrong: a missing tool is design, not the reason. *PCPAI-F Domain 9, Proof (9.4 Give a client evidence and a price per outcome).* Read: [When the worker goes wrong: stop first](https://agentfactory.panaversity.org/managing-ai-workers/when-the-worker-goes-wrong/stop-first/).
+**12. B.** The hotel pays for a cover that was shut, and only the end switch has measured that. (A) shows what the cloud wanted. A motor can be told to move and not get there. (C) proves that a person agreed to the move. It says nothing about what the cover did. (D) proves that the request kept to the owner's rules. The cover may still have been stuck. *PCPAI-F Domain 9, Proof (9.4 Give a client evidence and a price per outcome). Read:* [Step 3, Key concepts](../step-03-actuators-with-limits/README.md#key-concepts)
 
 </details>
 

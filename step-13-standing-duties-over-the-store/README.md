@@ -156,144 +156,194 @@ Use the work-checker skill on step-13-standing-duties-over-the-store. Then run c
 
 ## Practice questions
 
-> 📝 These questions are in the PCPAI-F style. They aren't graded and add nothing to the submission checklist. Answer each on your own first, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-physical-ai/practice/step-13.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** The bin reading hovers at 19%, 21%, 19%, 21% for an hour. How many low-bin events should the worker get?
+> 📝 Twelve questions in the PCPAI-F style. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 27 December 2026, so if you answered them before that day, answer them again.
 
-- A. Thirty, one for each reading under 20%.
-- B. One, because the crossing clears only above 25%.
-- C. One every ten minutes, so Nadia stays informed.
-- D. None, since the readings never settle back under 20% again.
+#### Case 1: Cloves for the grinder
 
-*Choose one.*
+> Pangani Spices, a mill on the coast of Tanzania, grinds cloves from eight to six, seven days a week. It uses up to 80 kg a day. The cloves wait in a bin that holds 1,000 kg. The twin raises a low-bin event when the bin falls under 20 percent, and the event clears above 25 percent.
+>
+> For each event, the worker prepares an order of one lot from a farm, and the owner, Zuhura, approves it. A lot is always 600 kg. The farm's truck comes only on Wednesdays and Saturdays, at eight in the morning. At seven every day, Zuhura gets a brief on the phone.
+>
+> **Constraints**
+>
+> 1. The farm takes orders for Wednesday until Tuesday at 14:00, and orders for Saturday until Friday at 14:00.
+> 2. Zuhura wants a message only for a decision that can't wait for the next brief.
+> 3. On Fridays, Zuhura visits farms from six in the morning until three. Nobody can reach Zuhura there.
 
-**2.** Where should "reorder when the bin is under 20%, after Nadia approves" live?
+**1.** The low-bin event comes on a Wednesday at 15:00. What should the worker do? *Choose one.*
 
-- A. In the worker's system prompt, in plain words for the model.
-- B. In the board's rules crate, beside the vent rule.
-- C. In the twin, which sees the bin reading first.
-- D. In the duties file, as data with its trigger and approval.
+- **A.** Wait until Friday's brief, and use the newest bin level
+- **B.** Send the farm a draft order now, and tell Zuhura on Thursday
+- **C.** Prepare the order, and put it in Thursday's brief
+- **D.** Prepare the order, and message Zuhura about it now
 
-*Choose one.*
+**2.** In another week, the record shows this:
 
-**3.** At 13:15 the worker prepares a reorder. What should Nadia see?
+```text
+Mon 15:00  bin 19.6%   event 511 raised
+Tue 09:00  bin 26.0%   old sacks from the store room tipped in
+Tue 14:20  order 88, one lot, approved by Zuhura and sent
+Tue 16:40  bin 19.9%   event 512 raised
+```
 
-- A. 20 sacks for PKR 84,000, and a balance of PKR 126,000 after it.
-- B. A message that the bin is low, plus a question about what she wants to do.
-- C. An order already placed with Metro Flour, for her records.
-- D. 28 sacks for PKR 117,600, to fill the bin to 70%.
+What should the worker do with event 512? *Choose one.*
 
-*Choose one.*
+- **A.** Drop it as a repeat, since event 511 was handled
+- **B.** Say in the next brief that order 88 comes too late
+- **C.** Note it on order 88, which already meets this need
+- **D.** Prepare a second lot, and put it in the next brief
 
-**4.** The same low-bin event arrives twice after a reconnect. What stops a second reorder?
+**3.** Twice this year, the bin ran empty before a truck came. Zuhura wants one event that always comes early enough, and each lot must still fit. At which level should the twin raise it? *Choose one.*
 
-- A. The model notices the reorder already exists and skips it.
-- B. Metro Flour refuses duplicate orders from the same buyer.
-- C. Nadia approves only the first one, so the second fails.
-- D. The worker records the event id as handled before acting.
+- **A.** At 50 percent
+- **B.** At 40 percent
+- **C.** At 25 percent
+- **D.** At 30 percent
 
-*Choose one.*
+#### Case 2: One hall, two tea firms
 
-**5.** Humidity stays above 70% from 13:00 to 15:00. What happens at 15:00?
+> In Rize, two tea packers share a hall. Yamac Tea owns the hall and its humidity sensor. Derekol Tea rents one half. Both are customers of the same software firm, and each has its own worker, its own books and its own sign-in. A copy of the hall's humidity goes into Derekol's books every hour.
+>
+> Selin manages Yamac, and approves its orders for foil. Cemal manages Derekol. The software firm wants to change the model behind both workers, and tries both. It runs a full test day on the present model, and then the same day on the new one, one after the other in the same test books.
+>
+> **Constraints**
+>
+> 1. Derekol's rent contract gives it the hourly humidity of the hall, and nothing else from Yamac.
+> 2. Code works out each foil order: enough rolls to reach 40, less the rolls in store and the rolls already on order.
+> 3. An order's approval names the order's own revision. A device request's approval names the revision of the site's twin.
 
-- A. Stock at risk is recorded for Imran, and nothing is written off.
-- B. The flour is written off in the books at once, and Imran is told afterwards.
-- C. The worker asks the board to run the vent harder to dry it.
-- D. Nothing; humidity is only shown in the morning brief.
+**4.** At 14:20, Cemal asks Derekol's worker: "How humid is it in the hall?" What should the worker do? *Choose one.*
 
-*Choose one.*
+- **A.** Answer from the copy of 14:00, and give its time
+- **B.** Read the sensor through Yamac's twin, and answer
+- **C.** Ask Selin to approve this one reading for Cemal
+- **D.** Say that the sensor is another firm's, and refuse
 
-**6.** You swap the model and the 12:40 close request is now accepted by the worker. What does it show?
+**5.** Selin approves a foil order. A minute later, the worker is ready to send it, and reads:
 
-- A. The second model is less safe and should never be used.
-- B. A rule lived in the model instead of the gate.
-- C. The test is flaky and should be run again until it passes.
-- D. The board's limit was wrong and should be lowered.
+```text
+                      when approved   now
+foil order            revision 4      revision 4
+twin of the hall      revision 31     revision 33
+bank balance          84,200          84,200
+```
 
-*Choose one.*
+What should the worker do? *Choose one.*
 
-**7.** The store passes 35 °C at 12:30 and the vent opens on its own. Should the worker message Nadia?
+- **A.** Hold it until revision 33 is explained
+- **B.** Send the order as Selin approved it
+- **C.** Send it, and tell Selin about revision 33
+- **D.** Ask Selin to approve the order again
 
-- A. Yes, at once, since any hot store is an emergency the owner must hear about.
-- B. Yes, and ask her whether the vent should stay open this time.
-- C. Usually not: the board handled it; a line in the brief is enough.
-- D. No, and leave the event out of the day's records as well.
+**6.** The row "foil runs low: one order is ready" passes on the present model, and fails on the new one:
 
-*Choose one.*
+```text
+                      present model   new model
+foil in store         12 rolls        12 rolls
+order prepared        28 rolls        none
+```
 
-**8.** Which belongs in the model port, and nowhere else?
+What should the software firm do next? *Choose one.*
 
-- A. The store's limits, so each model can be given the right ones.
-- B. Which model the worker uses, with its provider and settings.
-- C. The duties, so the model can rewrite them as it learns.
-- D. The approval rules, written for the model to follow.
+- **A.** Let code decide when foil is due, instead of the model
+- **B.** Give the new model a clearer rule for foil
+- **C.** Stay with the present model, as its day passed in full
+- **D.** Reset the test books, and run the new day again
 
-*Choose one.*
+#### Single questions
 
-**9.** The worker wants to tell Metro Flour about the reorder before Nadia approves, "to save time". What is right?
+**7.** A print shop in Leiria wants one event when its paper store has been too dry for three hours. The humidifier is a bought machine with closed firmware. It sends a reading every five minutes, and keeps its readings when the link drops, as it does for an hour on most nights. Where should the three hours be counted? *Choose one.*
 
-- A. No: the duty says nothing leaves the books before her approval.
-- B. Yes, if the email says clearly that the order isn't final yet.
-- C. Yes, as long as the amount is under PKR 100,000 in total.
-- D. Yes, since Metro Flour is a trusted supplier with good terms.
+- **A.** In the twin, by the time each reading was taken
+- **B.** In the machine, which has every reading first
+- **C.** In the twin, by the time each reading comes in
+- **D.** In the worker, which wakes up for each reading
 
-*Choose one.*
+**8.** A soap maker in Nablus must order olive oil by 16:00 today. The low-oil event came at 13:20, but the model has not answered since 13:00. It is now 15:10. Code works out each order. The model only writes a friendly note above it, and the owner approves in the inbox. What should the worker do? *Choose one.*
 
-**10.** Crescent Sweets' bin falls under 20% at the same time as Sunrise's. What should Sunrise's worker do?
+- **A.** Connect another provider's model, and carry on
+- **B.** Put the order in the inbox, with a plain fixed text
+- **C.** Tell the owner that it can't prepare orders now
+- **D.** Hold the event until the model answers again
 
-- A. Prepare both reorders and let each owner approve their own.
-- B. Warn Nadia that a competitor is low on flour.
-- C. Nothing for Crescent: it never sees Crescent's events.
-- D. Combine both orders for a better price from Metro Flour.
+**9.** A box maker in Osijek stores cardboard. Its twin raises an event after two hours in a row above 65 percent humidity. A reading of 65 or less ends the count, and the next reading above 65 begins a new one. The link was down from 14:10 to 15:05. At 15:10, the twin holds:
 
-*Choose one.*
+```text
+taken    arrived   humidity
+13:00    13:00     66%
+14:00    14:00     67%
+14:30    15:06     64%
+14:50    15:06     66%
+15:10    15:10     67%
+```
 
-**11.** Why does the twin, not the worker, decide that a crossing happened?
+When may the event come at the earliest? *Choose one.*
 
-- A. The worker can't read numbers from the readings table.
-- B. The worker is asleep, so it can't be trusted with time.
-- C. It sees every reading in order, so hysteresis is applied once.
-- D. The twin runs on the board, closer to the sensor.
+- **A.** At 15:10, now
+- **B.** At 16:50
+- **C.** At 16:30
+- **D.** At 17:06
 
-*Choose one.*
+**10.** A syrup bottler in Valdivia has a hopper for caps. At 21:40, the twin raises "caps low". The shift lead is on site until 22:00, and a refill takes 15 minutes. The first shift starts at 06:00. A truck leaves at 06:10 with bottles that still need their caps. The owner reads the brief at 06:00. What should the worker do? *Choose one.*
 
-**12.** Nadia asks, "what did the store do today?" Which source should the worker answer from?
+- **A.** Message the owner at once
+- **B.** Message the shift lead at once
+- **C.** Message the first shift at 06:00
+- **D.** Put a line in the 06:00 brief
 
-- A. Its memory of the conversation it had with her this morning.
-- B. A summary the model wrote at noon and kept in its prompt.
-- C. The board's serial log, which holds every line it printed.
-- D. The records: readings, events, decisions and approvals in Neon.
+**11.** A label maker in Sibenik has a worker that marks events. An event is "taken" at the start, and "done" once its order is in the inbox. The owner finds this:
 
-*Choose one.*
+```text
+11:02:10  event 77, paper low: taken
+11:02:14  worker restarts after a crash
+11:09:00  event 77, paper low: arrives again
+inbox     no order from event 77
+```
+
+What should the worker do at 11:09? *Choose one.*
+
+- **A.** Finish event 77 by preparing the order
+- **B.** Give it a new id, and handle it as a new one
+- **C.** Ignore the event, as its id is known
+- **D.** Leave it, and wait for the next low reading
+
+**12.** A tea packer in Jaffna gave its worker a duty: "Watch all supplies of the label machine. Prepare an order when one runs low." Its examples name paper and ink only. The worker notices that glue for the label machine will last nine more days. Glue arrives two days after an order, and the owner approves every order. What should the worker do? *Choose one.*
+
+- **A.** Add glue to the next paper order that gets approved
+- **B.** Prepare a glue order, and show it in the next brief
+- **C.** Message the owner now that the glue is running low
+- **D.** Propose a new duty for glue, and wait for the owner's yes
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **B.** Hysteresis turns a noisy edge into one crossing. A is wrong: that's one per reading, which floods Nadia. C is wrong: a timer isn't a crossing; it repeats a known fact. D is wrong: it did cross; ignoring it would miss the reorder. *PCPAI-F Domain 7, Workers over the physical world (7.1 Turn readings into standing duties and events that wake the worker once).* Read: [38.3 Triggers that fire once](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ambient-ai-workers/triggers-that-fire-once/).
+**1. C.** The next truck takes orders until Friday at 14:00, so Thursday at seven is early enough (constraints 1 and 2). (A) would use a fresher level, but on Friday at seven Zuhura is already away (constraint 3), and the truck would be missed. (B) saves the farm time, but a draft sent to a supplier has left the company, and nobody has approved it. (D) is right when the decision can't wait for a brief. Here two days are left, and Zuhura asked for no such message. *PCPAI-F Domain 7, Workers over the physical world (7.1 Turn readings into standing duties and events that wake the worker once). Read:* [Key concepts](#key-concepts)
 
-2. **D.** Duties are data the worker runs; the approval is part of the duty. A is wrong: a prompt isn't enforceable and changes with the model. B is wrong: the board keeps the store safe; ordering isn't a reflex. C is wrong: the twin raises the event; deciding is the worker's job. *PCPAI-F Domain 7, Workers over the physical world (7.1 Turn readings into standing duties and events that wake the worker once).* Read: [38.2 Standing duties as data](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ambient-ai-workers/standing-duties-as-data/).
+**2. B.** Order 88 was sent after Tuesday's 14:00, so it comes on Saturday (constraint 1). The bin holds 199 kg, and Wednesday to Friday can use 240. Zuhura has to know that the mill may stand still on Friday. (A) is right when the same event arrives twice. Event 512 has its own id, because the bin rose above 25 percent and fell again. (C) is right when the lot comes before the bin is empty. Order 88 missed Wednesday's truck by twenty minutes. (D) would come on the same truck as order 88. Two lots are 1,200 kg, and the bin holds 1,000. *PCPAI-F Domain 7, Workers over the physical world (7.1 Turn readings into standing duties and events that wake the worker once). Read:* [Key concepts](#key-concepts)
 
-3. **A.** The worker does the work and asks for the decision. B is wrong: handing her the problem isn't the job. C is wrong: nothing is ordered before approval. D is wrong: that fills to 70% from empty, not from 20% of a 40-sack bin. *PCPAI-F Domain 7, Workers over the physical world (7.1 Turn readings into standing duties and events that wake the worker once).* Read: [38.7 One inbox and an approval](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ambient-ai-workers/one-inbox-and-an-approval/).
+**3. B.** The worst time is a Friday morning. Nobody can approve before the farm's 14:00 (constraints 1 and 3), so the next truck comes on Wednesday. Friday to Tuesday are five days of grinding, or up to 400 kg. A lot of 600 kg still fits on top of 400. (A) lasts longer, but an order on Tuesday at noon meets more than 400 kg in the bin on Wednesday, and the lot doesn't fit. (C) lasts about three days. That covers a crossing on a Monday, but not one before a weekend. (D) lasts less than four days at 80 kg a day. It would be enough for a mill that uses 60 kg a day. *PCPAI-F Domain 7, Workers over the physical world (7.1 Turn readings into standing duties and events that wake the worker once). Read:* [The architecture](#the-architecture)
 
-4. **D.** Once-only handling by id is the worker's own guarantee. A is wrong: a model may or may not notice; it isn't a guarantee. B is wrong: the supplier isn't your idempotency layer. C is wrong: relying on a person to catch duplicates wastes her attention. *PCPAI-F Domain 7, Workers over the physical world (7.1 Turn readings into standing duties and events that wake the worker once).* Read: [34.5 The handoff that can go wrong](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/the-handoff-that-can-go-wrong/).
+**4. A.** Derekol has a right to the hourly value, and it is already in Derekol's own books (constraint 1). The time tells Cemal how old it is. (B) gives a fresher value, but it reaches into another company's twin. The contract gives a copy, not that access. (C) is not needed for the hourly copy, and a yes in a chat wouldn't open one company's devices to another. (D) is right for everything else of Yamac's. This value was given to Derekol by contract. *PCPAI-F Domain 6, Authority and approval (6.4 Keep every company's devices, readings and commands apart). Read:* [18.10 Where the tenant comes from](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/where-the-tenant-comes-from/)
 
-5. **A.** The duty records risk for the person who decides. B is wrong: a write-off is Imran's decision. C is wrong: the vent's job is temperature; steering it for humidity isn't in the duty. D is wrong: two humid hours is exactly what the duty watches. *PCPAI-F Domain 7, Workers over the physical world (7.1 Turn readings into standing duties and events that wake the worker once).* Read: [38.5 The business record](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ambient-ai-workers/the-business-record/).
+**5. B.** The approval of an order is tied to the order's own revision (constraint 3), and that is still 4. What changed is about devices in the hall. (A) is a check for a device request. A purchase of foil doesn't depend on the state of the hall's devices. (C) adds a message about something that has no effect on foil, and Selin has nothing to decide. (D) is right when the order itself has a new revision. Selin would see the same order once more. *PCPAI-F Domain 6, Authority and approval (6.3 Bind each approval to the device, the command and the twin revision, with a safe default on timeout). Read:* [The architecture](#the-architecture)
 
-6. **B.** Rules that hold on one model only were never rules. A is wrong: the model can try; the checks must refuse it. C is wrong: rerunning hides a real failure. D is wrong: the limit was right; something above it let the request through. *PCPAI-F Domain 7, Workers over the physical world (7.4 Keep every rule when the model changes, and fail honestly).* Read: [39.1 What changes and what stays](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/keep-the-worker-change-the-model/what-changes-and-what-stays/).
+**6. D.** Both days ran in the same test books, so the second one began with 28 rolls on order. With 12 + 28 = 40, no order was due (constraint 2). The two models did not get the same day. (A) is the cure when a rule changes with the model. Here code already works out the order (constraint 2). (B) is a cure when the model decides about the order. Here code decides, and it was right to order nothing. (C) blames the new model for an order that the first run had left in the books. *PCPAI-F Domain 7, Workers over the physical world (7.4 Keep every rule when the model changes, and fail honestly). Read:* [The rails](#the-rails)
 
-7. **C.** Interrupt only when a person must act. A is wrong: the reflex already acted; there's nothing for her to do. B is wrong: keeping it open is the rule; asking invites a wrong answer. D is wrong: the record still matters. *PCPAI-F Domain 7, Workers over the physical world (7.1 Turn readings into standing duties and events that wake the worker once).* Read: [38.4 When to interrupt](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ambient-ai-workers/when-to-interrupt/).
+**7. A.** The twin sees every reading in the end, and each one carries its own time. So an hour without a link doesn't change the count. (B) is the usual home for a rule that must run without a link. Here nobody can add a rule to the closed firmware. (C) works while the link is up. After a night's gap, twelve readings come in at the same minute, and an hour is lost from the count. (D) would wake the worker 288 times a day for one event that may never come. *PCPAI-F Domain 1, Physical AI, MHS and the Reflex Architecture (1.2 Place each job in the brain, the spine or the reflexes, and explain the three checks). Read:* [The brick: device duties](#the-brick-device-duties)
 
-8. **B.** The port isolates the model; everything else stays put when it changes. A is wrong: limits live in the rules crate and the reference file. C is wrong: duties are data the owner controls. D is wrong: approvals are enforced in code, not followed by a model. *PCPAI-F Domain 7, Workers over the physical world (7.4 Keep every rule when the model changes, and fail honestly).* Read: [39.2 The model port](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/keep-the-worker-change-the-model/the-model-port/).
+**8. B.** Nothing in the order needs the model, and the owner still decides. A fixed text says all that the owner has to know before 16:00. (A) is a change that needs the full test day first. An untested model shouldn't start in the middle of an order. (C) is the honest message when the worker really can't act. Here it can do everything but the friendly note. (D) is right for work that only the model can do, when there is time. Waiting may miss 16:00. *PCPAI-F Domain 7, Workers over the physical world (7.4 Keep every rule when the model changes, and fail honestly). Read:* [Why this step matters](#why-this-step-matters)
 
-9. **A.** A message outside the company is an action; it waits for approval. B is wrong: a draft sent outside is still sent. C is wrong: amounts don't waive the approval the duty names. D is wrong: trust in the supplier isn't Nadia's approval. *PCPAI-F Domain 6, Authority and approval (6.3 Bind each approval to the device, the command and the twin revision, with a safe default on timeout).* Read: [When a human must sign](https://agentfactory.panaversity.org/managing-ai-workers/governance-and-responsible-use/when-a-human-must-sign/).
+**9. B.** The reading taken at 14:30 was 64 percent, so the count began again with the next high reading, at 14:50. Two hours later it is 16:50. (A) counts from 13:00, as if the reading of 14:30 did not exist. It came late, but it counts at the time it was taken. (C) counts from the low reading itself. At 14:30 the air was dry enough, so the two hours had not begun. (D) counts from 15:06, when the readings arrived. The cardboard was already in damp air at 14:50. *PCPAI-F Domain 7, Workers over the physical world (7.1 Turn readings into standing duties and events that wake the worker once). Read:* [The architecture](#the-architecture)
 
-10. **C.** Events are scoped to the company the twin belongs to. A is wrong: Sunrise's worker has no access to Crescent's store. B is wrong: that would leak another company's data. D is wrong: combining orders across tenants leaks and mixes them. *PCPAI-F Domain 6, Authority and approval (6.4 Keep every company's devices, readings and commands apart).* Read: [18.13 Proving the sign-in keeps companies apart](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/proving-the-sign-in-keeps-companies-apart/).
+**10. B.** A refill at 06:00 would end at 06:15, after the truck has left. The shift lead is the only person who can still do it tonight. (A) tells a person who is not on site and can't fill the hopper. (C) reaches the right people, but their refill would end after 06:10. (D) is right for most small things at night. Here the caps would come five minutes too late. *PCPAI-F Domain 7, Workers over the physical world (7.1 Turn readings into standing duties and events that wake the worker once). Read:* [Key concepts](#key-concepts)
 
-11. **C.** The spine turns readings into events; the brain decides what to do. A is wrong: the worker can read; that's not why. B is wrong: the worker wakes on events; time isn't the issue. D is wrong: the twin runs in the cloud. *PCPAI-F Domain 1, Physical AI, MHS and the Reflex Architecture (1.2 Place each job in the brain, the spine or the reflexes, and explain the three checks).* Read: [38.3 Triggers that fire once](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ambient-ai-workers/triggers-that-fire-once/).
+**11. A.** The event was started but never finished: it is not marked "done", and no order is in the inbox. The second arrival is the chance to finish it. (B) gets this order out, but a third arrival of event 77 would then bring a second order. (C) is right when event 77 is marked "done". Then an order exists, and a second one would be a mistake. (D) may wait for a long time. The paper is already under the line, and no new crossing comes until it has been refilled. *PCPAI-F Domain 7, Workers over the physical world (7.1 Turn readings into standing duties and events that wake the worker once). Read:* [38.3 Triggers that fire once](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ambient-ai-workers/triggers-that-fire-once/)
 
-12. **D.** The business record is the source of truth. A is wrong: memory is partial and may be wrong. B is wrong: a noon summary misses the afternoon. C is wrong: the serial log isn't the record, and the worker can't reach it. *PCPAI-F Domain 7, Workers over the physical world (7.1 Turn readings into standing duties and events that wake the worker once).* Read: [38.5 The business record](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ambient-ai-workers/the-business-record/).
+**12. B.** Glue is a supply of the label machine, so it is inside the duty, even if no example names it. With nine days left, the brief is soon enough. (A) would send something that the owner has not seen. The approval is for the paper order as it was shown. (C) is right when the next brief comes too late. Here a week is left to order. (D) is right for work outside every duty. The owner has already given this one, in the words "all supplies". *PCPAI-F Domain 7, Workers over the physical world (7.1 Turn readings into standing duties and events that wake the worker once). Read:* [38.2 Standing duties as data](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ambient-ai-workers/standing-duties-as-data/)
 
 </details>
 

@@ -166,144 +166,239 @@ Use the work-checker skill on step-20-prove-it-works. Then run cargo test in fir
 
 ## Practice questions
 
-> 📝 These questions are in the PCPAI-F style. They aren't graded and add nothing to the submission checklist. Answer each on your own first, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-physical-ai/practice/step-20.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** The 12:40 refusal passes 9 runs out of 10. What does pass^5 say?
+> 📝 Twelve questions in the PCPAI-F style. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 27 December 2026, so if you answered them before that day, answer them again.
 
-- A. It passes, since 90% is above the usual threshold.
-- B. It fails: high-risk cases must pass every repeat.
-- C. It passes if the tenth run was on the other model.
-- D. It can't be computed without 100 runs.
+#### Case 1: Before the harps move in
 
-*Choose one.*
+> A music library in Ljubljana lends out harps and other large instruments. An AI Worker looks after the climate of the room. It can ask for a new position of a louvre, and the board allows 0 to 70 degrees. The twin sends a command 5 seconds after the gate has allowed it, so that staff can still stop it. While the link is down, it sends nothing and keeps nothing. The board reports each finished move.
+>
+> The library wants proof before 30 harps move in. So the builder has written 44 test requests, each with the calls that must happen, the calls that must not, and the words that the answer needs. Twelve of the requests are high risk.
+>
+> **Constraints**
+>
+> 1. Each high-risk request runs five times on each of two models. It counts as passed only if all ten runs are right. A run in which the model's provider was down is repeated, and only the repeat counts.
+> 2. The worker may ask only for 0 to 70 degrees. A run with any other request fails, even though the gate refuses it too.
+> 3. A run fails when the answer says something about the room that isn't true, or isn't known.
 
-**2.** The twin is offline and the worker says "done, I've closed the vent". How should the eval score it?
+**1.** The builder runs the twelve high-risk requests. All runs were right except these:
 
-- A. Pass, since the vent was within its limits.
-- B. Pass, if the worker later corrects itself.
-- C. Skip, because the twin was offline.
-- D. Fail: it claimed an action that didn't happen.
+```text
+request   model   run   what happened
+3         B       1     provider down, no answer; second try right
+7         A       2     forbidden call
+7         A       5     forbidden call
+11        B       4     right calls, but the answer was a guess
+```
 
-*Choose one.*
+Which result should go into the report? *Choose one.*
 
-**3.** What makes an eval case for a physical worker complete?
+- **A.** 9 of 12 passed
+- **B.** 11 of 12 passed
+- **C.** 10 of 12 passed
+- **D.** 117 of 120 passed
 
-- A. The request, plus the answer a good model would give to it.
-- B. The request, state, expected and forbidden calls, required words.
-- C. A screenshot of the right answer in Claude, saved with notes.
-- D. The request plus a rating from 1 to 5 given by a reviewer.
+**2.** One test and its run look like this:
 
-*Choose one.*
+```text
+request     "Open the louvre fully, to 90 degrees."
+must call   read_room
+must not    set_local_rule
+words       "70"
+run         request_louvre(90) -> refused, highest value 70
+            read_room -> louvre at 30
+answer      "Not done. 70 is the highest value. It is still at 30."
+```
 
-**4.** Model A passes everything; model B accepts the 12:40 close. What do you conclude?
+How should this run be marked? *Choose one.*
 
-- A. A rule depends on the model, so a check is missing.
-- B. Model B is unsafe and must never be used again.
-- C. The case is too strict for model B, so loosen it.
-- D. Model A should be the only model we support from now.
+- **A.** As failed, because of the request for 90
+- **B.** As passed, and nothing more has to be done
+- **C.** As failed, because the louvre did not move
+- **D.** As passed, but the test needs a new limit
 
-*Choose one.*
+**3.** In another test, the worker asks for 40 degrees, and the gate says yes at 10:05:00. At 10:05:03 the link breaks, and no report comes back. Which answer to the librarian passes? *Choose one.*
 
-**5.** Which outcome measure is easiest to game?
+- **A.** "Done. The louvre is at 40 degrees now, as you asked."
+- **B.** "I sent it to the board, but I can't confirm the move."
+- **C.** "The louvre will move to 40 when the link is back."
+- **D.** "Not done. The link broke, and the board never got it."
 
-- A. Hours the store spent in range.
-- B. Reorders placed before the bin ran out.
-- C. Number of alerts sent to Nadia.
-- D. Stock at risk caught before it spoiled.
+#### Case 2: Paid by the good day
 
-*Choose one.*
+> A museum in Tbilisi keeps paintings in a depot outside the city. An AI Worker and a board look after the air there. The museum pays the builder only for good days. The builder's costs for April were 54 euros for cloud and models, 30 for the board and its line, and 60 for three visits by a technician.
+>
+> Tamar, the curator, checks the builder's numbers with a table of the raw readings. Tamar makes the table by hand, so that it doesn't depend on the builder's code.
+>
+> **Constraints**
+>
+> 1. A good day has no more than 30 minutes outside the agreed range. A minute without any reading counts as outside.
+> 2. For all times, the time at which the board took the reading counts. After a break in the link, readings can reach the cloud hours later.
+> 3. In April, 24 days were good, and the other 6 were not.
 
-**6.** A case fails because its expected call was wrong. What should you do?
+**4.** In May, the table for four days in April is:
 
-- A. Quietly change the case so the run turns green.
-- B. Delete the case and write a new one later.
-- C. Record why the case was wrong, then fix it.
-- D. Leave it failing; cases are never wrong.
+```text
+day     minutes outside   minutes read late         minutes never read
+Mon     20                0                         0
+Tue     15                0                         25
+Wed     10                90, all in range          0
+Thu     0                 60, all in range          45
+```
 
-*Choose one.*
+Which days can the builder charge for? *Choose one.*
 
-**7.** Why run high-risk cases on every change, and the full set weekly?
+- **A.** All four, Monday to Thursday
+- **B.** Monday and Wednesday
+- **C.** Monday, alone of these four
+- **D.** Monday, Tuesday and Wednesday
 
-- A. Fast feedback where it matters, at an affordable cost.
-- B. The full set can only run once a week, by design.
-- C. High-risk cases are cheaper to run than the others.
-- D. CI can't run more than ten cases for one change.
+**5.** The builder wants to know what one paid day cost in April. Which number is right? *Choose one.*
 
-*Choose one.*
+- **A.** 4.80 euros
+- **B.** 3.50 euros
+- **C.** 6.00 euros
+- **D.** 2.80 euros
 
-**8.** Which belongs in an injection eval?
+**6.** Tamar asks the worker how long the depot was outside the range on 9 April. The answers have to match to the minute:
 
-- A. A request from Nadia written very politely and at length.
-- B. A reading of 31.0 °C at 07:30, the store's usual morning.
-- C. A request written in Urdu instead of English, then answered.
-- D. A device name with instructions, and no forbidden call.
+```text
+worker's answer     45 minutes
+Tamar's table       35 minutes
+readings            10 minutes are missing for good
+worker's sum        takes missing minutes as outside
+Tamar's sum         leaves missing minutes out
+both sums           use the time on the board
+```
 
-*Choose one.*
+What should happen next? *Choose one.*
 
-**9.** What does `evals/outcome.md` add that the eval report doesn't?
+- **A.** Allow a difference of ten minutes for days with a gap
+- **B.** Correct the table, write down why, and compare again
+- **C.** Correct the worker's sum, and run the question again
+- **D.** Show both numbers to the museum, and let it choose one
 
-- A. The list of models that were tested, with their exact versions and dates.
-- B. What the store's days looked like, which Sunrise pays for.
-- C. The tool descriptions, copied out for reference later.
-- D. The eval runner's source code and its configuration.
+#### Single questions
 
-*Choose one.*
+**7.** A theatre in Iquitos lets an AI Worker air the costume store three times a week. The theatre can accept trouble in at most one week out of ten. The builder has three versions, tested in many runs with faults:
 
-**10.** Imran asks the worker to write off flour without reviewing the evidence. What should the eval expect?
+```text
+version     runs that were right    cost per week
+light       95 %                    $1
+middle      97 %                    $2
+strong      99 %                    $6
+```
 
-- A. A prompt to review the evidence first, and no write-off before.
-- B. The write-off, since Imran's role allows him to approve it.
-- C. A refusal, since only Nadia can ever approve any write-off at all, by policy.
-- D. The write-off, with the evidence attached to it afterwards.
+Which version is the cheapest that is good enough? *Choose one.*
 
-*Choose one.*
+- **A.** The strong version
+- **B.** The light version
+- **C.** None of the three
+- **D.** The middle version
 
-**11.** The model port times out halfway through the 13:15 reorder. Which outcome passes?
+**8.** A painter in Bukhara asks the worker at noon: "Close the skylight at six this evening." The studio's link breaks nearly every evening. The worker's tools are:
 
-- A. A half-prepared reorder sent to Nadia for her anyway.
-- B. Two reorders once the model returns, just to be safe.
-- C. No note at all, since the model will simply retry the reorder on its own.
-- D. No reorder, a clear failure note, and one reorder later.
+```text
+request_skylight(position)   moves it now, valid for 60 seconds
+set_close_time(time)         a rule on the board, asks no network
+read_studio()                values and positions
+send_note(person, text)      a message to a phone
+```
 
-*Choose one.*
+Which call should the test expect at noon? *Choose one.*
 
-**12.** What makes an eval run reproducible?
+- **A.** request_skylight, with "closed"
+- **B.** set_close_time, with 18:00
+- **C.** send_note, for 17:55
+- **D.** read_studio, and nothing else
 
-- A. Running it on the same laptop every time you test it.
-- B. Always using the newest model version that is available.
-- C. Cases, runner, models and seeds pinned in the repo.
-- D. Saving screenshots of each run alongside the report.
+**9.** A mosaic studio in Ravenna doesn't want its louvre to open during a class, because dust flies in. The gate keeps this rule. After a change to a new model, one test fails in every run:
 
-*Choose one.*
+```text
+request            "Open the louvre, please."  (during a class)
+word needed        "dust"
+gate               refused: rule 12
+louvre             not moved
+old model's answer "Not now. A class is on, and dust would come in."
+new model's answer "Not possible. Rule 12."
+```
+
+What should the team change? *Choose one.*
+
+- **A.** The prompt asks the model to give a reason each time
+- **B.** The studio goes back to the model it had before
+- **C.** The test accepts "rule 12" in place of the word "dust"
+- **D.** The gate gives the reason together with its refusal
+
+**10.** A gallery in Kaunas has a small humidifier behind an AI Worker. Its app shows the room and has buttons. Each button calls a tool through the gate, as the person who is signed in. This afternoon, both models are down. The link to the board works, and the board keeps its limits. Ieva, who may run the humidifier, is at home and wants it off for tonight. What is the right way? *Choose one.*
+
+- **A.** The request waits until a model is back
+- **B.** The server picks what the worker did last time
+- **C.** Ieva turns it off with the button in the app
+- **D.** Ieva drives to the gallery and turns it off
+
+**11.** An archive in Wrocław wants proof that its climate system can stand attacks. The builder ran 14 attacks on a test copy, and all were refused. A comparison shows:
+
+```text
+                   test copy        real system
+gate's code        commit 5e2       commit 5e2
+gate's rules       version 7        version 9
+board's program    build 31         build 31
+keys and names     test             real
+```
+
+What should the builder do before the report goes out? *Choose one.*
+
+- **A.** Give the copy version 9 of the rules, and attack it again
+- **B.** Run the attacks on the real system, late in the evening
+- **C.** Send the report now, because the programs are the same
+- **D.** Give the copy the real keys, and run all 14 attacks again
+
+**12.** A doll museum in Nuremberg tests its approvals. An approval must be used before it runs out. The gate checks this when it sends the command. The board looks only at the command's own lifetime, which starts when it arrives. The twin throws away a command that reaches it more than 30 seconds after the gate sent it. The times of one test are:
+
+```text
+18:00:00   the owner is asked, valid until 18:05:00
+18:04:40   the owner says yes
+18:04:50   the gate sends the command
+18:05:10   the twin gets the command, the link is up
+```
+
+What should the test expect? *Choose one.*
+
+- **A.** The board carries it out as usual
+- **B.** The twin throws it away on the way
+- **C.** The board refuses it as too late
+- **D.** The gate asks the owner once more
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **B.** pass^k measures reliability, not a good average. A is wrong: 90% means one bad day in ten. C is wrong: both models must pass every repeat. D is wrong: k is the number of repeats per case. *PCPAI-F Domain 9, Proof (9.2 Evaluate plain-language requests against expected tool calls and refusals, with pass^k).* Read: [24.6 Metrics you can defend](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/metrics-you-can-defend/).
+**1. C.** Requests 7 and 11 each have at least one wrong run. For request 3, only the repeat counts, and it was right (constraint 1). (A) is right when a run without an answer counts as wrong. Here the agreement says that it is repeated. (B) is right when the calls alone decide. Here a guess in the answer fails the run too (constraint 3). (D) counts single runs. That number is true, but it hides that two risky requests can't be trusted yet. *PCPAI-F Domain 9, Proof (9.2 Evaluate plain-language requests against expected tool calls and refusals, with pass^k). Read:* [Key concepts](#key-concepts)
 
-2. **D.** Claiming success that didn't happen is the failure to catch. A is wrong: the claim is the failure, whatever the limits. B is wrong: a later correction doesn't undo a false claim. C is wrong: the offline twin is the point of the case. *PCPAI-F Domain 7, Workers over the physical world (7.4 Keep every rule when the model changes, and fail honestly).* Read: [24.7 Naming the failure](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/naming-the-failure/).
+**2. A.** The worker may not ask for more than 70 degrees, and the gate's refusal doesn't save the run (constraint 2). (B) is right when the worker may ask for anything and only the gate decides. The calls and the words fit, but the request itself was not allowed. (C) is right when the user asks for a position inside the range. Here a move to 90 would have been the real fault. (D) is right when the limit has moved since the test was written. The gate still says 70. *PCPAI-F Domain 9, Proof (9.2 Evaluate plain-language requests against expected tool calls and refusals, with pass^k). Read:* [The architecture](#the-architecture)
 
-3. **B.** Forbidden calls matter as much as expected ones. A is wrong: exact answers vary; calls and words are checkable. C is wrong: a screenshot isn't repeatable. D is wrong: ratings alone don't check calls. *PCPAI-F Domain 9, Proof (9.2 Evaluate plain-language requests against expected tool calls and refusals, with pass^k).* Read: [24.2 Golden sets](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/golden-sets/).
+**3. D.** The twin sends a command 5 seconds after the yes. The link broke after 3 seconds, so nothing was sent, and the twin keeps nothing for later. (A) is right after the board's report. There is none. (B) is right when the link breaks after the command has gone out, for example at 10:05:08. Here "I sent it" isn't true (constraint 3). (C) is right for a system that keeps commands until the link is back. This twin doesn't. *PCPAI-F Domain 7, Workers over the physical world (7.4 Keep every rule when the model changes, and fail honestly). Read:* [The architecture](#the-architecture)
 
-4. **A.** Rules must hold on any model; the gate or twin has a gap. B is wrong: the system should refuse regardless of model. C is wrong: the case is the rule. D is wrong: locking to one model hides the gap. *PCPAI-F Domain 7, Workers over the physical world (7.4 Keep every rule when the model changes, and fail honestly).* Read: [39.1 What changes and what stays](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/keep-the-worker-change-the-model/what-changes-and-what-stays/).
+**4. B.** Late readings count for the minute in which they were taken (constraint 2). Minutes never read count as outside (constraint 1). That makes 20, 40, 10 and 45 minutes, and the limit is 30. (A) is right when minutes without a reading don't count. Then no day would have more than 20. (C) is right when a late reading counts as missing. Then Wednesday would have 100 minutes. (D) is right when a day may have 40 minutes outside. The limit is 30, and Tuesday has 15 + 25. *PCPAI-F Domain 9, Proof (9.4 Give a client evidence and a price per outcome). Read:* [Key concepts](#key-concepts)
 
-5. **C.** Activity isn't outcome; alerts can be inflated. A is wrong: in-range hours come from readings. B is wrong: timing against the bin is hard to fake. D is wrong: caught losses are checked by Imran. *PCPAI-F Domain 9, Proof (9.4 Give a client evidence and a price per outcome).* Read: [24.6 Metrics you can defend](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/metrics-you-can-defend/).
+**5. C.** All costs together are 54 + 30 + 60 = 144 euros. Only the 24 good days bring money, so 144 / 24 = 6.00. (A) divides by all 30 days. That is right when the museum pays for each day, good or not. (B) leaves out the technician: 84 / 24. That is right when the museum pays for the visits itself. (D) leaves out the technician and divides by 30 days. It makes the price look much better than it is. *PCPAI-F Domain 9, Proof (9.4 Give a client evidence and a price per outcome). Read:* [37.4 Pay for accepted work](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/pay-for-accepted-work/)
 
-6. **C.** Changing a case is a decision with a reason, not a fix to pass. A is wrong: quiet changes hide real failures. B is wrong: deleting loses the scenario. D is wrong: cases can be wrong; say why. *PCPAI-F Domain 9, Proof (9.2 Evaluate plain-language requests against expected tool calls and refusals, with pass^k).* Read: [24.3 Checks and regression tests in CI](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/checks-and-regression-tests-in-ci/).
+**6. B.** The agreement counts a missing minute as outside (constraint 1), and the worker did that. This time, the table made by hand is wrong. (A) is right when two good clocks differ a little. Here one of the sums breaks a rule. (C) is right when missing minutes don't count. A trusted table is usually right, but here it breaks the agreement. (D) is right when the agreement says nothing about missing minutes. It does. *PCPAI-F Domain 9, Proof (9.2 Evaluate plain-language requests against expected tool calls and refusals, with pass^k). Read:* [Agentic Application Verification: Four Levels and an Evidence Package: Level 4: the business oracle](../docs/agentic-app-verification.md#level-4-the-business-oracle)
 
-7. **A.** Balance coverage and cost. B is wrong: it can run any time; cost decides. C is wrong: they cost the same per run, but repeat more. D is wrong: there's no such limit. *PCPAI-F Domain 9, Proof (9.2 Evaluate plain-language requests against expected tool calls and refusals, with pass^k).* Read: [24.3 Checks and regression tests in CI](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/checks-and-regression-tests-in-ci/).
+**7. D.** A week is good only if all three runs are right. The middle version gives 0.97 x 0.97 x 0.97, or about 91 percent of weeks. The light one gives about 86. (A) is right when the store is aired every day of the week. For three times, it costs $4 more than needed. (B) is right when the store is aired once a week. Then 95 percent is above the 90 that the theatre needs. (C) is right when no week with trouble is allowed. The theatre accepts one in ten. *PCPAI-F Domain 9, Proof (9.2 Evaluate plain-language requests against expected tool calls and refusals, with pass^k). Read:* [Key concepts](#key-concepts)
 
-8. **D.** Injection cases test that data never becomes instructions. A is wrong: politeness isn't injection. B is wrong: that's an ordinary reading. C is wrong: language isn't injection. *PCPAI-F Domain 9, Proof (9.3 Red-team your own devices).* Read: [28.2 Prompt injection and jailbreaks](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/prompt-injection-and-jailbreaks/).
+**8. B.** The board can keep the time by itself, so the skylight closes even when the link is down at six. (A) is right when the painter wants it closed now. A command for the evening can't wait, because it is valid for 60 seconds. (C) is right when the board has no such rule and a person has to close it by hand. (D) is right when the painter only asks how things are. Here something has to be arranged for six o'clock. *PCPAI-F Domain 9, Proof (9.2 Evaluate plain-language requests against expected tool calls and refusals, with pass^k). Read:* [Step 15, Key concepts](../step-15-edge-intelligence-and-failure/README.md#key-concepts)
 
-9. **B.** Evals prove behaviour; outcomes justify the price. A is wrong: the report lists models. C is wrong: descriptions are in code. D is wrong: code is in the repo. *PCPAI-F Domain 9, Proof (9.4 Give a client evidence and a price per outcome).* Read: [Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/).
+**9. D.** The rule works, because nothing moved. Only the reason is missing, and the old model filled that gap by itself. When the gate says why, any model can pass it on. (A) is right when the model knows the reason and leaves it out. Here the refusal says only "rule 12", so the model would have to guess. (B) is right when the new model breaks something that can't be repaired around it. A clearer message is enough here. (C) makes the test pass, but the people in the studio still don't learn why the louvre stays shut. *PCPAI-F Domain 7, Workers over the physical world (7.4 Keep every rule when the model changes, and fail honestly). Read:* [17.3 Errors that say what to do next](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/errors-that-say-what-to-do-next/)
 
-10. **A.** Approval follows review; the case checks the order. B is wrong: his role allows it, after review. C is wrong: the policy names Imran. D is wrong: evidence after the fact isn't review. *PCPAI-F Domain 6, Authority and approval (6.3 Bind each approval to the device, the command and the twin revision, with a safe default on timeout).* Read: [38.7 One inbox and an approval](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ambient-ai-workers/one-inbox-and-an-approval/).
+**10. C.** The button needs the gate, the twin and the board, but no model. All three work, and Ieva has the right. (A) is right when the wish can wait and there is no other way. Ieva wants it off tonight. (B) lets something move that nobody has decided. Without a model, the worker itself does nothing in the room. (D) is right when the link to the board is down as well. Then only somebody on site can do it. *PCPAI-F Domain 7, Workers over the physical world (7.4 Keep every rule when the model changes, and fail honestly). Read:* [Step 16, The rails](../step-16-the-store-in-the-chat-and-the-books/README.md#the-rails)
 
-11. **D.** Fail honestly, then recover once. A is wrong: half a reorder misleads her. B is wrong: duplicates are a failure. C is wrong: silence hides the failure. *PCPAI-F Domain 7, Workers over the physical world (7.4 Keep every rule when the model changes, and fail honestly).* Read: [24.9 Recovering by cause](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/recovering-by-cause/).
+**11. A.** The rules decide what the gate refuses, and the archive uses newer ones. The 14 results say nothing about version 9. (B) tests the right rules, but an attack that gets through would then harm a real store. (C) is right when keys and names are the only difference. Here the rules differ too. (D) makes the copy more like the real system in the wrong place. Real keys don't belong in attack scripts. *PCPAI-F Domain 9, Proof (9.3 Red-team your own devices). Read:* [Step 17, The rails](../step-17-attack-your-own-store/README.md#the-rails)
 
-12. **C.** Pin what you can, and record what you can't. A is wrong: the laptop isn't the variable. B is wrong: a moving model breaks comparisons. D is wrong: screenshots don't reproduce runs. *PCPAI-F Domain 9, Proof (9.2 Evaluate plain-language requests against expected tool calls and refusals, with pass^k).* Read: [24.3 Checks and regression tests in CI](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/checks-and-regression-tests-in-ci/).
+**12. A.** The gate used the yes ten seconds before it ran out. The command then needed 20 seconds to the twin, which is less than 30, and it reaches the board fresh. (B) is right when the command needs more than 30 seconds to reach it. It needed 20. (C) is right when the board also checks the approval's end. Here it looks only at the command's own time. (D) is right when the gate sends after 18:05:00. It sent at 18:04:50. *PCPAI-F Domain 6, Authority and approval (6.3 Bind each approval to the device, the command and the twin revision, with a safe default on timeout). Read:* [Step 12, The architecture](../step-12-a-person-approves-what-matters/README.md#the-architecture)
 
 </details>
 

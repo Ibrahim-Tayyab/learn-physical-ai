@@ -160,144 +160,192 @@ Use the work-checker skill on step-28-a-fleet-you-can-watch. Then run cargo test
 
 ## Practice questions
 
-> 📝 These questions are in the PCPAI-F style. They aren't graded and add nothing to the submission checklist. Answer each on your own first, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-physical-ai/practice/step-28.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** Why is a missed heartbeat a finding in itself?
+> 📝 Twelve questions in the PCPAI-F style. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 27 December 2026, so if you answered them before that day, answer them again.
 
-- A. Heartbeats carry the board's readings.
-- B. The twin can't send commands without them.
-- C. It means the model has stopped working.
-- D. Silence can mean a dead or stolen board.
+#### Case 1: Sixty barriers
 
-*Choose one.*
+> Thaler Parken in Villach has 60 barrier boards in eleven garages. Each board sends a health message every five minutes. The twin raises a finding when a board misses two in a row.
+>
+> In three of the garages, the network is switched off every night from 01:00 to 04:00. The barriers there stay open at night. These garages have 14 of the 60 boards.
+>
+> A new version goes to one board first, then to six, and then to all the others. Four of the six are in the three garages without a network at night.
+>
+> **Constraints**
+>
+> 1. A stage is healthy when each of its boards has run for six hours in a row.
+> 2. An update stops a barrier for a few minutes. So a stage may only start between 20:00 and 05:00.
+> 3. The rollout halts when a board with the new version crashes, is restarted by its watchdog, or misses two health messages in a row, whatever the cause. After any other restart, the six hours of that board begin again.
 
-**2.** What should a health message never carry?
+**1.** It is 18:00, and the first board is healthy. The team wants the six to pass as early as possible. When should their stage start? *Choose one.*
 
-- A. The firmware version the board is currently running.
-- B. Keys, passwords or command contents.
-- C. The board's last reset reason.
-- D. The free heap's low-water mark.
+- **A.** At 20:00
+- **B.** At 01:00
+- **C.** At 19:00
+- **D.** At 04:00
 
-*Choose one.*
+**2.** Every morning, the owner finds 14 findings about boards in these three garages, and now reads none of them. What should the twin do in future when a board there goes silent at one o'clock at night? *Choose one.*
 
-**3.** A rollout halts at the first stage. Who can resume it?
+- **A.** Raise a finding if all boards of its garage are silent
+- **B.** Raise a finding after two messages, as by day
+- **C.** Raise a finding if it is still silent at 04:10
+- **D.** Raise a finding after two and a half hours of silence
 
-- A. A person with the right, through the gate.
-- B. The Workflow, once the board has rebooted.
-- C. The worker, after checking the crash report.
-- D. Anyone who can see the fleet view.
+**3.** The new version is 5.2. Six hours after the stage of the six began, a part of the fleet view says:
 
-*Choose one.*
+```text
+board        version  running for  last restart   free memory
+A-07, A-31   5.2      5 h 50       update         96 KB
+A-19         5.2      0 h 40       power on       97 KB
+A-22, B-11   5.2      5 h 48       update         95 KB
+B-14         5.2      5 h 49       update         96 KB
+B-03         5.1      0 h 25       watchdog       94 KB
+missed health messages in this stage: A-19 three in a row, all others none
+note: electricians switched the power of A-19 off and on again
+```
 
-**4.** Which failure might pass short wait times and reach every board?
+What should the rollout do now? *Choose one.*
 
-- A. A slow memory leak that crashes after two days.
-- B. A crash on the first boot of the new image.
-- C. A failed self-test that rolls back at once.
-- D. An image the board refuses as unsigned.
+- **A.** Wait, because of board A-19
+- **B.** Halt, because of board B-03
+- **C.** Halt, because of board A-19
+- **D.** Go on, as all six work well
 
-*Choose one.*
+#### Case 2: Colder drinks, less memory
 
-**5.** The board crashed last night. Where is the evidence?
+> Golondrina Vending in Tandil runs 180 machines for three customers: a hospital, a school and a factory. Version 7.4 cools too little, and people complain about warm drinks. Version 8.0 repairs this. It runs on 20 machines at the hospital and the school. The other 160 machines still have 7.4.
+>
+> The 20 machines were updated right after a filling, and have 100 KB of free memory. The next fillings are on day 5 and day 9 of this stage. On day 2, a developer fills a test machine by chance. With 8.0, but not with 7.4, each filling takes 70 KB of free memory, and it doesn't come back. Below 20 KB, a machine crashes. The developer halts the rollout.
+>
+> **Constraints**
+>
+> 1. A stage lasts three days. It halts by itself when a machine has less than 40 KB of free memory, or crashes.
+> 2. Version 8.1, without this fault, can go to the 20 machines on day 6.
+> 3. By contract, each customer hears within a day about a fault in a version on its own machines. No customer may learn anything about another one's machines.
 
-- A. In the serial log, on the board's USB port, if anyone looked.
-- B. In the model's memory of the store.
-- C. In the core dump sent to the twin on boot.
-- D. In the last command the twin sent.
+**4.** Which change to the stage would have halted it without the developer's luck? *Choose one.*
 
-*Choose one.*
+- **A.** Halt it when the free memory differs between two machines
+- **B.** Halt it when the free memory falls on each day of the stage
+- **C.** Halt it when a machine has less than 70 KB of free memory left
+- **D.** Let it last six days, and keep the other rules as they are
 
-**6.** Why send the last crash once and then clear it?
+**5.** What should happen to the 20 machines until version 8.1 is there? *Choose one.*
 
-- A. Because the flash can store only one byte of a dump at a time.
-- B. Because the twin rejects any second message.
-- C. So the board can't crash the same way again.
-- D. So one crash isn't counted again on each boot.
+- **A.** They keep version 8.0, and their memory is watched daily
+- **B.** They get 8.0 once more, so that their memory is full again
+- **C.** They are switched off, and the customers are told why
+- **D.** They get the code of 7.4 again, under a newer number
 
-*Choose one.*
+**6.** The manager of the factory has heard about "a memory fault" and asks if the factory's machines have it. What should the answer be? *Choose one.*
 
-**7.** A Crescent user calls `fleet_status`. What should they see?
+- **A.** "We can't say anything about faults before the repair is out."
+- **B.** "Yes, it is known. Your machines get a repair in four days."
+- **C.** "No. Your machines run 7.4, and it is not in that version."
+- **D.** "No. It is only on machines at the hospital and the school."
 
-- A. Every board on every site, but with Sunrise's names hidden.
-- B. Every board's version, but no health.
-- C. Nothing, since fleets are admin-only.
-- D. Only Crescent's own boards, nothing else.
+#### Single questions
 
-*Choose one.*
+**7.** The boards of a cold store in Antalya get firmware 6.1. Now the twin refuses their health messages. The team compares:
 
-**8.** The bad build crashes only one board model. What should a good first stage include?
+```text
+shared health schema, since 3 May   number 2: free memory in bytes
+message from firmware 6.1           schema 2, free memory 98304
+message from firmware 6.0           schema 1, free memory 96
+twin, last changed on 11 April      checks: 0 to 512, in KB
+```
 
-- A. Only the newest board, since it's the fastest.
-- B. At least one board of every model in the fleet.
-- C. Only the board at the owner's home site.
-- D. Whichever board is online first that day.
+What should the team do? *Choose one.*
 
-*Choose one.*
+- **A.** Teach the twin schema 2, beside schema 1
+- **B.** Let the twin divide any value above 512 by 1,024
+- **C.** Make the boards send KB again, as before
+- **D.** Let the twin accept values from 0 to 98,304
 
-**9.** A board sends a health message with an unknown field. What happens?
+**8.** A belt and an arm load trays in a warehouse in Matosinhos. Their boards need version 4.0, and a board with 4.0 can't work with one that has 3.9. Each update takes ten minutes. Trays come all day, two minutes apart, and none come between two and three at night. Both boards passed the update on test copies. How should the rollout treat the pair? *Choose one.*
 
-- A. The twin stores it, since more data helps.
-- B. The worker reads the extra field to learn.
-- C. The schema check refuses it and records why.
-- D. The board is revoked at once.
+- **A.** Update both in the pause, and start jobs after both have reported
+- **B.** Update the arm tonight, and the belt after one good day of work with it
+- **C.** Update both between two trays, at the same moment
+- **D.** Update the belt in the pause, and the arm in the next one
 
-*Choose one.*
+**9.** A rollout in the depots of a courier firm in Varna halted. The reason is "more than 3 crashes in this stage". The person on call sees the crash reports:
 
-**10.** How often should the twin raise the missing-board finding?
+```text
+received  board  crashed at    program line  sent after
+03:10     C-14   Tue 22:41:07  scan 212      power on
+05:30     C-14   Tue 22:41:07  scan 212      power on
+07:05     C-14   Tue 22:41:07  scan 212      power on
+07:50     C-14   Tue 22:41:07  scan 212      power on
+```
 
-- A. Every five minutes, for as long as the board stays missing.
-- B. Once a day, in the site's daily summary.
-- C. Once, when the board misses two heartbeats.
-- D. Only when the owner opens the fleet view.
+What is wrong here, besides the crash itself? *Choose one.*
 
-*Choose one.*
+- **A.** The rule of 3 crashes is too strict for this stage
+- **B.** A report stays on the board after it was sent
+- **C.** The twin has stored one message four times
+- **D.** The board crashes again and again in the same line
 
-**11.** Which belongs in a rollout's halt rules?
+**10.** A locker company in Oradea puts its boards on mobile links. Each board may use 1,000,000 bytes in a month of 30 days for its health messages. One message has 200 bytes. A missing board must be noticed within 25 minutes, and two missed messages in a row make a finding. How often should a board send? *Choose one.*
 
-- A. The model's opinion of the new version.
-- B. Rollbacks above a set number in a stage.
-- C. How long the build took on your laptop.
-- D. The number of lines changed in the release.
+- **A.** Every 15 minutes
+- **B.** Every 10 minutes
+- **C.** Every 20 minutes
+- **D.** Every 5 minutes
 
-*Choose one.*
+**11.** It is Friday noon in Durban. A tool-rental firm wants to update the key cabinets of its eight shops. A cabinet that fails needs a person who opens it by hand. Seven shops are closed at weekends, and their first customers come on Monday at six. The airport shop always has staff. The first stage is one cabinet, and lasts 48 hours. The rollout halts by itself. What is the best plan? *Choose one.*
 
-**12.** Why run the rollout as a Workflow?
+- **A.** Nothing now, and then all stages from Monday noon
+- **B.** All stages now, as the rollout halts by itself
+- **C.** The airport now, and the others from Monday noon
+- **D.** One closed shop now, and the airport after it
 
-- A. It waits for days and survives restarts.
-- B. Workflows send updates faster than the twin.
-- C. Only a Workflow may talk to boards.
-- D. It removes the need for the gate.
+**12.** The fleet view of a cold-store chain near Lyon shows this at 11:20:
 
-*Choose one.*
+```text
+site    device       last message  last value
+west    gateway      11:02         link good
+west    rooms 1-8    11:02         all normal
+north   gateway      11:19         link good
+north   rooms 1-6    11:19         all normal
+```
+
+What should go to a person about the west site? *Choose one.*
+
+- **A.** Eight findings: one for each room that is silent
+- **B.** One finding: the site's link or gateway is down
+- **C.** No finding yet: all the last values were normal
+- **D.** One finding: the program of the room boards failed
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **D.** Silence is a signal. A is wrong: readings travel separately. B is wrong: commands don't depend on heartbeats. C is wrong: the model isn't involved. *PCPAI-F Domain 10, Production firmware (10.3 Watch a fleet and stop a staged rollout on its own).* Read: [24.7 Naming the failure](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/naming-the-failure/).
+**1. D.** Four of the six are silent from 01:00 to 04:00, and the stage needs six hours. After 20:00 there are only five hours left before the silence. From 04:00 it can pass at 10:00. (A) is the first start that is allowed. But four boards go silent after five hours, and that halts the rollout (constraint 3). (B) begins with three hours of silence. The boards can't even fetch the image. (C) would leave exactly six hours before the silence, but no stage may start then (constraint 2). *PCPAI-F Domain 10, Production firmware (10.3 Watch a fleet and stop a staged rollout on its own). Read:* [Key concepts](#key-concepts)
 
-2. **B.** Health is for watching, not secrets. A is wrong: versions belong in health. C is wrong: reset reasons belong in health. D is wrong: memory belongs in health. *PCPAI-F Domain 10, Production firmware (10.3 Watch a fleet and stop a staged rollout on its own).* Read: [28.4 Least privilege](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/least-privilege/).
+**2. C.** The silence from 01:00 to 04:00 is planned. A board that has missed two messages after the network came back is really missing. (A) reports the planned silence every night, and misses a single dead board. (B) is the right rule for the other eight garages. Here it reports a switch that somebody turns every night. (D) is right when the network is off for two hours. Here it still reports all 14 boards at half past three. *PCPAI-F Domain 7, Workers over the physical world (7.1 Turn readings into standing duties and events that wake the worker once). Read:* [The architecture](#the-architecture)
 
-3. **A.** Halts stay until a person decides. B is wrong: auto-resume defeats the halt. C is wrong: the worker proposes; a person resumes. D is wrong: viewing isn't authority. *PCPAI-F Domain 10, Production firmware (10.3 Watch a fleet and stop a staged rollout on its own).* Read: [34.6 Approval at two levels](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/approval-at-two-levels/).
+**3. C.** A-19 has the new version and missed three messages in a row. That halts the rollout, whatever the cause (constraint 3). A person can then look at it and start the stage again. (A) is right when a board only restarts and misses one message at most. Then its six hours begin again. A-19 missed three. (B) is right for a board with the new version. The restart of B-03 needs a look, but it still runs 5.1 and says nothing about 5.2. (D) forgets the three missed messages, and that A-19 has shown only 40 minutes of the six hours. *PCPAI-F Domain 10, Production firmware (10.3 Watch a fleet and stop a staged rollout on its own). Read:* [Key concepts](#key-concepts)
 
-4. **A.** Slow failures need longer stages or memory floors. B is wrong: first-boot crashes halt stage one. C is wrong: rollbacks are caught at once. D is wrong: refusals never install. *PCPAI-F Domain 10, Production firmware (10.3 Watch a fleet and stop a staged rollout on its own).* Read: [24.6 Metrics you can defend](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/metrics-you-can-defend/).
+**4. D.** Nothing falls before the filling on day 5. Then only 30 KB are left, and the present rule halts the stage below 40 (constraint 1). (A) looks for one bad machine. All 20 have the same numbers on the same days. (B) is the best sign of a slow leak. Here the memory stays at 100 KB on all three days. (C) is stricter than the present rule, but in three days no machine goes below 100 KB. *PCPAI-F Domain 10, Production firmware (10.3 Watch a fleet and stop a staged rollout on its own). Read:* [Instructions](#instructions)
 
-5. **C.** Core dumps survive the crash. A is wrong: nobody was reading the serial port. B is wrong: the model doesn't see crashes. D is wrong: a command isn't a crash report. *PCPAI-F Domain 10, Production firmware (10.3 Watch a fleet and stop a staged rollout on its own).* Read: [24.7 Naming the failure](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/naming-the-failure/).
+**5. A.** The filling on day 5 leaves 30 KB, and 8.1 comes on day 6, before the next filling. So no machine crashes, and the drinks are cold. (B) wins some memory that nobody needs, and a board refuses the version that it already runs. (C) is right when a machine could do harm. These work well for the time that is needed. (D) is the usual way back from a bad version. Here it brings the warm drinks back, for a crash that can't come before 8.1. *PCPAI-F Domain 10, Production firmware (10.3 Watch a fleet and stop a staged rollout on its own). Read:* [The brick: fleet health and staged rollout](#the-brick-fleet-health-and-staged-rollout)
 
-6. **D.** Count each crash once. A is wrong: the partition holds a full dump. B is wrong: the twin takes many messages. C is wrong: clearing doesn't fix the bug. *PCPAI-F Domain 10, Production firmware (10.3 Watch a fleet and stop a staged rollout on its own).* Read: [34.5 The handoff that can go wrong](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/the-handoff-that-can-go-wrong/).
+**6. C.** Version 8.0 runs only at the other two customers. The answer is true, and tells nothing about them. (A) leaves a customer without an answer about its own machines, and it has a right to that. (B) is the message for a customer whose machines run 8.0. The factory has none of them. (D) is true, but it tells one customer about the machines of two others (constraint 3). *PCPAI-F Domain 6, Authority and approval (6.4 Keep every company's devices, readings and commands apart). Read:* [The rails](#the-rails)
 
-7. **D.** Fleet views are per company. A is wrong: hidden names still leak boards. B is wrong: versions still leak boards. C is wrong: Crescent may see its own. *PCPAI-F Domain 6, Authority and approval (6.4 Keep every company's devices, readings and commands apart).* Read: [18.13 Proving the sign-in keeps companies apart](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/proving-the-sign-in-keeps-companies-apart/).
+**7. A.** The shared schema has said bytes since 3 May, and the new firmware follows it. The twin is the side that is out of date, and boards with schema 1 still need their old check. (B) guesses the unit from the size of the number. The message names its schema, so nobody has to guess. (C) is right when the shared schema says KB, and the firmware has broken it. (D) mixes the units. An old board with a mad value of 90,000 KB would pass. *PCPAI-F Domain 2, Sensing and acting (2.1 Hold readings with units, ranges, timestamps and staleness, and reject impossible values). Read:* [The architecture](#the-architecture)
 
-8. **B.** Stage one should cover the fleet's variety. A is wrong: one model can miss the bug. C is wrong: the owner's site isn't representative. D is wrong: chance coverage isn't a plan. *PCPAI-F Domain 10, Production firmware (10.3 Watch a fleet and stop a staged rollout on its own).* Read: [24.2 Golden sets](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/golden-sets/).
+**8. A.** The two only work with the same version, so they must change in one pause. The next tray waits until both boards say that they are good. (B) is the usual way, one device first and then a day of watching. Here the line would stand still for that day. (C) has two minutes for an update that takes ten. (D) leaves the pair with different versions from one night to the next. *PCPAI-F Domain 7, Workers over the physical world (7.2 Coordinate several devices on one job, one command at a time per device). Read:* [Step 14, The rails](../step-14-a-small-line-robots-on-one-job/README.md#the-rails)
 
-9. **C.** Health is untrusted input. A is wrong: unknown fields aren't trusted. B is wrong: the model never reads raw health. D is wrong: revoking is too strong for one message. *PCPAI-F Domain 2, Sensing and acting (2.1 Hold readings with units, ranges, timestamps and staleness, and reject impossible values).* Read: [17.7 Untrusted output](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/untrusted-output/).
+**9. B.** All four reports have the same crash time, to the second. The board crashed once, and sends the old report after each start. (A) blames the limit. One crash was counted as four, so any limit would be wrong. (C) is right when one message is stored more than once. Here the board sent the report four times, once after each start. (D) is how four reports of the same line usually look. But then each one would have its own time. *PCPAI-F Domain 10, Production firmware (10.3 Watch a fleet and stop a staged rollout on its own). Read:* [The architecture](#the-architecture)
 
-10. **C.** Alert once, clearly. A is wrong: repeats become noise. B is wrong: a day is too slow. D is wrong: nobody may open it. *PCPAI-F Domain 7, Workers over the physical world (7.1 Turn readings into standing duties and events that wake the worker once).* Read: [38.5 The business record](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ambient-ai-workers/the-business-record/).
+**10. B.** Every 10 minutes makes 144 x 30 x 200 = 864,000 bytes, and two missed messages take 20 minutes. Both limits hold. (A) saves bytes, but two missed messages take 30 minutes. (C) needs the fewest bytes, but a missing board is noticed after 40 minutes. (D) notices a missing board after 10 minutes, but needs 1,728,000 bytes. *PCPAI-F Domain 10, Production firmware (10.3 Watch a fleet and stop a staged rollout on its own). Read:* [Key concepts](#key-concepts)
 
-11. **B.** Halt on evidence from the boards. A is wrong: opinion isn't evidence. C is wrong: build time doesn't show health. D is wrong: size doesn't show health. *PCPAI-F Domain 10, Production firmware (10.3 Watch a fleet and stop a staged rollout on its own).* Read: [24.3 Checks and regression tests in CI](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/checks-and-regression-tests-in-ci/).
+**11. C.** At the airport, somebody can open a cabinet that fails. The first stage uses the weekend, and the closed shops change when staff are there. (A) is safe, and right if no shop had staff. Here it wastes two good days of watching. (B) trusts the halt too much. It stops the next boards, but it opens no cabinet for the customers on Monday at six. (D) is quiet, but a failure there would be found by the first customer. *PCPAI-F Domain 10, Production firmware (10.3 Watch a fleet and stop a staged rollout on its own). Read:* [Why this step matters](#why-this-step-matters)
 
-12. **A.** Long, ordered jobs belong in a Workflow. B is wrong: speed isn't the reason. C is wrong: the twin talks to boards. D is wrong: the gate still applies. *PCPAI-F Domain 7, Workers over the physical world (7.2 Coordinate several devices on one job, one command at a time per device).* Read: [34.1 Two kinds of durability](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/two-kinds-of-durability/).
+**12. B.** The gateway and all eight rooms went silent in the same minute. One common cause is far more likely than eight broken boards, and one person can look for it. (A) is right when rooms go silent one by one, each at its own time. Here it says one thing eight times. (C) takes the last value for the present one. Nobody has seen these rooms for 18 minutes. (D) is right when the gateway still reports, and only the rooms are silent. Here the gateway fell silent in the same minute. *PCPAI-F Domain 10, Production firmware (10.3 Watch a fleet and stop a staged rollout on its own). Read:* [Key concepts](#key-concepts)
 
 </details>
 

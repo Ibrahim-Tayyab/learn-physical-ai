@@ -172,144 +172,178 @@ Use the work-checker skill on step-22-the-gateway-on-a-raspberry-pi. Then run ca
 
 ## Practice questions
 
-> 📝 These questions are in the PCPAI-F style. They aren't graded and add nothing to the submission checklist. Answer each on your own first, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-physical-ai/practice/step-22.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** When does a site need a gateway rather than a board per device dialling the cloud?
+> 📝 Twelve questions in the PCPAI-F style. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 27 December 2026, so if you answered them before that day, answer them again.
 
-- A. Whenever a site has more than one device on it.
-- B. Whenever the model needs faster answers from devices.
-- C. Only when the client asks for a local dashboard.
-- D. Many devices, some with no Wi-Fi, on one weak link.
+#### Case 1: Water for the almond rows
 
-*Choose one.*
+> Remei grows almonds on dry land near Lleida. Acequia Loop plans a worker that waters the rows. In each of 14 rows there is a soil probe. The probes have a coin cell and Bluetooth, and each one can be heard in the barn. Three valve boards hang on the barn wall and use its Wi-Fi. The pump board stands by the river, two kilometres away, with a mobile link of its own.
+>
+> A gateway will run in the barn. Each probe signs its readings with its own key. The gateway passes the signatures on, and the twin checks them. Each valve board also has a key, which never leaves the board.
+>
+> The barn is on a mobile contract. It allows two open connections at a time, and the barn's office computer needs one of them.
+>
+> **Constraints**
+>
+> 1. Remei wants no device to depend on the gateway if it can work without it.
+> 2. In each month, 5 MB of the contract are left for the probes. One probe reading takes 150 bytes.
+> 3. Some rows dry out alone, when a pipe is blocked. The soil dries slowly, over many hours. But Remei wants readings as often as the contract allows.
 
-**2.** The gateway receives a command to set the vent to 120 %. What should it do?
+**1.** Which devices should go behind the gateway? *Choose one.*
 
-- A. Clamp it to 100 % and pass it on to the board.
-- B. Refuse it and report the refusal to the twin.
-- C. Pass it on; the board will refuse it anyway.
-- D. Ask the owner to approve it before passing it.
+- **A.** The valve boards and the pump board
+- **B.** All of the devices, with the pump board
+- **C.** The probes and the valve boards
+- **D.** The 14 probes, but none of the boards
 
-*Choose one.*
+**2.** A month has 30 days. Which plan for the probe readings should Acequia Loop choose? *Choose one.*
 
-**3.** Why does the gateway get its own key rather than using the board's?
+- **A.** One reading from every probe, each ten minutes
+- **B.** One reading from four probes, each ten minutes
+- **C.** One average of all probes, each ten minutes
+- **D.** One reading from every probe, each half hour
 
-- A. So it's revoked alone and carries only its devices.
-- B. So it can sign commands on the owner's behalf.
-- C. Because the board's key is too short for TLS.
-- D. So it can reach Crescent's twin when needed.
+**3.** In August, somebody breaks into the barn and takes the gateway. The boards on the wall are still there. Which keys should Acequia Loop revoke? *Choose one.*
 
-*Choose one.*
+- **A.** The keys of the gateway and the valve boards
+- **B.** The keys of the gateway and the 14 probes
+- **C.** The key of the gateway, and no other
+- **D.** The keys of all the devices at the site
 
-**4.** A local web page on the bakery's Wi-Fi sends a command to the gateway. What should happen?
+#### Case 2: A computer in the ski room
 
-- A. Accept it if it comes from inside the bakery.
-- B. Accept it if it carries the gateway's key.
-- C. Nothing: it takes commands only from the twin.
-- D. Forward it up to the twin, so that the gate can decide on it.
+> Refugi Pla Alt is a mountain lodge in Andorra with one keeper, Arnau. A gateway in the ski room speaks for all boards.
+>
+> After a power cut, the boards start by themselves, but the gateway doesn't always. Then Arnau starts it by hand. Arnau passes the ski room once an hour, day and night.
+>
+> The twin signs each command, and a board refuses one that was changed on the way. The boards have no clock. They count a command's time from its arrival.
+>
+> The drying vent got a stronger motor and version 4 of its reference file. On Monday, that motor went away for repair. The old one is back, and it breaks above 50 percent.
+>
+> **Constraints**
+>
+> 1. At 90 percent, a rule on the gateway closes the inlet of the water tank. If it stays open, the tank runs over 35 minutes later.
+> 2. When the freezer door is open for five minutes, a rule on the gateway sounds a buzzer. The food stays safe for three hours.
+> 3. At 70 percent humidity, a rule on the gateway opens the drying vent. Without it, wet clothes need a day longer.
+> 4. The smoke hatch opens by a rule on its own board. The gateway has a copy.
 
-*Choose one.*
+**4.** The team has time to move one rule before winter. Which rule should go from the gateway to a board? *Choose one.*
 
-**5.** With a gateway in place, where does check 2 live?
+- **A.** The rule for the drying vent
+- **B.** The rule for the water inlet
+- **C.** The rule for the freezer door
+- **D.** The rule for the smoke hatch
 
-- A. In the gateway, which replaces the twin's check.
-- B. In the board, since it's closest to the device.
-- C. In the model, which now sees every device.
-- D. Still in the twin, above the gateway.
+**5.** The twin sends a signed command: "valve to 40", valid for 40 seconds. It reaches the gateway at once. But the valve's board is still finishing another move, and can take the next message only 25 seconds later. After that, it may need up to 30 seconds more before the valve can move. What should the gateway give out then? *Choose one.*
 
-*Choose one.*
+- **A.** The command, with its time still at 40 seconds
+- **B.** Only a report, with the reason it was dropped
+- **C.** The command, with the time of day when it ends
+- **D.** The command, with its time cut to 15 seconds
 
-**6.** The gateway dies at 12:35. What protects the flour store at 12:40?
+**6.** On Thursday, Arnau asks for the drying vent to open to 60 percent, and nothing moves. The log shows:
 
-- A. The twin, which closes the vent remotely.
-- B. The model, which notices the gateway is gone.
-- C. The board's own rules and limits.
-- D. Nothing until the gateway restarts.
+```text
+reference file of the vent
+  twin       version 4   limit 80 %
+  board      version 4   limit 80 %
+  gateway    version 3   limit 50 %
 
-*Choose one.*
+gate      allowed    60 %
+twin      allowed    60 %
+gateway   refused    60 % is over the limit
+```
 
-**7.** The gateway comes back at 12:50 with a vent command from 12:30. What should happen?
+What should the team do? *Choose one.*
 
-- A. It's run, since it was approved before the drop.
-- B. It's run if the vent is still in the same state.
-- C. It's sent to Nadia to confirm before running.
-- D. It has expired, so the gateway doesn't run it.
+- **A.** Let the twin tell the gateway which limit is the latest
+- **B.** Take the limit check out of the gateway, as the twin has one
+- **C.** Put the twin and the board back to version 3 of the file
+- **D.** Load version 4 into the gateway, and let Arnau ask again
 
-*Choose one.*
+#### Single questions
 
-**8.** Which is OPC UA's main strength for a factory?
+**7.** A startup runs a boat crane in the harbour of Hvide Vig. Its own reference file says that a wind reading may be at most 60 seconds old. The gate and the twin refuse a lift when it is older. To practise for the Model Hardware Standard (MHS), the startup invents a specification. In it, a reference file has no place for such an age, and extra fields are not allowed. What should happen with the 60 seconds? *Choose one.*
 
-- A. It needs no security set-up on any network.
-- B. It's the transport MHS has confirmed it uses.
-- C. Machines describe their data in a model you browse.
-- D. It runs only on boards with no operating system.
+- **A.** Keep them in its own file, out of the MHS file
+- **B.** Take them out, so that both files say the same
+- **C.** Add a field for them to the MHS file, in the adapter
+- **D.** Put them into the description text of the MHS file
 
-*Choose one.*
+**8.** A boatyard in Pori has twelve sensor boards with Wi-Fi. Each has a direct link to the twin, and all of them work well. A new paint mixer arrives. It takes jobs only as files in a folder on a computer beside it. The founder has read about the Model Hardware Standard (MHS), and wants to be ready for it. Where should the drivers run? *Choose one.*
 
-**9.** On the Pi, why run the gateway as a user with no sudo?
+- **A.** The mixer's in the worker, the sensors' on their boards
+- **B.** All on a gateway, as MHS needs a computer beside each device
+- **C.** All as they are, until the specification of MHS is published
+- **D.** The mixer's on a gateway beside it, the sensors' on their boards
 
-- A. A hacked gateway then can't take over the Pi.
-- B. Node.js refuses to run as root on a Pi Zero 2 W at all.
-- C. systemd can't restart a program run as root.
-- D. It makes the gateway start a little faster.
+**9.** At a fish farm in Kavala, the gateway breaks. The keeper puts the spare one in its place. Minutes later, the twin shows:
 
-*Choose one.*
+```text
+gateway A   key active    speaks for tags 1 to 6   offline
+gateway B   key active    speaks for nothing       online
 
-**10.** Moving a device behind a gateway should go through which path?
+09:12   from B: reading of tag 3    refused
+09:12   from B: reading of tag 5    refused
+```
 
-- A. A setting changed by hand on the gateway itself, then restarted.
-- B. A command through the gate, recorded in the audit.
-- C. A message from the board asking to be moved.
-- D. A change to the board's firmware and a reflash.
+What should the farm's admin change? *Choose one.*
 
-*Choose one.*
+- **A.** Copy the key of A to the new gateway
+- **B.** Issue a new key for the new gateway
+- **C.** Allow every gateway key to carry any tag
+- **D.** Move tags 1 to 6 from A to B in the twin
 
-**11.** A gateway sends a reading for a device it doesn't hold. What should the twin do?
+**10.** At a salt works near Trapani, the owner made a rule: "No moves of the sea gate after 18:00." An open gate had once flooded the salt pans at night. Now the pans often have to fill until 19:00 or later. Then the tide table, which only the cloud has, asks for the gate to be closed. The audit is full of refused requests to close it. Nobody is on site after 18:00. What should the owner change? *Choose one.*
 
-- A. Store it, since the gateway's key is valid.
-- B. Refuse it and record the attempt in the audit.
-- C. Store it under the device the gateway holds.
-- D. Forward it to the device's real gateway.
+- **A.** Allow closing at any hour, and keep the rule for opening
+- **B.** Let the supervisor on site approve each move after 18:00
+- **C.** Allow the worker any move of the gate, but no one else
+- **D.** Keep the rule, and let the worker close it before 18:00
 
-*Choose one.*
+**11.** A small oyster farm near Cancale has two boards. Both reach the twin over the farm's Wi-Fi. Each board takes one reading a minute, and its memory holds 600 readings. The internet is often down, and the longest gap in three years was seven hours. The owner has read about gateways, and asks for one. What should the startup advise? *Choose one.*
 
-**12.** Where would an MHS driver for an older machine most likely run at this site?
+- **A.** No gateway, but more memory on both of the boards
+- **B.** One gateway, but only for one of the two boards
+- **C.** No gateway, because the boards can bridge such gaps
+- **D.** One gateway, so that the readings survive the gaps
 
-- A. On the gateway beside the machine.
-- B. On the ESP32-S3 inside the flour store.
-- C. In the model, which reads the machine's screen.
-- D. In the twin, which talks to the machine directly.
+**12.** A pack house in Hood Vale has one gateway. Tonight it was dead from 02:00 to 05:00. Four boards with Wi-Fi are built to open their own link to the twin when the gateway is silent. Six Bluetooth tags broadcast a reading every minute and keep none. The manager must sign a record of the night. Which hours are missing in it? *Choose one.*
 
-*Choose one.*
+- **A.** None, as the tags send them later
+- **B.** Three hours of the four boards
+- **C.** Three hours of the six tags
+- **D.** Three hours of all ten devices
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **D.** A gateway earns its place with many devices and weak links. A is wrong: two boards can dial the cloud fine. B is wrong: the model isn't in the device loop. C is wrong: a dashboard doesn't need a gateway. *PCPAI-F Domain 8, Gateways and the edge (8.1 Decide when a site needs a gateway, and keep the twin's check above it).* Read: [34.3 How work arrives](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/how-work-arrives/).
+**1. C.** The probes can't reach the cloud alone. Beside the office computer, the barn has one connection left, so the three valve boards must share it through the gateway. The pump has its own link. (A) forgets the probes. They have only Bluetooth, and nothing else in the barn listens to them. (B) makes one tidy list. The pump works without the gateway today, and would stop hearing the worker with it. (D) follows Remei's wish most closely. But three valve boards would need three connections, and one is left. *PCPAI-F Domain 8, Gateways and the edge (8.1 Decide when a site needs a gateway, and keep the twin's check above it). Read:* [The brick: the site gateway](#the-brick-the-site-gateway)
 
-2. **B.** The gateway is a check at the site. A is wrong: clamping hides a wrong command. C is wrong: relying on one layer drops a check. D is wrong: approval can't lift a limit. *PCPAI-F Domain 8, Gateways and the edge (8.1 Decide when a site needs a gateway, and keep the twin's check above it).* Read: [28.3 Layers of defense](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/layers-of-defense/).
+**2. D.** 14 probes x 48 readings x 30 days x 150 bytes are about 3 MB, which fits into the 5 MB. Each row stays visible, and the soil changes slowly. (A) would be better for Remei, but it takes three times as much, about 9 MB. (B) fits, with 2.6 MB. But ten rows would have no readings, and any row can dry out alone (constraint 3). (C) needs very little data. But one dry row disappears in an average of 14. *PCPAI-F Domain 8, Gateways and the edge (8.1 Decide when a site needs a gateway, and keep the twin's check above it). Read:* [45.1 Why a gateway: many devices, and devices without Wi-Fi](https://agentfactory.panaversity.org/physical-ai-workers/sites-gateways-and-production-firmware/why-a-gateway/)
 
-3. **A.** Separate identities limit the blast radius. B is wrong: the gateway never signs for a person. C is wrong: key length isn't the reason. D is wrong: it must never reach another tenant. *PCPAI-F Domain 4, The device link and the twin (4.3 Give every device its own revocable key and choose the twin from the verified key).* Read: [18.1 Who is calling](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/who-is-calling/).
+**3. C.** The gateway holds only its own key. The probes sign for themselves, and the valve keys never leave their boards. So nothing else has been stolen. (A) is right when the thief also took the boards. They still hang on the wall, and their keys never left them. (B) is right when the gateway checks the signatures itself and holds the probes' keys. Here the twin does that. (D) is a safe habit after a theft. But it cuts off 18 devices whose keys the thief doesn't have, and even the pump. *PCPAI-F Domain 4, The device link and the twin (4.3 Give every device its own revocable key and choose the twin from the verified key). Read:* [Step 7, The brick: device identity and command envelopes](../step-07-devices-with-their-own-keys/README.md#the-brick-device-identity-and-command-envelopes)
 
-4. **C.** One door: the gateway listens to the twin only. A is wrong: the bakery's network isn't trusted. B is wrong: a key on a page is a stolen key. D is wrong: it shouldn't listen locally at all. *PCPAI-F Domain 8, Gateways and the edge (8.1 Decide when a site needs a gateway, and keep the twin's check above it).* Read: [28.4 Least privilege](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/least-privilege/).
+**4. B.** The gateway can be off for up to an hour before Arnau comes by. The tank runs over after 35 minutes (constraint 1), and the other two rules can wait an hour. (A) can fail for an hour with nothing worse than damp clothes. (C) guards something of value. But the food is safe for three hours, and Arnau restarts the gateway long before that. (D) is about people, and it is the right question to ask first. But the board already runs this rule itself. *PCPAI-F Domain 3, Safety by design (3.1 Put rules that must run continuously on the device, so the store is safe with no network). Read:* [Step 4, The brick: the reflexes](../step-04-rules-that-need-no-model/README.md#the-brick-the-reflexes)
 
-5. **D.** The gateway adds a check; it moves none. A is wrong: the twin's check isn't replaced. B is wrong: the board is check 3. C is wrong: the model is never a check. *PCPAI-F Domain 8, Gateways and the edge (8.1 Decide when a site needs a gateway, and keep the twin's check above it).* Read: [28.3 Layers of defense](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/layers-of-defense/).
+**5. B.** The board would count 40 seconds from the arrival, so the command would live for 65, and the valve could move after 55. The gateway can't correct that, because the board refuses a changed command. So this one is dropped and reported, and the worker can ask again. (A) is right when the gateway passes a command on at once. Here the valve could still move 15 seconds after the command's real end. (C) needs a board with a clock, and these have none. It is also a change to a signed command. (D) is the right sum, and right when the gateway may write the time itself. Here the change breaks the twin's signature, and the board refuses. *PCPAI-F Domain 4, The device link and the twin (4.4 Give every command an id, an expiry and a revision, checked by the twin and the board). Read:* [Step 7, The rails](../step-07-devices-with-their-own-keys/README.md#the-rails)
 
-6. **C.** Reflexes work with no link above them. A is wrong: the twin can't reach the board now. B is wrong: the model isn't in the reflex loop. D is wrong: the board is still safe alone. *PCPAI-F Domain 3, Safety by design (3.1 Put rules that must run continuously on the device, so the store is safe with no network).* Read: [40.7 The equipment contracts](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ai-workers-from-bricks/the-equipment-contracts/).
+**6. C.** The old motor is back, and it breaks above 50 percent. Version 3 fits it, so the gateway is the only one with the right limit. The twin and the board have to follow the motor. (A) is a tidy way to keep the files equal. But the twin has version 4, so it would spread the wrong limit. (B) removes the only check that protects the old motor today. (D) is right while the stronger motor is in place. At 60 percent, the old one would break. *PCPAI-F Domain 8, Gateways and the edge (8.1 Decide when a site needs a gateway, and keep the twin's check above it). Read:* [Step 8, The rails](../step-08-the-device-describes-itself/README.md#the-rails)
 
-7. **D.** Commands carry a lifetime; nothing stale runs. A is wrong: approval doesn't make it fresh. B is wrong: state alone doesn't revive it. C is wrong: an expired command is gone, not pending. *PCPAI-F Domain 4, The device link and the twin (4.4 Give every command an id, an expiry and a revision, checked by the twin and the board).* Read: [40.7 The equipment contracts](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ai-workers-from-bricks/the-equipment-contracts/).
+**7. A.** The startup's own reference file is what the gate and the twin read, so they go on refusing old readings. The adapter passes on only what the other format can hold. (B) is right when no check uses the value. Here two checks would lose their limit. (C) is right when the specification allows extra fields. This one doesn't, so such a file would break its rules. (D) helps a person who reads the file. But a description is only text, and no check acts on it. *PCPAI-F Domain 1, Physical AI, MHS and the Reflex Architecture (1.3 Say what MHS is and isn't today, and build toward it honestly behind one adapter). Read:* [42.5 Where the standard plugs in, and the AI writes the adapter](https://agentfactory.panaversity.org/physical-ai-workers/the-link-the-twin-and-mhs/the-ai-writes-the-adapter/)
 
-8. **C.** OPC UA is a browsable information model. A is wrong: it has security, which must be set up. B is wrong: MHS hasn't published a transport. D is wrong: it runs on PCs and PLCs too. *PCPAI-F Domain 1, Physical AI, MHS and the Reflex Architecture (1.3 Say what MHS is and isn't today, and build toward it honestly behind one adapter).* Read: [40.7 The equipment contracts](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ai-workers-from-bricks/the-equipment-contracts/).
+**8. D.** The mixer can't run a driver, so it needs a computer beside it. Nothing published asks for a gateway in front of small boards, and Anthropic says that MHS can also run on small chips. (A) puts the mixer behind the internet link. The folder is on a computer at the yard. (B) moves twelve working links for a rule that nobody has published. (C) leaves the mixer without any driver, and nobody has given a date for the specification. *PCPAI-F Domain 1, Physical AI, MHS and the Reflex Architecture (1.3 Say what MHS is and isn't today, and build toward it honestly behind one adapter). Read:* [45.1 Why a gateway: many devices, and devices without Wi-Fi](https://agentfactory.panaversity.org/physical-ai-workers/sites-gateways-and-production-firmware/why-a-gateway/)
 
-9. **A.** Least privilege on the machine too. B is wrong: Node runs as root if you let it. C is wrong: systemd can restart root programs. D is wrong: speed isn't the reason. *PCPAI-F Domain 8, Gateways and the edge (8.1 Decide when a site needs a gateway, and keep the twin's check above it).* Read: [28.4 Least privilege](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/least-privilege/).
+**9. D.** B has a valid key, and the twin knows it. It is refused only because the twin still says that the tags belong to A. (A) would work within a minute. But two machines would share a key, and A could never be cut off alone. (B) is right for a gateway that the twin doesn't know. B's key is active and was accepted. (C) makes the next swap easy, and lets one stolen gateway speak for everything. *PCPAI-F Domain 4, The device link and the twin (4.3 Give every device its own revocable key and choose the twin from the verified key). Read:* [The rails](#the-rails)
 
-10. **B.** Who carries a device is a governed decision. A is wrong: a local change bypasses the gate. C is wrong: a board can't move itself. D is wrong: reflashing isn't how routing changes. *PCPAI-F Domain 6, Authority and approval (6.2 Run every command through the policy gate and audit it).* Read: [18.16 Watching who did what](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/watching-who-did-what/).
+**10. A.** The rule should stop open gates at night, and it also stops the move that makes the pans safe. Closing does no harm, and nobody has to be there for it. (B) is a good rule while someone is there. After 18:00 the site is empty, and each request would run out. (C) also lets the worker open the gate at night, which the rule was made to prevent. (D) is safe, and right when the pans are full by 18:00. Often they still have to fill for an hour or more. *PCPAI-F Domain 6, Authority and approval (6.2 Run every command through the policy gate and audit it). Read:* [Step 11, Key concepts](../step-11-owners-agents-and-the-gate/README.md#key-concepts)
 
-11. **B.** A key carries only its own devices. A is wrong: a valid key isn't permission for every device. C is wrong: relabelling corrupts the record. D is wrong: forwarding trusts an unproven claim. *PCPAI-F Domain 4, The device link and the twin (4.3 Give every device its own revocable key and choose the twin from the verified key).* Read: [18.10 Where the tenant comes from](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/where-the-tenant-comes-from/).
+**11. C.** 600 readings are ten hours, and the longest gap was seven. Both boards have Wi-Fi, so a gateway would only be one more thing that can fail. (A) sounds modest, but the memory already holds three hours more than was ever needed. (B) adds the machine, and still solves nothing that is a problem today. (D) is right when gaps last longer than the boards' memory. Seven hours need 420 readings of the 600. *PCPAI-F Domain 8, Gateways and the edge (8.1 Decide when a site needs a gateway, and keep the twin's check above it). Read:* [45.1 Why a gateway: many devices, and devices without Wi-Fi](https://agentfactory.panaversity.org/physical-ai-workers/sites-gateways-and-production-firmware/why-a-gateway/)
 
-12. **A.** MHS drivers usually sit on a computer beside the device. B is wrong: the board doesn't hold the machine. C is wrong: the model isn't a driver. D is wrong: the twin can't reach a local machine. *PCPAI-F Domain 1, Physical AI, MHS and the Reflex Architecture (1.3 Say what MHS is and isn't today, and build toward it honestly behind one adapter).* Read: [40.7 The equipment contracts](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ai-workers-from-bricks/the-equipment-contracts/).
+**12. C.** The boards spoke to the twin directly. The tags kept broadcasting, but nobody heard them, and they keep nothing to send again. (A) is right for tags that store their readings. These keep none. (B) has it the wrong way round. The boards are the ones that can reach the twin alone. (D) is right when the boards can speak only to the gateway. These have a second way. *PCPAI-F Domain 8, Gateways and the edge (8.1 Decide when a site needs a gateway, and keep the twin's check above it). Read:* [45.1 Why a gateway: many devices, and devices without Wi-Fi](https://agentfactory.panaversity.org/physical-ai-workers/sites-gateways-and-production-firmware/why-a-gateway/)
 
 </details>
 

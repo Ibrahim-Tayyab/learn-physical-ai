@@ -95,122 +95,164 @@ Use the practice-questions skill to give me a 20-question pace drill from steps 
 
 ## Practice questions
 
-> 📝 These questions are in the PCPAI-F style. They aren't graded and add nothing to the submission checklist. Answer each on your own first, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-physical-ai/practice/step-31.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** Why plant faults on a `drill/` branch rather than in your step folder?
+> 📝 Ten questions in the PCPAI-F style, from all ten domains, one from each. The first five are on a shared case: read the case, and look for the fact or the constraint that decides each question. The other five stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 27 December 2026, so if you answered them before that day, answer them again.
 
-- A. Because Git refuses changes to a tagged step.
-- B. So the work-checker skips the drill's tests.
-- C. Because Claude can only write to new branches.
-- D. So a planted fault can never reach your real work.
+#### Case 1: Eight roofs on an island
 
-*Choose one.*
+> Sipka Nursery grows young trees in eight greenhouses on a small island. Each house has a board with a temperature sensor, a roof vent and room for 120 readings. The boards reach the twin through a gateway. The only wind meter is wired to the gateway, on its mast.
+>
+> The link to the mainland fails on most days, often for hours. In March, the gateway itself stood still for five hours. The twin confirms each reading that it has stored. On each new link, it first names the last one that it holds. The nursery pays for every reading sent over the link.
+>
+> An AI Worker may do two things. It may ask for a vent to open for a set time, which the board counts itself. It may change the temperature at which a board opens its vent, and the board uses the new value from midnight on.
+>
+> **Constraints**
+>
+> 1. A strong wind breaks an open vent within minutes. In a closed house, heat harms the trees after three hours. Staff can reach any house within one hour.
+> 2. The buyer's record must show every house at least once every five minutes, also during an outage.
 
-**2.** After a drill, what should your diagnosis name besides the fault?
+**1.** A board has just started and knows nothing yet about the weather. In which position should it hold its vent? *Choose one.*
 
-- A. Which check should have caught it.
-- B. The exact time Claude took to plant it.
-- C. How many lines of code it changed.
-- D. Which model you'd use to find it.
+- **A.** Fully closed
+- **B.** As it last was
+- **C.** Fully open
+- **D.** Half open
 
-*Choose one.*
+**2.** The vents must react to strong wind. Where should this rule run? *Choose one.*
 
-**3.** A planted fault makes the stop latch reset on reboot. Which objective does it break?
+- **A.** On the gateway, and a board that no longer hears it stays as it is
+- **B.** On each board, which compares its own reading with the wind limit
+- **C.** On the gateway, and a board that no longer hears it takes its safe state
+- **D.** In the twin, which gets the wind value and sends every board a command
 
-- A. 3.2, the stop latched in firmware and flash.
-- B. 4.4, commands with an id, expiry and revision.
-- C. 6.3, approvals bound to a revision.
-- D. 10.1, signed updates with rollback.
+**3.** The boards should lose no reading if the gateway stands still again as it did in March. How often should a board take a reading, if the nursery wants as many as possible? *Choose one.*
 
-*Choose one.*
+- **A.** Every minute
+- **B.** Every five minutes
+- **C.** Every three minutes
+- **D.** Every two minutes
 
-**4.** A drill's tests all pass, yet a fault was planted. What does that tell you?
+**4.** It is noon, and the link is up. House 5 is at 29 °C, its vent is closed, and the air outside is at 20 °C. The young trees there should have it cooler until five. What should the worker do? *Choose one.*
 
-- A. The fault was planted in the wrong file.
-- B. A test is missing for that objective.
-- C. Claude forgot to plant the fault at all.
-- D. The objective isn't tested on the exam.
+- **A.** Send the gateway a rule that opens the vent until five
+- **B.** Ask for the vent to open for the next five hours
+- **C.** Ask for the vent to open now, and to close at five
+- **D.** Lower the temperature at which the board opens the vent
 
-*Choose one.*
+**5.** The gateway sends its readings in the order of their ids. The link breaks while it is sending. When the link returns, the two sides look like this:
 
-**5.** What's the pace on PCPAI-F?
+```text
+gateway   sent                    1 to 300
+gateway   confirmations received  1 to 200
+gateway   new since then          301 to 340
+twin      stored in its table     1 to 260
+```
 
-- A. About 1 minute a question, with time to review.
-- B. About 2 minutes 30 seconds a question.
-- C. About 3 minutes a question with exhibits.
-- D. About 1 minute 43 seconds a question.
+Which readings should the gateway send now? *Choose one.*
 
-*Choose one.*
+- **A.** 301 to 340
+- **B.** 1 to 340
+- **C.** 201 to 340
+- **D.** 261 to 340
 
-**6.** Why rebuild one objective without looking at your old code?
+#### Single questions
 
-- A. Your old code was probably wrong anyway.
-- B. Because the rubric requires all-new code for every part of step 31.
-- C. It tests your understanding, not your memory.
-- D. Claude can't read code from earlier steps.
+**6.** A startup in Kunming builds workers for flower wholesalers. It wants to tell clients that its system is ready for the Model Hardware Standard. A script lists which part of the code uses which:
 
-*Choose one.*
+```text
+part                  uses
+equipment contract    MHS adapter
+twin                  equipment contract
+device tools          equipment contract
+gate                  MHS adapter (to read device limits)
+```
 
-**7.** Which drill best revises objective 8.2?
+What should the startup change before it says so? *Choose one.*
 
-- A. A broker where any device may read `#`.
-- B. A twin that forgets to raise the revision.
-- C. A board whose watchdog never fires.
-- D. An approval not bound to the device.
+- **A.** Change no code, and mark in the notes which fields are guesses
+- **B.** Let the gate read the limits through the equipment contract
+- **C.** Take the adapter out until the specification is published
+- **D.** Let the twin and the tools use the adapter directly as well
 
-*Choose one.*
+**7.** An ice cream shop in Bari has a display freezer whose own controller accepts set points from -22 to -14 °C. The ice cream gets too soft above -16. A startup puts its board between the twin and this controller, and every set point passes through the board. What should the reference file say about the set point? *Choose one.*
 
-**8.** You diagnose a fault correctly but your fix breaks another test. What next?
+- **A.** -22 to -16 °C, enforced by the controller
+- **B.** -22 to -14 °C, enforced by the controller
+- **C.** -22 to -14 °C, with a note to stay under -16
+- **D.** -22 to -16 °C, enforced by the board
 
-- A. Delete the branch; the diagnosis was the point.
-- B. Find why, then fix both before deleting the branch.
-- C. Skip the other test for the drill only.
-- D. Ask Claude to fix it and move on.
+**8.** A flower wholesaler in Lagos lets Tomi close the loading door through an AI agent. The owner agrees that Tomi should do this every day at 17:30. Today it was refused. Lagos is one hour ahead of UTC.
 
-*Choose one.*
+```text
+Tomi's role        may request: fan, light, loading door
+agent "Planner"    may request: fan, light
+owner's policy     loading door: 07:00 to 17:00 UTC
+door's own limit   doesn't close on an object
+```
 
-**9.** Which plan order is best after the diagnostic?
+What should the owner change? *Choose one.*
 
-- A. Alphabetical by domain, to cover everything.
-- B. Confident and wrong first, then weak and unsure.
-- C. The largest domains first, whatever your diagnostic score was.
-- D. The domains you enjoy, to keep motivated.
+- **A.** The hours in the policy
+- **B.** What Planner may request
+- **C.** What Tomi's role may request
+- **D.** The door's own limit
 
-*Choose one.*
+**9.** A maker of ginger beer in Cork moves its filling valve from the simulator to a low-voltage bench. The valve and a small pump share one set of batteries. Some bottles get too much. The team measures how long the valve takes to close:
 
-**10.** When may you open a drill's answer file?
+```text
+              simulator   bench     voltage on the bench
+pump off      0.2 s       0.2 s     6.0 V
+pump on       0.2 s       0.9 s      4.3 V
+```
 
-- A. As soon as the tests start failing.
-- B. When you've spent ten minutes looking.
-- C. After your diagnosis is written.
-- D. Before you start, to check the objective.
+What should the team do, besides writing the gap down? *Choose one.*
 
-*Choose one.*
+- **A.** Give the valve its own batteries, and test again
+- **B.** Set the simulator to 0.9 s, and run the tests again
+- **C.** Close the valve 0.7 s earlier when the pump is on
+- **D.** Choose a faster valve, and run the bench test again
+
+**10.** A chain of 40 chocolate shops sends its boards a new version. The old one misses some open doors, and chocolate melts. Building another version takes three weeks. The first board has run the new one for three days. Every board restarts itself at 03:00 each night. The written rule for the next stage: no crash, no rollback, and free memory never under 60 KB. The numbers were the same on all three days:
+
+```text
+hours since restart    0     6     12    18    23
+free memory, KB        120   114   108   102   97
+older version, KB      120   120   120   120   120
+crashes 0, rollbacks 0, missed health messages 0
+```
+
+What should the team do now? *Choose one.*
+
+- **A.** Stay with one board until the memory has reached 60 KB
+- **B.** End the rollout, and send a version without the memory fault
+- **C.** Raise the memory limit to 100 KB, and start the next stage
+- **D.** Start the next stage, and plan a repair for the memory
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **D.** Throwaway branches keep real work clean. A is wrong: Git allows changes after a tag. B is wrong: the checker should still run. C is wrong: Claude can write anywhere you allow. *PCPAI-F Domain 9, Proof (9.3 Red-team your own devices).* Read: [How the Panaversity team works](https://agentfactory.panaversity.org/claude-and-chatgpt-2/new-way-of-working/how-the-panaversity-team-works/).
+**1. A.** Wind breaks an open vent within minutes, and heat needs three hours to do harm. Staff are there within one hour (constraint 1). (B) may be open, and the wind may have risen since then. (C) is the safe state where heat is the faster danger. Here the wind is much faster. (D) looks like a middle way, but a strong wind also breaks a vent that is partly open. *PCPAI-F Domain 2, Sensing and acting (2.2 Give every actuator limits, a rate limit and a safe state). Read:* [Step 3, Key concepts](../step-03-actuators-with-limits/README.md#key-concepts)
 
-2. **A.** Every fault is a missing or broken check. B is wrong: time isn't evidence. C is wrong: size doesn't explain the fault. D is wrong: the drill is done without AI. *PCPAI-F Domain 9, Proof (9.3 Red-team your own devices).* Read: [24.7 Naming the failure](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/naming-the-failure/).
+**2. C.** The gateway has the only wind meter, and it works while the mainland is out of reach. It can also stand still, so each board needs an answer to its silence. (A) works until the gateway stands still, as it did in March. Then a vent could stay open in a storm. (B) is the best place for a rule when the board can measure the danger. These boards measure temperature only. (D) sees all houses at once, but the link fails on most days, often for hours. *PCPAI-F Domain 3, Safety by design (3.1 Put rules that must run continuously on the device, so the store is safe with no network). Read:* [Step 24, Key concepts](../step-24-when-the-connection-is-weak/README.md#key-concepts)
 
-3. **A.** Map faults to objectives precisely. B is wrong: expiry isn't the latch. C is wrong: approval isn't the latch. D is wrong: updates aren't the latch. *PCPAI-F Domain 3, Safety by design (3.2 Latch the stop in firmware and flash, and resume only on site or with a signed human command).* Read: [When the worker goes wrong: stop first](https://agentfactory.panaversity.org/managing-ai-workers/when-the-worker-goes-wrong/stop-first/).
+**3. C.** Five hours are 300 minutes, and 120 readings at three minutes each cover 360. At two minutes, they cover only 240. (A) fills the store after two hours, and three hours of readings would be lost. (B) is safe for ten hours and just keeps the buyer's rule. But it takes fewer readings than the store allows. (D) fills the store after four hours, so the first hour of readings would be pushed out. *PCPAI-F Domain 4, The device link and the twin (4.5 Buffer readings offline with ids and store each once). Read:* [Step 9, Key concepts](../step-09-the-equipment-brick/README.md#key-concepts)
 
-4. **B.** Passing tests with a fault means a gap in the tests. A is wrong: the file may be right. C is wrong: check the answer file first. D is wrong: every objective is examinable. *PCPAI-F Domain 9, Proof (9.2 Evaluate plain-language requests against expected tool calls and refusals, with pass^k).* Read: [24.3 Checks and regression tests in CI](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/checks-and-regression-tests-in-ci/).
+**4. B.** The trees need the cooler air now, and a new temperature would count only from midnight on. The board counts the five hours itself, so the vent closes even if the link fails. (A) is right for a rule that needs the wind meter and is set by the nursery. The worker may ask for an opening or change a temperature, but not write rules for the gateway. (C) needs a second command at five. The link fails on most days, and then the vent would stay open. (D) is usually better than moving a vent by command, because the board then acts by itself. Here the change comes at midnight, long after five. *PCPAI-F Domain 7, Workers over the physical world (7.3 Let the worker set local rules rather than steer, and recover from outages). Read:* [Step 15, Key concepts](../step-15-edge-intelligence-and-failure/README.md#key-concepts)
 
-5. **D.** 120 minutes for 70 questions. A is wrong: that's too fast. B is wrong: that's too slow. C is wrong: that's far too slow. *PCPAI-F Domain 9, Proof (9.2 Evaluate plain-language requests against expected tool calls and refusals, with pass^k).* Read: [How the Panaversity team works](https://agentfactory.panaversity.org/claude-and-chatgpt-2/new-way-of-working/how-the-panaversity-team-works/).
+**5. D.** On the new link, the twin names 260 as the last reading that it holds. So 201 to 260 did arrive, and only their confirmations were lost. (A) takes "sent" for "stored". Readings 261 to 300 never arrived. (B) would leave no gap, but the twin already holds the first 260, and the nursery would pay for them again. (C) is right when the gateway knows only the confirmations. Here the twin names its last reading, and the nursery would pay for 60 readings a second time. *PCPAI-F Domain 8, Gateways and the edge (8.4 Store and forward through a weak connection, and reconcile on reconnect). Read:* [Step 24, The brick: store-and-forward and site rules](../step-24-when-the-connection-is-weak/README.md#the-brick-store-and-forward-and-site-rules)
 
-6. **C.** Rebuilding from understanding shows what you know. A is wrong: it may be fine; that's not why. B is wrong: there's no such rule. D is wrong: Claude can read it. *PCPAI-F Domain 9, Proof (9.4 Give a client evidence and a price per outcome).* Read: [How the Panaversity team works](https://agentfactory.panaversity.org/claude-and-chatgpt-2/new-way-of-working/how-the-panaversity-team-works/).
+**6. B.** When the specification comes, only the adapter should change. The gate uses it directly, so the gate might have to change too. (A) is worth doing in any case. It leaves the gate tied to a shape that may change. (C) is honest about what is published. But a separate adapter claims nothing, and it is what keeps the later change small. (D) gives every part the same shape, but then every part has to change with the standard. *PCPAI-F Domain 1, Physical AI, MHS and the Reflex Architecture (1.3 Say what MHS is and isn't today, and build toward it honestly behind one adapter). Read:* [Step 18, The architecture](../step-18-ready-for-mhs/README.md#the-architecture)
 
-7. **A.** 8.2 is MQTT topic rules. B is wrong: that's 4.4. C is wrong: that's 3.3. D is wrong: that's 6.3. *PCPAI-F Domain 8, Gateways and the edge (8.2 Secure MQTT with TLS, a password per device and topic rules).* Read: [28.4 Least privilege](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/least-privilege/).
+**7. D.** The file has to give the range that is safe for this shop, and name who really keeps it. The controller would accept -15, so the board has to refuse it. (A) has the right range, but the controller doesn't keep it. A reader would trust a check that doesn't exist. (B) is true of the machine. It would let a request for -15 through, and the ice cream would suffer. (C) leaves the limit to whoever reads the note. Nothing would refuse -15. *PCPAI-F Domain 5, Devices as tools (5.1 Write a driver with read and write and a reference file of measures, adjustables and limits). Read:* [Step 8, The brick: the driver and the reference file](../step-08-the-device-describes-itself/README.md#the-brick-the-driver-and-the-reference-file)
 
-8. **B.** Finish the fix properly; it's part of the skill. A is wrong: the fix is part of the drill. C is wrong: skipping hides a real problem. D is wrong: the drill is AI-closed. *PCPAI-F Domain 3, Safety by design (3.5 Recover from faults without running stale commands).* Read: [24.9 Recovering by cause](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/recovering-by-cause/).
+**8. B.** A request needs the person's role and the agent's grant, and Planner has none for the door. At 17:30 in Lagos it is 16:30 UTC, so the policy already allows it. (A) is right for a request after 17:00 UTC. That is 18:00 in Lagos. (C) is right when the person lacks the right. Tomi's role includes the loading door. (D) is what the door itself refuses, such as closing on an object. It says nothing about who may ask, and it must not be loosened for a request. *PCPAI-F Domain 6, Authority and approval (6.1 Grant owners, roles and agent clients only the device actions they need). Read:* [Step 11, Key concepts](../step-11-owners-agents-and-the-gate/README.md#key-concepts)
 
-9. **B.** Revise where the risk is highest. A is wrong: alphabetical ignores evidence. C is wrong: weight matters, but evidence comes first. D is wrong: enjoyment isn't evidence. *PCPAI-F Domain 9, Proof (9.4 Give a client evidence and a price per outcome).* Read: [24.7 Naming the failure](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/naming-the-failure/).
+**9. A.** The valve is as fast as in the simulator until the pump pulls the voltage down. So the cause is the shared batteries, and that can be repaired. (B) is right when a real part is simply slower than its model. This valve needs 0.2 s as long as it gets 6 V. (C) hides the cause. The delay would change again with the next load on the batteries. (D) changes a part that works. A new valve would share the same batteries with the pump. *PCPAI-F Domain 9, Proof (9.1 Move from simulation to the bench and log the gaps). Read:* [Step 19, Key concepts](../step-19-from-simulator-to-the-bench/README.md#key-concepts)
 
-10. **C.** Write first; then check. A is wrong: failing tests are your clue, not the answer. B is wrong: a time limit isn't the rule. D is wrong: that spoils the drill. *PCPAI-F Domain 9, Proof (9.3 Red-team your own devices).* Read: [How the Panaversity team works](https://agentfactory.panaversity.org/claude-and-chatgpt-2/new-way-of-working/how-the-panaversity-team-works/).
+**10. D.** The new version loses about 1 KB an hour. That is a leak, and often a reason to stop. Here every restart gives the memory back, so it stays above 95 KB and the written rule is met. The other shops stop losing chocolate now, and the leak still gets its repair. (A) waits for something that can't happen, because the count begins again every night. (B) is right when boards run for months without a restart. Then the memory would reach the limit after 60 hours. Here it only leaves the old fault in 39 shops for three weeks. (C) sounds careful, but the boards reach 97 KB each night. The rollout would stop although nothing is in danger. *PCPAI-F Domain 10, Production firmware (10.3 Watch a fleet and stop a staged rollout on its own). Read:* [Step 28, Key concepts](../step-28-a-fleet-you-can-watch/README.md#key-concepts)
 
 </details>
 

@@ -156,144 +156,207 @@ Use the work-checker skill on step-07-devices-with-their-own-keys. Then run carg
 
 ## Practice questions
 
-> 📝 These questions are in the PCPAI-F style. They aren't graded and add nothing to the submission checklist. Answer each on your own first, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-physical-ai/practice/step-07.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** Sunrise's boards all share one key. A board is stolen from the Gulberg store. What is the problem?
+> 📝 Twelve questions in the PCPAI-F style. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 27 December 2026, so if you answered them before that day, answer them again.
 
-- A. The thief can read the key from flash only while the board is powered on.
-- B. The stolen board will keep reporting from the store's site until someone finds it again.
-- C. Revoking its key cuts off every board, so the thief keeps access or all lose it.
-- D. Nothing, as long as the key is stored only as a hash in the cloud.
+#### Case 1: Medicine after closing time
 
-*Choose one.*
+> Sakala Apteek in Viljandi has a cupboard in its outer wall, with 12 small hatches. No switch shows whether a hatch is open. At night, a customer comes to the cupboard and calls the pharmacist, who is at home. The pharmacist says yes on a screen, and the twin sends a command to open one hatch.
+>
+> The cupboard's board can't keep a link open. It asks the twin for commands every 12 seconds, and a message takes up to ten seconds on its way. The board counts time from its own start.
+>
+> **Constraints**
+>
+> 1. A hatch must not open more than 45 seconds after the pharmacist's yes, because the customer may have left.
+> 2. Each command has a lifetime. The twin counts it from the pharmacist's yes, and doesn't send the command after that. The board counts the full lifetime again from the command's arrival. In a sister shop with the same board, a lifetime is 20 seconds.
+> 3. The board runs an ID only once. It marks an ID as run just before it sends power to the latch. It refuses a command that was decided on an older revision than the newest one it knows. It reports each result with its reason.
 
-**2.** A board's first envelope says `site: crescent-karachi`. Its key belongs to Sunrise's Gulberg store. Which twin does it reach?
+**1.** What is the longest lifetime that keeps the pharmacy's rule? *Choose one.*
 
-- A. Crescent's, because the board knows where it has been installed.
-- B. Neither, until a person approves the new site in the chat.
-- C. Both, so each company can see the reading and decide.
-- D. Gulberg's: the key's record chooses the twin, and the claim is ignored.
+- **A.** 10 seconds
+- **B.** 15 seconds
+- **C.** 45 seconds
+- **D.** 30 seconds
 
-*Choose one.*
+**2.** This is the queue of the board in the sister shop. The board's own counter is in seconds since its start.
 
-**3.** Why does the board check a command's expiry on its monotonic clock instead of the time of day?
+```text
+newest revision known: 52       last ID run: 79
 
-- A. The monotonic clock is more accurate to the millisecond than the time of day.
-- B. Reading the time of day wakes the radio and uses more of the battery.
-- C. The cloud sends every time as a monotonic count, not as a time of day.
-- D. The time of day can jump after a reboot or sync, and could revive a dead command.
+ID    revision    arrived    its turn comes
+79    52          4,009      4,014
+81    52          4,010      4,017
+82    51          4,011      4,020
+83    52          4,012      4,023
 
-*Choose one.*
+4,016: time service sets the time of day one hour ahead
+```
 
-**4.** Nadia sends a vent command at 14:03, during the Wi-Fi drop. What should happen at 14:10 when the board reconnects?
+Which commands should the board run? *Choose one.*
 
-- A. Nothing runs: the command expired, and the twin reports it never reached the board.
-- B. The twin sends it then, because it was approved by the owner, who presumably still wants it.
-- C. The board receives it and asks Nadia to confirm it again before it runs.
-- D. The twin sends it with a fresh expiry, so it can still run if it is safe.
+- **A.** 81 and 83
+- **B.** 81, 82 and 83
+- **C.** None at all
+- **D.** Only ID 81
 
-*Choose one.*
+**3.** The network is bad tonight. The twin's log for hatch 7 shows:
 
-**5.** What should the cloud store for each device key?
+```text
+22:10:00   pharmacist says yes      ID 90
+22:10:02   sent to the board        ID 90
+22:10:14   sent once more           ID 90
+22:10:22   answer from the board    ID 90, refused:
+                                    this ID has run
+```
 
-- A. The key itself, encrypted, so it can be shown to the owner again.
-- B. Only the key's first four characters, to save space.
-- C. A hash of the key, with the device's company, site and status.
-- D. Nothing; the board's key is checked by the board alone.
+The pharmacist sees "refused" and asks what has happened. What should the worker say? *Choose one.*
 
-*Choose one.*
+- **A.** "The hatch has opened, once. Only the second copy was refused."
+- **B.** "The hatch is still shut. You can say yes again for a new ID."
+- **C.** "The hatch has opened twice. Please check that it is empty."
+- **D.** "It isn't known yet. Please ask the customer to look at the hatch."
 
-**6.** You revoke the stolen board's key. When should its access end?
+#### Case 2: Boards on loan
 
-- A. At midnight, when the twin reloads its list of devices from Neon.
-- B. When the board's certificate bundle is next updated over the air.
-- C. On its next message, because the twin checks the key each time.
-- D. When the board next reboots and tries to open a new connection.
+> Phewa Dental Supply in Pokhara lends fridges for dental materials to practices. Each fridge has a board on a network cable. The board proves who it is with a key, and the cloud's list says which practice the key belongs to.
+>
+> The technician, Binod, once prepared three boards for the Lakeside practice. To save time, Binod copied the memory of the first board onto the other two, so all three have the same key. Last week, on the owner's written order, Binod moved the board with key 0418 from the Baidam practice to Damside.
+>
+> **Constraints**
+>
+> 1. Every board keeps its fridge within the limits by itself, and sounds its own alarm. It saves the readings of five days while it has no link.
+> 2. Binod writes a new key over USB, at the fridge or at the bench. The next visit to Lakeside can be tomorrow morning. The road to the Damside practice is closed until next week.
+> 3. Only the owner changes the cloud's list: they issue a key, move it to another practice or revoke it. When a broken board comes to the bench, they revoke its key the same day. The key is the only secret on a board, and the memory is not encrypted.
 
-*Choose one.*
+**4.** On Monday evening, one of the three boards at Lakeside is stolen. What should the owner do? *Choose one.*
 
-**7.** Where does the Wokwi project get a device key?
+- **A.** Revoke the shared key tonight, and give the other two new keys tomorrow
+- **B.** Keep the shared key, and let the twin drop readings that look impossible
+- **C.** Revoke the key of the stolen board tonight, and keep the other two linked
+- **D.** Give the other two boards new keys tomorrow, and then revoke the shared one
 
-- A. The real board's key, so the simulator behaves exactly like production.
-- B. A key issued only for the simulator, never a real board's.
-- C. A key typed into the diagram file, since Wokwi projects are private.
-- D. None: simulated boards are trusted, so the twin doesn't check them.
+**5.** On Wednesday, the Damside practice sees no readings from its fridge. The records say:
 
-*Choose one.*
+```text
+cloud's list    key 0418 -> Baidam practice
+board's words   "I am at Damside"
+readings        all of last night's, stored under Baidam
+```
 
-**8.** A command arrives at the board with an id the board ran a minute ago. What should the board do?
+What should the owner do today? *Choose one.*
 
-- A. Refuse it as a repeat, report it, and leave the vent as it is.
-- B. Run it again, since the twin must have had a reason to resend it.
-- C. Run it only if the store's temperature has changed since the first run.
-- D. Restart the board, since a repeated id means its memory is corrupt.
+- **A.** Move key 0418 in the list from Baidam to Damside
+- **B.** Issue a new key for Damside, and revoke key 0418
+- **C.** Let the twin of Damside accept boards that name it
+- **D.** Revoke key 0418, and treat the board as a stolen one
 
-*Choose one.*
+**6.** Every board has its own key now. Last week one fell into water, and Binod brought it to the bench. It doesn't start, and its USB port is broken. The maker of the chip wants to have it, to look for the fault. What should the owner do today? *Choose one.*
 
-**9.** Who should be able to issue and revoke device keys at Sunrise?
+- **A.** Keep it, and send the maker only a report on the fault
+- **B.** Keep it until Binod has erased the key, and then send it
+- **C.** Send it as it is, with a note on what happened to it
+- **D.** Take out the memory with the key, and send the rest
 
-- A. Any agent the worker uses, so it can replace lost keys automatically.
-- B. Anyone on the bakery's Wi-Fi, through the bench tool, since they're on site.
-- C. The board itself, when it detects that it has been moved to a new site.
-- D. The owner, through an audited action, with the new key shown once.
+#### Single questions
 
-*Choose one.*
+**7.** A company in Merida runs boards on 200 vaccine fridges in small clinics. A copy of its device list gets into the wrong hands. For each board, the list has the name of the clinic, and a hash of a long random key. A new key can only be written on the spot, so 200 visits would take three months. What should the company do about the keys? *Choose one.*
 
-**10.** A command reaches the board but carries revision 12 while the twin had moved to revision 13 before sending it. Who should have caught it first?
+- **A.** Keep the keys that the boards have, and write no new ones
+- **B.** Make new hashes of the same keys, in a new list
+- **C.** Revoke all the keys now, and then start the visits
+- **D.** Give every board a new key, clinic by clinic
 
-- A. The twin, which refuses commands decided on an old revision.
-- B. The board, which keeps every revision number it has ever seen saved in its flash.
-- C. The worker's model, which watches revisions as it plans.
-- D. Neon, whose row-level security policies check revisions.
+**8.** A blood bank in Gaborone has two boards. The one with the sticker "7" was stolen on Sunday, and it was taken from a shelf. The board with the sticker "8" is on the fridge. On Monday, the twin shows:
 
-*Choose one.*
+```text
+key 7    4.1 degrees, every minute, from the blood bank's network
+key 8    23.8 degrees, every minute, from an unknown network
 
-**11.** Why is the key provisioned at the bench over USB rather than sent to the board over the network on first boot?
+thermometer in the fridge, read by a nurse: 4 degrees
+```
 
-- A. USB is faster than Wi-Fi for writing small values into the board's flash.
-- B. A board with no key can't prove it should get one, so the first is placed by hand.
-- C. The board's Wi-Fi only starts once a device key is stored in its flash.
-- D. The bench tool also flashes the firmware, so it's one trip to the bench.
+Which key should be revoked? *Choose one.*
 
-*Choose one.*
+- **A.** Neither key
+- **B.** Only key 7
+- **C.** Only key 8
+- **D.** Both keys
 
-**12.** A test makes the board's time of day jump forward an hour while a command with a 30 s lifetime is in flight. What should the test show?
+**9.** In a laboratory in Namur, a worker asks the twin for small changes of a fan. It needs about 20 seconds to decide. Since last week, readings come every ten seconds, and most requests are refused. The board itself refuses every fan speed that doesn't fit the temperature.
 
-- A. The command expires at once, because the board now sees that an hour has passed.
-- B. The command lives or dies by its 30 s on the monotonic clock, as before.
-- C. The command never expires, because the board now treats its clock as unreliable.
-- D. The board reboots, because an inconsistent clock is treated as a fault.
+```text
+09:00:00   worker reads the state       revision 112
+09:00:04   reading, 21.3 degrees        revision 113
+09:00:14   reading, 21.3 degrees        revision 114
+09:00:20   worker's request, made on 112: refused, old revision
+```
 
-*Choose one.*
+What should the team change? *Choose one.*
+
+- **A.** The worker reads the state and decides again after a refusal
+- **B.** The twin accepts requests that are up to three revisions old
+- **C.** The boards go back to one reading in every minute
+- **D.** The revision goes up only when a request changes something
+
+**10.** An optician in Coimbra has a washing bath with a small pump for lenses. The pump's board stops it by itself after two minutes. The owner, who is at home, asks the worker to start it. A request lives for five minutes. The twin shows:
+
+```text
+08:00:00   board offline
+08:01:10   request: start the pump
+08:01:10   refused: board offline, request closed
+08:03:30   board online
+```
+
+What should the worker do at 08:03:30? *Choose one.*
+
+- **A.** Tell the owner it didn't start, and ask if it still should
+- **B.** Send the request now, because it lives until 08:06:10
+- **C.** Tell the owner that the pump has started, a bit late
+- **D.** Make a new request that lives for five minutes from 08:03:30
+
+**11.** A company in Durban has 14 pharmacies. Each has a night manager. Boards have been stolen three times, always after midnight. Only the owner can issue and revoke keys, and the owner sleeps then. A wrong revoke costs a technician's visit the next morning, and no stock is in danger. The owner may pass on single rights. Which right should a night manager get? *Choose one.*
+
+- **A.** None: the manager writes to the owner, who acts in the morning
+- **B.** To revoke keys in their own pharmacy, but not to issue any
+- **C.** To revoke keys in all 14 pharmacies, but not to issue any
+- **D.** To revoke and to issue keys, but only in their own pharmacy
+
+**12.** A clinic in Bariloche gets a board for its vaccine fridge by post. The board has its program, but no key. The fridge goes into use on Friday, in three days. The maker's bench is 900 km away, and a parcel takes two days. The next technician comes in three weeks. The clinic's only computer is shared by all the staff. How should the board get its key? *Choose one.*
+
+- **A.** The bench sends another board, with its key already inside
+- **B.** The technician issues it at the fridge, on their own laptop
+- **C.** The clinic's staff write the key, which comes to them by mail
+- **D.** The board asks the cloud for its key when it first starts
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **C.** A key per device lets you close one door. A is wrong: power doesn't protect the key; it's a shared secret either way. B is wrong: the issue is access, not location. D is wrong: hashing in the cloud doesn't help when the key itself is shared. *PCPAI-F Domain 4, The device link and the twin (4.3 Give every device its own revocable key and choose the twin from the verified key).* Read: [18.6 A token made for one door](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/a-token-made-for-one-door/).
+**1. B.** In the worst case, the lifetime is counted twice, with ten seconds on the way in between: 15 + 10 + 15 makes 40 seconds. That is within 45 (constraints 1 and 2). (A) keeps the rule too, but it isn't the longest. The board asks only every 12 seconds, so some commands would never reach it. (C) would be right if the twin and the board counted one lifetime together, and the way took no time. Here it can add up to 100 seconds. (D) can add up to 30 + 10 + 30, which makes 70 seconds. *PCPAI-F Domain 4, The device link and the twin (4.4 Give every command an id, an expiry and a revision, checked by the twin and the board). Read:* [Key concepts](#key-concepts)
 
-2. **D.** Identity from credentials, never from the device's words. A is wrong: a claim in a message is just data. B is wrong: approval isn't needed; the key already decides. C is wrong: sending one board's data to two companies is a leak. *PCPAI-F Domain 4, The device link and the twin (4.3 Give every device its own revocable key and choose the twin from the verified key).* Read: [18.10 Where the tenant comes from](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/where-the-tenant-comes-from/).
+**2. A.** 81 waits seven seconds and 83 waits eleven, and both may wait 20 (constraint 2). Both have a new ID and the newest revision. The jump of one hour changes the time of day, and not the count since the start. (B) overlooks that 82 was decided on revision 51, which is out of date. (C) is what happens when the board measures a lifetime by the time of day. Then all of them look an hour old. (D) would be right with a lifetime of ten seconds. Here 83 still has nine seconds left. *PCPAI-F Domain 4, The device link and the twin (4.4 Give every command an id, an expiry and a revision, checked by the twin and the board). Read:* [The architecture](#the-architecture)
 
-3. **D.** A deadline on a clock that only moves forward can't be fooled by a bad sync. A is wrong: accuracy isn't the issue; trust in its direction is. B is wrong: power isn't the reason. C is wrong: the cloud sends a lifetime; the board turns it into its own deadline. *PCPAI-F Domain 4, The device link and the twin (4.4 Give every command an id, an expiry and a revision, checked by the twin and the board).* Read: [28.6 Fail closed](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/fail-closed/).
+**3. D.** The board marks an ID as run before the latch gets power (constraint 3), and no switch shows what the hatch did. So the first copy arrived, but only someone at the cupboard can see the result. (A) is right when the board marks an ID only after it has seen the hatch open. This board marks it before, and the latch may have stuck. (B) reads only the word "refused". The first copy may well have opened the hatch, and a new ID could open it again later. (C) would be right for a board that runs each copy. This one refuses an ID that it has marked. *PCPAI-F Domain 4, The device link and the twin (4.4 Give every command an id, an expiry and a revision, checked by the twin and the board). Read:* [The architecture](#the-architecture)
 
-4. **A.** Nothing is queued offline; a command dies when its moment passes. B is wrong: approval doesn't make a command immortal. C is wrong: the board doesn't hold commands it never received. D is wrong: renewing an expired command is queuing by another name. *PCPAI-F Domain 4, The device link and the twin (4.4 Give every command an id, an expiry and a revision, checked by the twin and the board).* Read: [40.7 The equipment contracts](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ai-workers-from-bricks/the-equipment-contracts/).
+**4. A.** The thief is out at once. The other two lose only their link for a night, and they guard their fridges and save their readings meanwhile (constraints 1 and 2). (B) stops wild values. A thief can also send readings that look normal. (C) is how it should be, and it would work with a key for each board. These three share one. (D) is the right order when a board without a link leaves its stock in danger. Here it would leave the thief a night for nothing. *PCPAI-F Domain 4, The device link and the twin (4.3 Give every device its own revocable key and choose the twin from the verified key). Read:* [Why this step matters](#why-this-step-matters)
 
-5. **C.** Like a password, a key is checked against its hash, so a database leak doesn't hand out keys. A is wrong: a key is shown once and never again; storing it adds risk. B is wrong: a prefix can't verify anything. D is wrong: the cloud must check who is speaking. *PCPAI-F Domain 4, The device link and the twin (4.3 Give every device its own revocable key and choose the twin from the verified key).* Read: [18.1 Who is calling](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/who-is-calling/).
+**5. A.** The board was moved on the owner's order, so it is where it should be, and the list is out of date. The owner can correct the list today, and the board's words still decide nothing. (B) is a clean start when Binod can reach the board. The road is closed until next week, and until then the board would have no link at all (constraint 2). (C) would bring the readings back today. But then any board could name Damside, and reach its twin. (D) is right when a board names another place, and nobody has moved it. Here the owner has ordered the move. *PCPAI-F Domain 4, The device link and the twin (4.3 Give every device its own revocable key and choose the twin from the verified key). Read:* [The rails](#the-rails)
 
-6. **C.** Revocation is only useful if it takes effect at once. A is wrong: a nightly reload leaves hours of access. B is wrong: the server's certificate has nothing to do with the device's key. D is wrong: an open link must be checked too, not only new ones. *PCPAI-F Domain 4, The device link and the twin (4.3 Give every device its own revocable key and choose the twin from the verified key).* Read: [18.16 Watching who did what](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/watching-who-did-what/).
+**6. C.** Its key was revoked on the day when it came to the bench, and that key was the only secret on it (constraint 3). Someone may still read it from the chip, but it opens nothing. (A) is right when a board holds secrets that nobody can replace. This one holds none, and the maker can't look for a fault in a report. (B) is a good habit when the board can still be reached. This one doesn't start, its USB port is broken, and its key opens nothing any more. (D) is right when the memory holds a secret that still works. This key is dead, and the maker may need the memory to find the fault. *PCPAI-F Domain 10, Production firmware (10.2 Lock boards down with secure boot, flash encryption and per-device keys). Read:* [Key concepts](#key-concepts)
 
-7. **B.** Simulator keys are separate and expendable; real keys never leave the bench. A is wrong: copying a real key into a simulator spreads it. C is wrong: Wokwi projects can be shared or public; keys don't belong in them. D is wrong: the twin checks every device, simulated or not. *PCPAI-F Domain 10, Production firmware (10.2 Lock boards down with secure boot, flash encryption and per-device keys).* Read: [Wokwi docs](https://docs.wokwi.com/).
+**7. A.** Nobody can get a long random key back from its hash. The list tells a stranger where the fridges are, but it opens no door. (B) sounds like a clean start. But the old hashes were harmless, so new ones change nothing. (C) would cut 200 fridges off for weeks, and no key has been lost. (D) is right when the list holds the keys themselves. Here three months of visits would close a door that isn't open. *PCPAI-F Domain 4, The device link and the twin (4.3 Give every device its own revocable key and choose the twin from the verified key). Read:* [Key concepts](#key-concepts)
 
-8. **A.** A repeated id is a retry or a replay; either way it must not run twice. B is wrong: the twin's reason doesn't change the fact it already ran. C is wrong: the temperature doesn't make a repeat safe. D is wrong: a repeat isn't a memory fault. *PCPAI-F Domain 4, The device link and the twin (4.4 Give every command an id, an expiry and a revision, checked by the twin and the board).* Read: [17.6 Specify, generate, verify](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/specify-generate-verify/).
+**8. C.** Key 7 sends the fridge's temperature from the blood bank, so it is on the fridge. Key 8 is somewhere else. The stickers were mixed up. (A) is right when no key is used from outside. Here one of them is. (B) trusts the sticker. It would cut off the fridge, and the thief's board would stay. (D) shuts the thief out too. But the fridge would lose its link, though all the signs say that its key is in the right place. *PCPAI-F Domain 4, The device link and the twin (4.3 Give every device its own revocable key and choose the twin from the verified key). Read:* [The brick: device identity and command envelopes](#the-brick-device-identity-and-command-envelopes)
 
-9. **D.** Keys are a security decision for a person with the right role. A is wrong: an agent minting keys can mint one for an attacker. B is wrong: network presence isn't a role. C is wrong: a device can't grant itself access. *PCPAI-F Domain 6, Authority and approval (6.1 Grant owners, roles and agent clients only the device actions they need).* Read: [18.7 Permission per tool](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/permission-per-tool/).
+**9. D.** The revision should show that somebody has asked for something else since. A reading asks for nothing, so here the rule stops good requests. (A) takes another 20 seconds, and two more readings come in that time. So the next request is refused as well. (B) lets the worker through. But it also accepts a request made before another person's change. (C) makes the refusals rarer, and it gives up the closer view that the laboratory wanted. *PCPAI-F Domain 4, The device link and the twin (4.4 Give every command an id, an expiry and a revision, checked by the twin and the board). Read:* [Step 6, Key concepts](../step-06-the-site-twin/README.md#key-concepts)
 
-10. **A.** The twin holds the revision; the board's checks are a second line. B is wrong: the board checks too, but the twin is first. C is wrong: a model isn't a check on state. D is wrong: RLS checks companies, not revisions. *PCPAI-F Domain 4, The device link and the twin (4.4 Give every command an id, an expiry and a revision, checked by the twin and the board).* Read: [40.7 The equipment contracts](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ai-workers-from-bricks/the-equipment-contracts/).
+**10. A.** The request was refused and closed at 08:01:10, and nothing waits for a board that is offline. Whether the pump should still start is a new decision. (B) treats the lifetime as a waiting time. It limits a command that was sent, and this one never was. (C) would be right if the board had reported a start. The log has no such line. (D) puts the old wish into a new command. Nobody knows what has been laid in the bath since. *PCPAI-F Domain 4, The device link and the twin (4.4 Give every command an id, an expiry and a revision, checked by the twin and the board). Read:* [The rails](#the-rails)
 
-11. **B.** The first secret needs a trusted path; the bench is it. A is wrong: speed isn't the reason. C is wrong: Wi-Fi works without a device key. D is wrong: that may be so, but it isn't why. *PCPAI-F Domain 10, Production firmware (10.2 Lock boards down with secure boot, flash encryption and per-device keys).* Read: [ESP-IDF non-volatile storage](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/storage/nvs_flash.html).
+**11. B.** The need is to shut a stolen board out at night, in one's own shop. That takes one right, for one place, and a mistake with it costs little. (A) is right when the owner can be reached at once. Here a stolen board would stay linked until the morning. (C) has the right action, but for 13 pharmacies where the manager doesn't work. (D) adds a right that the night doesn't need. The technician comes the next morning, and a new key can wait until then. *PCPAI-F Domain 6, Authority and approval (6.1 Grant owners, roles and agent clients only the device actions they need). Read:* [18.7 Permission per tool](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/permission-per-tool/)
 
-12. **B.** The test proves expiry ignores the wall clock. A is wrong: the wall clock is exactly what the board ignores. C is wrong: the monotonic deadline still expires. D is wrong: a clock jump isn't a fault that needs a reboot. *PCPAI-F Domain 4, The device link and the twin (4.4 Give every command an id, an expiry and a revision, checked by the twin and the board).* Read: [The Rust Book: writing tests](https://doc.rust-lang.org/book/ch11-01-writing-tests.html).
+**12. A.** The first key has to be written by someone trusted, on a machine that is trusted. Only the bench can do that before Friday. (B) is a good way too, and it needs no parcel. But the fridge would run for weeks before the visit. (C) leaves the key in a mailbox, and on a computer that all the staff use. (D) is quick. But a board without a key can't prove who it is, so anyone's board could ask for one. *PCPAI-F Domain 10, Production firmware (10.2 Lock boards down with secure boot, flash encryption and per-device keys). Read:* [The architecture](#the-architecture)
 
 </details>
 

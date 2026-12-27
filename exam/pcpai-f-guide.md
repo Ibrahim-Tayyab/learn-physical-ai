@@ -18,7 +18,7 @@
 
 ## 2. Who the exam is for
 
-Builders, FDEs and founders who connect AI Workers to devices: sensors, actuators, small lines, robot cells and sites of many devices. Every question is a scenario at Sunrise Bakery's flour store, the Johar Town cold room, a small packing line or a warehouse floor, so it tests judgement you used while building, not recall.
+Builders, FDEs and founders who connect AI Workers to devices: sensors, actuators, small lines, robot cells and sites of many devices. Every question is a scenario at a site with devices, such as a flour store, a cold room, a greenhouse, a small packing line or a warehouse floor, so it tests judgement you used while building, not recall.
 
 ## 3. What the exam covers
 
@@ -158,7 +158,7 @@ Steps: 26 to 29.
 
 ## 6. Question types
 
-Every question gives a scenario and four options, with one right answer: "*Choose one.*" Some add an exhibit. Wrong options are mistakes a builder could really make. No option is right or wrong because of a word like "always" or "never".
+Every question gives a scenario and four options, with one right answer: "*Choose one.*" Some add an exhibit. Several questions may share one longer case: a site, what a team has built there, and a few numbered constraints. A fact in the case then decides which answer is best, so read the case first, and look for that fact in each question. The book explains [how to answer them](https://agentfactory.panaversity.org/appendices/exams/case-based-questions/). Wrong options are mistakes a builder could really make. No option is right or wrong because of a word like "always" or "never".
 
 ## 7. Sample questions
 
@@ -192,7 +192,7 @@ Each question is worth one mark; there is no penalty for a wrong answer. You pas
 ## 9. How to prepare
 
 1. Build the bootcamp's steps 1 to 29 in your own fork. The exam tests the judgement you used there.
-2. Answer each step's practice questions, on your own first.
+2. Answer each step's practice questions, on your own first. Half of them are on shared cases, and every step's questions have [their own page](https://panaversity.github.io/learn-physical-ai/practice/).
 3. Do [step 30](../step-30-know-the-exam/README.md) (map the objectives to your fork), [step 31](../step-31-revise-weak-domains/README.md) (revise your weak objectives with fault drills) and [step 32](../step-32-timed-practice/README.md) (two timed mocks).
 4. **Readiness gate:** both mocks at 56 of 70 or better, with no domain below 65 percent, rounded up (4 of 5, 6 of 8, 7 of 10, 5 of 7, 4 of 6, 6 of 9). Then book.
 
@@ -202,4 +202,4 @@ Registration, dates, fees and retake rules will be announced by Panaversity. Unt
 
 ## 11. About this guide
 
-Claude wrote the practice questions and the two mocks for this exam; an expert check of the keys is still owed, so they are not described as verified. When MHS publishes a specification, Domain 1 and Domain 5 are updated first.
+Claude wrote the practice questions and the two mocks for this exam, and wrote them anew on 27 December 2026. AI readers answered them all without seeing the keys, and the questions they disagreed on or found faulty were repaired and answered again. An expert check of the keys is still owed, so they are not described as verified. When MHS publishes a specification, Domain 1 and Domain 5 are updated first.

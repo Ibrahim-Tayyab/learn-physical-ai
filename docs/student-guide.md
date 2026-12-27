@@ -118,7 +118,7 @@ The class teaches three things at once:
 - **Think independently of AI.** You make each step's design call before Claude sees it, read the Rust Claude writes, and in the six defences explain, with every AI app closed, why each rule lives where it does and why an agent can't undo a stop.
 - **Deliver measurable value through AI.** In step 20 and both capstones you price an outcome a client pays for (a store-day kept inside the owner's limits, a line's good packs, a site-day) and judge it against evidence.
 
-**The exam: PCPAI-F.** This bootcamp, Part IV of the AI-Native Founders Academy, prepares you for **PCPAI-F, Panaversity Certified Physical AI: Foundations** (70 questions in 120 minutes; the [exam guide](../exam/pcpai-f-guide.md) has the blueprint). Every step from 1 to 29 ends with twelve practice questions in the exam's style, with answers. They check that you can explain what you built. In class 30 and at home after it, steps 30 to 32 prepare you for the exam, with two timed mocks and a readiness gate. After class 29 you can also gather your evidence into one page for employers and clients, following [Your Graduate Portfolio](graduate-portfolio.md) (optional, not graded). Claude wrote the questions; an exam expert hasn't checked the keys yet.
+**The exam: PCPAI-F.** This bootcamp, Part IV of the AI-Native Founders Academy, prepares you for **PCPAI-F, Panaversity Certified Physical AI: Foundations** (70 questions in 120 minutes; the [exam guide](../exam/pcpai-f-guide.md) has the blueprint). Every step from 1 to 29 ends with twelve practice questions in the exam's style, half of them on shared cases, with answers. They check that you can explain what you built. In class 30 and at home after it, steps 30 to 32 prepare you for the exam, with two timed mocks and a readiness gate. After class 29 you can also gather your evidence into one page for employers and clients, following [Your Graduate Portfolio](graduate-portfolio.md) (optional, not graded). Claude wrote the questions; an exam expert hasn't checked the keys yet.
 
 ## Where you are heading: eight milestones
 
@@ -302,25 +302,27 @@ The semester page explains the paces: **two semesters** of one meeting a week (r
 
 ## Practice questions
 
-Every step from 1 to 29 ends with twelve scenario questions, four options and one right answer. They are home work: **no class time goes to them.** After you finish a step, answer each on your own first, in about two minutes, before you see its answer: either on your own and then the answers at the end of the section, or with the [practice-questions skill](practice-questions.md), which shows one question at a time, gives the verdict only after you answer, explains it and writes the `Practice:` and `Missed:` lines for your `NOTES.md`. Each answer says why every wrong option is wrong, which PCPAI-F domain and objective it practises, and what to read for a miss. Record your score and the lesson of each miss in `NOTES.md`; the grader checks that you kept the record, never the score. An example, from step 02:
+Every step from 1 to 29 ends with twelve scenario questions, four options and one right answer (steps 30 to 32 with ten). They are home work: **no class time goes to them.** After you finish a step, answer each on your own first, in about two minutes, before you see its answer: either on [the step's own page](https://panaversity.github.io/learn-physical-ai/practice/), where a case stays on the screen beside its questions and which gives you the `Practice:` and `Missed:` lines at the end, or with the [practice-questions skill](practice-questions.md), which shows one question at a time, gives the verdict only after you answer, explains it and writes the `Practice:` and `Missed:` lines for your `NOTES.md`. Each answer says why every wrong option is wrong, which PCPAI-F domain and objective it practises, and what to read for a miss. Record your score and what to re-read for each miss in `NOTES.md`; the grader checks that you kept the record, never the score. Exams in this style can also ask several questions on one longer case, so half of the bootcamp's practice questions, and half of each mock, are on shared cases: a fact in the case decides which answer is best. [How to answer them](https://agentfactory.panaversity.org/appendices/exams/case-based-questions/) is in the book.
 
-> The DHT22 returns 0% humidity at 07:30, though the store is normally about 55%. What should the board do? *Choose one.*
+An example of a question that stands alone, from step 02:
+
+> A team in Bergamo builds a climate board for cheese rooms. It calls a sensor maker's C driver from Rust. The maker sends new files about once a month, and a script puts them into the project at night. In March, a function got a second number as input, and the board read nonsense for a week. The build had shown no error. What should the team change? *Choose one.*
 >
-> - **A.** Treat it as suspect: keep it in the log, flag it, and never feed it to a rule.
-> - **B.** Send it to the twin as a fact; the worker will notice that it looks odd and ask.
-> - **C.** Replace it with 55%, the store's usual value, so the brief and the rules stay clean.
-> - **D.** Restart the board, since an impossible reading usually means the firmware is corrupt.
+> - **A.** Test the wrapper on a laptop with a C function that acts for it
+> - **B.** Put a comment on each unsafe block that says why it is sound
+> - **C.** Make the Rust declarations from the C header at each build
+> - **D.** Make the Rust declarations once with a tool, and keep them
 
 <details>
 <summary>Answer</summary>
 
-**A.** A reading is input to check; an implausible one is recorded and kept out of decisions. B is wrong: the worker shouldn't have to catch what the board could reject. C is wrong: inventing a value hides a failed sensor and is a false record. D is wrong: a bad reading is far more often a sensor or wiring fault than firmware. *PCPAI-F Domain 2, Sensing and acting (2.1 Hold readings with units, ranges, timestamps and staleness, and reject impossible values).* Read: [17.7 Untrusted output](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/untrusted-output/).
+**C.** The declarations in Rust no longer fitted the new header. If each build makes them again, a changed function stops the build at the wrapper. (A) tests the wrapper, but the team's own C function would still have the old form. (B) is needed too, but a comment stays the same when the maker's file changes. (D) is fine for a header that never changes. This one changes every month. *PCPAI-F Domain 2, Sensing and acting (2.3 Keep the rules in a hardware-free Rust crate with a thin layer per board, and call or expose C). Read:* [The architecture](../step-02-readings-you-can-trust/README.md#the-architecture)
 
 </details>
 
-**The mocks.** After class 30 you do [steps 31 and 32](../step-32-timed-practice/README.md) at home and sit the two mocks, Mock A and Mock B (70 questions, 120 minutes each), timed and in one sitting, at least two days apart, against step 32's readiness gate. Sit each either in the practice-questions skill's timed mode (one question at a time, no verdict and no help until you finish) or on paper with every AI app closed.
+**The mocks.** After class 30 you do [steps 31 and 32](../step-32-timed-practice/README.md) at home and sit the two mocks, Mock A and Mock B (70 questions, 120 minutes each), timed and in one sitting, at least two days apart, against step 32's readiness gate. Sit each either in the practice-questions skill's timed mode (one question at a time, no verdict and no help until you finish) or with every AI app closed, on its own page ([Mock A](https://panaversity.github.io/learn-physical-ai/practice/mock-a.html), [Mock B](https://panaversity.github.io/learn-physical-ai/practice/mock-b.html)) or on paper.
 
-**One rule:** never paste a mock or practice question into an AI chat yourself, and never copy one into your fork. The practice-questions skill is the one exception: it shows each question word for word, and runs the mocks only as timed sittings with no help until the end. The point is to find out what you know.
+**One rule:** never paste a mock or practice question into an AI chat yourself, and never copy one into your fork. The practice-questions skill is the one exception: it shows each question word for word, and runs the mocks only as timed sittings with no help until the end. On the practice pages, no AI sees the questions. The point is to find out what you know.
 
 # Part 2: The 30 classes
 

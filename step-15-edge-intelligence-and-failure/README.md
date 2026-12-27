@@ -155,144 +155,196 @@ Use the work-checker skill on step-15-edge-intelligence-and-failure. Then run ca
 
 ## Practice questions
 
-> 📝 These questions are in the PCPAI-F style. They aren't graded and add nothing to the submission checklist. Answer each on your own first, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-physical-ai/practice/step-15.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** Nadia wants the vent to open earlier on hot Fridays. Which approach fits a physical worker best?
+> 📝 Twelve questions in the PCPAI-F style. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 27 December 2026, so if you answered them before that day, answer them again.
 
-- A. Change the board's open threshold for Fridays.
-- B. Have the worker open the vent itself each Friday at noon.
-- C. Ask Shahid to open the vent by hand on Friday mornings.
-- D. Lower the close limit so the vent stays open.
+#### Case 1: Soap on wooden racks
 
-*Choose one.*
+> Jasmin House in Nabeul makes soap. The bars dry on racks in one room for six weeks. The room's board runs a fan by its own rule: the fan starts at 60 percent humidity, and stops at 55. The worker can ask for the fan at other times, for up to 20 minutes, or store a daily time for it on the board.
+>
+> On most afternoons, the site has no internet from two until five. The board then keeps its last 240 readings, and sends them when the link is back. The owner, Amel, is often on the road.
+>
+> **Constraints**
+>
+> 1. The reading interval can be 30 to 300 seconds. The worker may change it alone.
+> 2. The humidity at which the fan starts can be 55 to 70 percent. Each change needs a yes from Amel.
+> 3. A wet batch stands in the room for three hours. Then it goes to the drying tunnel.
 
-**2.** Which setting must never be adjustable by the worker, even with Nadia's approval?
+**1.** A damp week is coming. Amel wants to see it as closely as possible later, with no gap in the afternoons. Which interval should the worker set? *Choose one.*
 
-- A. The reading interval, from 15 to 120 s.
-- B. The 37.0 °C close limit, which protects the flour.
-- C. The buzzer's quiet hours, in Pakistan time.
-- D. The open threshold, from 30 to 36 °C.
+- **A.** 120 seconds
+- **B.** 30 seconds
+- **C.** 60 seconds
+- **D.** 300 seconds
 
-*Choose one.*
+**2.** It is ten in the morning. The humidity is 49 percent, and the fan is off. Visitors come at half past four today, and Amel wants the strong smell cleared just before that. What should the worker do? *Choose one.*
 
-**3.** The model provider is down from 13:00 to 14:00. What should the store do?
+- **A.** Request the fan now, once, for the full 20 minutes
+- **B.** Lower the fan's start to 55 percent now, until tonight
+- **C.** Request the fan at 16:10, once, for the full 20 minutes
+- **D.** Store a daily fan time of 16:10 now, and remove it tonight
 
-- A. Switch to a backup model chosen by the twin automatically.
-- B. Put every actuator in its safe state until the model returns.
-- C. Run on its board rules, with nothing physical requested.
-- D. Let the twin steer the vent using the last day's pattern.
+**3.** On one afternoon, the record shows this:
 
-*Choose one.*
+```text
+13:50  wet batch 14 comes into the room
+13:55  Amel approves: start the fan at 57, for batch 14
+13:58  change sent to the board, valid for 60 seconds
+13:58  link lost, no answer from the board
+17:02  link back, board reports: fan starts at 60
+```
 
-**4.** A fault test shows the 13:15 reorder sent twice after the model came back. What is the best first step?
+What should the worker do with the change? *Choose one.*
 
-- A. Restart the worker and run the test again to see if it repeats.
-- B. Ask Nadia to approve only one of the two reorders.
-- C. Name the cause, such as the event id not being marked handled.
-- D. Remove the model-outage fault from the harness.
+- **A.** Record it as expired, and leave the fan's start at 60
+- **B.** Send it once more now, as Amel has already approved it
+- **C.** Keep 57 as the wanted value, so the board takes it over
+- **D.** Ask Amel to approve it again, and then send it once more
 
-*Choose one.*
+#### Case 2: Sambal before the holidays
 
-**5.** Why is fault injection done on purpose in tests?
+> Lumbung Sauces in Yogyakarta fills chilli sauce into small jars. The sauce waits in a cooled tank. A pump moves cold water around the tank, and the board runs it by its own rule. The sauce spoils above 8 degrees. Cold does it no harm, and the pump can run for weeks.
+>
+> The team replays a full day on a simulated board, with one fault in each run. The worker orders jars from a supplier after the owner's approval. The supplier gives each order that comes in a new number of its own. Its website shows at once every order that it has accepted.
+>
+> **Constraints**
+>
+> 1. The board can always switch the pump, even when a sensor fails.
+> 2. In the rainy season, the power in the street often dips for a second. The board restarts at once, but the router needs six minutes.
+> 3. The holidays begin soon, and there is time for only one more kind of test.
 
-- A. To find how each part fails before a real outage does.
-- B. To make the grader's evals run faster on slow networks.
-- C. To train the model to ignore faulty devices over time.
-- D. To satisfy MHS, which requires a fault report per device.
+**4.** In one run, the tank's temperature sensor stops answering. What should the board do with the pump? *Choose one.*
 
-*Choose one.*
+- **A.** Switch it off, and report the fault to the shift
+- **B.** Run it without a break, and report the fault
+- **C.** Switch it on and off as it did the day before
+- **D.** Leave it as it was when the last reading came
 
-**6.** A humidity sensor sticks at 68%. Which response belongs on the board?
+**5.** In the run without a model for half an hour, the supplier got the same order for jars twice. The record shows:
 
-- A. Keep using 68%, since it's in range.
-- B. Flag it as stuck after many identical readings.
-- C. Replace 68% with the average of yesterday's readings.
-- D. Stop the vent until the sensor is fixed by a person.
+```text
+13:20:01  event 31, jars low: taken
+13:20:02  model: no answer
+13:50:00  model back, event 31 goes on
+13:50:05  order 9 in the inbox
+13:51:00  owner approves order 9
+13:51:02  order 9 sent to the supplier: no answer in time
+13:51:09  order 9 sent to the supplier: accepted
+```
 
-*Choose one.*
+Which change prevents this next time? *Choose one.*
 
-**7.** Nadia's policy lets the worker change the reading interval alone. What's the worst it can do?
+- **A.** Look at the supplier's website before any second try
+- **B.** Mark the event as handled before any work on it begins
+- **C.** Put the same order number on the first and second try
+- **D.** Wait for some minutes longer before any second try
 
-- A. Turn off the readings, so the store goes blind.
-- B. Read every 120 s, so alerts come a little later.
-- C. Lower the close limit, so the vent stays shut.
-- D. Change the reading interval of Crescent's store.
+**6.** Each fault has now passed alone. Which test should the team run last? *Choose one.*
 
-*Choose one.*
+- **A.** The humidity sensor sticks, and the model fails
+- **B.** The model fails, and the readings come in the wrong order
+- **C.** All of the faults come together in the same minute
+- **D.** The board restarts, and the link is down for minutes
 
-**8.** The twin is evicted while the pack-tray job waits for the arm. What should happen?
+#### Single questions
 
-- A. The job restarts the tray from the beginning to be safe.
-- B. The arm finishes the tray on its own without the twin.
-- C. The job is cancelled and Shahid is told to pack by hand.
-- D. The twin reloads its storage, and the job resumes.
+**7.** A box maker in Riobamba wants its board to notice when the humidity sensor is stuck. The board takes one reading a minute, in whole percent. On quiet nights, a healthy sensor has shown the same value for up to five hours. A stuck sensor must be found within eight hours. After how many equal readings should the board report it? *Choose one.*
 
-*Choose one.*
+- **A.** After 600 readings
+- **B.** After 240 readings
+- **C.** After 60 readings
+- **D.** After 360 readings
 
-**9.** A local rule change reaches the board while it's stopped. What should the board do?
+**8.** A print shop in Vigo closes for the weekend. While the stop on its board is set, the board takes no change of its settings. Only the shift lead can reset the stop, and is back on Monday. The record shows:
 
-- A. Apply it, since it isn't a movement command.
-- B. Save it to apply once the stop is reset.
-- C. Apply it, but only if Nadia approved it.
-- D. Refuse it; nothing changes while stopped.
+```text
+Fri 16:00  stop pressed, all machines in their safe state
+Fri 16:30  power cut in the street
+Fri 16:41  board starts again, link up
+Fri 16:45  owner: "This weekend, read every 2 minutes, not every 30 seconds."
+```
 
-*Choose one.*
+The change is inside the board's range. What should happen to it? *Choose one.*
 
-**10.** Messages arrive out of order after a reconnect: a reading from 14:06 after one from 14:09. What must be true?
+- **A.** Accept it, as fewer readings can't move any machine
+- **B.** Keep it, and let the board take it after the reset
+- **C.** Accept it, as the board has started again since the stop
+- **D.** Refuse it, and tell the owner that the stop is still on
 
-- A. Both are stored with their own times; neither is lost.
-- B. The 14:06 reading is dropped as stale and never stored.
-- C. The 14:09 reading is deleted so the order is fixed.
-- D. Both are stored with the time they arrived, 14:10.
+**9.** A tea packer in Siem Reap will let its worker change some settings alone. The owner accepts changes that at worst bring a late message. Anything that can harm the tea needs a yes from the owner. The team wrote down the worst case inside each range:
 
-*Choose one.*
+```text
+setting              range          worst case inside the range
+reading interval     15 to 120 s    a message comes 2 minutes late
+buzzer quiet hours   any 8 hours    a door stays open all night, and rain comes in
+dryer starts at      50 to 65 %     the tea gets damp in one day
+```
 
-**11.** What makes "set the rules" safer than "steer" when the Wi-Fi is weak?
+Which settings may the worker change alone? *Choose one.*
 
-- A. Rule changes use less data than vent commands.
-- B. Rules can be changed by anyone on site.
-- C. Steering commands can't expire, but rules can.
-- D. The board keeps its rules without the link.
+- **A.** The reading interval and the dryer's start
+- **B.** All three, as each one has a range
+- **C.** Only the reading interval
+- **D.** The reading interval and the quiet hours
 
-*Choose one.*
+**10.** A spice mill in Penang lost its worker's model from 13:00 to 16:00. The board ran the store by its own rules. At 16:05, the model answers again, and the worker finds three open events:
 
-**12.** Your harness can combine faults. Why test three at once?
+```text
+13:10  store door open for 2 minutes; closed at 13:25
+13:40  sacks low; orders for tomorrow close at 17:00
+15:00  two damp hours; the store is still damp
+```
 
-- A. Combined faults finish faster than three single runs.
-- B. MHS requires combined fault tests before a device ships.
-- C. Outages rarely come alone; combinations find hidden links.
-- D. Single faults never find real bugs in practice.
+What should the worker do with them? *Choose one.*
 
-*Choose one.*
+- **A.** Handle the sacks now, and list the other two in the brief
+- **B.** List all three in the brief, and start fresh from 16:05
+- **C.** Handle the last two now, and list the door in the brief
+- **D.** Handle all three now, each as if it had just come in
+
+**11.** A soap maker in Salta wants a vent to open at 31 degrees, not 34, while the roof is repaired from Monday to Thursday. Opening early does no harm. From Monday noon to Friday, the site has no internet. The builders also cut the power every evening. The board keeps its settings through a cut. But it gets the date only from the internet, and its own clock starts at zero after each restart. It is Monday, 10:00. What should the worker request? *Choose one.*
+
+- **A.** An open vent at noon on each of the four days
+- **B.** 31 now, with an end after 80 hours on the board's clock
+- **C.** 31 now, and 34 again when the link is back
+- **D.** 31 now, with an end on Thursday at 18:00
+
+**12.** A label maker in Sfax has nine fault runs and one plain day. Each takes 25 minutes. The run "link down" failed, because readings were stored twice. The team corrected the code that sends stored readings. The runs "link flaps" and "storage full" use this code too. The client comes in two hours. What should run again before the visit? *Choose one.*
+
+- **A.** The run that failed, three times in a row
+- **B.** The three runs with that code, and the plain day
+- **C.** All nine fault runs, and then the plain day
+- **D.** The run that failed, and then the plain day
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **A.** Setting a rule needs the cloud once; steering needs it every time. B is wrong: steering depends on the cloud and the model being up. C is wrong: that moves the job back to a person. D is wrong: the close limit protects the flour; it isn't a tuning knob. *PCPAI-F Domain 7, Workers over the physical world (7.3 Let the worker set local rules rather than steer, and recover from outages).* Read: [40.7 The equipment contracts](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ai-workers-from-bricks/the-equipment-contracts/).
+**1. C.** Three hours are 180 minutes. One reading a minute makes 180 readings, and the board can keep 240. (A) loses nothing, but it makes 90 readings, half as many as one a minute. The board has room for more. (B) is the closest view while the link is up. In three hours it makes 360 readings, and the first 120 would be lost. (D) is good for quiet weeks. It gives only 36 readings for the whole afternoon. *PCPAI-F Domain 4, The device link and the twin (4.5 Buffer readings offline with ids and store each once). Read:* [Step 9, Key concepts](../step-09-the-equipment-brick/README.md#key-concepts)
 
-2. **B.** Safety limits sit outside what any agent or approval can change. A is wrong: it's a tuning setting inside bounds. C is wrong: it's a comfort setting inside bounds. D is wrong: it's adjustable within its bounds. *PCPAI-F Domain 3, Safety by design (3.1 Put rules that must run continuously on the device, so the store is safe with no network).* Read: [28.6 Fail closed](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/fail-closed/).
+**2. D.** At 16:10 there is usually no internet, so a request may not arrive. A time that is stored on the board works without the link, and the worker can remove it when the link is back. (A) reaches the board, but the wet soap has six more hours to fill the room with its smell again. (B) is inside the range, but the fan would still not start at 49 percent. (C) is the simpler way for one event, and right when the link is up. Here it is usually down from two until five. *PCPAI-F Domain 7, Workers over the physical world (7.3 Let the worker set local rules rather than steer, and recover from outages). Read:* [Key concepts](#key-concepts)
 
-3. **C.** The reflexes don't need a model; the brain waits. A is wrong: swapping models is a decision, not an automatic reflex. B is wrong: a model outage isn't a stop. D is wrong: the twin checks; it doesn't steer. *PCPAI-F Domain 7, Workers over the physical world (7.3 Let the worker set local rules rather than steer, and recover from outages).* Read: [39.1 What changes and what stays](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/keep-the-worker-change-the-model/what-changes-and-what-stays/).
+**3. A.** The command ran out at 13:59 and never took effect. It was meant for batch 14, which left for the tunnel at about 16:50 (constraint 3). So no new decision is needed. (B) treats an old yes as a new one. It was given for another moment, and the reason for it is gone. (C) would bring the expired command back by another way. (D) is right when the reason still holds after the gap. Here Amel would be asked about a batch that has left the room. *PCPAI-F Domain 3, Safety by design (3.5 Recover from faults without running stale commands). Read:* [Step 9, The rails](../step-09-the-equipment-brick/README.md#the-rails)
 
-4. **C.** Recover by cause: find what failed, not just what it looked like. A is wrong: rerunning hides the cause. B is wrong: a person shouldn't catch duplicates. D is wrong: removing the fault hides the bug. *PCPAI-F Domain 9, Proof (9.1 Move from simulation to the bench and log the gaps).* Read: [24.7 Naming the failure](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/naming-the-failure/).
+**4. B.** Without a reading, the board must choose the side that does no harm. Here that is a running pump: cold is harmless, and warm sauce spoils. (A) is the safe state of many machines. With this tank, the sauce would slowly get warm. (C) follows a day with other weather. Nobody knows if it is enough today. (D) is safe only if the pump was on at that moment. If it was off, the tank warms up and nobody sees it. *PCPAI-F Domain 3, Safety by design (3.1 Put rules that must run continuously on the device, so the store is safe with no network). Read:* [41.4 Safe with no network and no AI](https://agentfactory.panaversity.org/physical-ai-workers/the-reflex-architecture/safe-with-no-network/)
 
-5. **A.** Testing the hard way turns surprises into known behaviour. B is wrong: speed isn't the purpose. C is wrong: the model isn't trained by your tests. D is wrong: there's no such MHS requirement. *PCPAI-F Domain 9, Proof (9.1 Move from simulation to the bench and log the gaps).* Read: [33.6 Test it the hard way](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/building-a-durable-ai-worker/test-it-the-hard-way/).
+**5. A.** The first try had arrived, and only its answer was lost. The supplier's website shows every accepted order, so the worker can see there that no second try is needed. (B) is the cure when one event leads to two orders. The record shows only order 9. (C) is right when the supplier drops an order whose number it knows. This one gives each order a new number, and order 9 did carry the same number twice. (D) gives a late answer more time. But a lost answer never comes, and the second try would still make a second order. *PCPAI-F Domain 9, Proof (9.1 Move from simulation to the bench and log the gaps). Read:* [34.5 The handoff that can go wrong](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/the-handoff-that-can-go-wrong/)
 
-6. **B.** A stuck sensor is a fault the reading check can catch. A is wrong: valid range doesn't mean a live sensor. C is wrong: inventing values hides the fault. D is wrong: humidity doesn't drive the vent; stopping it adds risk. *PCPAI-F Domain 2, Sensing and acting (2.1 Hold readings with units, ranges, timestamps and staleness, and reject impossible values).* Read: [28.6 Fail closed](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/fail-closed/).
+**6. D.** Every dip in the street brings these two together: the board restarts, and the router is away for six minutes (constraint 2). So this is the pair that the site will really see. (A) tests two parts that fail for different reasons. It can wait until after the holidays. (B) is a fair pair, but nothing at this site makes the two come together. (C) sounds like the hardest test. But when it fails, nobody can tell which fault was the cause, and there is no time for more runs. *PCPAI-F Domain 9, Proof (9.1 Move from simulation to the bench and log the gaps). Read:* [Instructions](#instructions)
 
-7. **B.** Bounds turn "the worst it can do" into something you can accept. A is wrong: the bounds stop that. C is wrong: the close limit isn't adjustable. D is wrong: it can't reach another company's store. *PCPAI-F Domain 6, Authority and approval (6.1 Grant owners, roles and agent clients only the device actions they need).* Read: [Blast radius](https://agentfactory.panaversity.org/managing-ai-workers/the-authority-envelope/blast-radius/).
+**7. D.** Five quiet hours are 300 equal readings, and eight hours are 480. So the number must lie between 300 and 480. (A) gives no false reports, but it needs ten hours. (B) is four hours, and a quiet night can last five. (C) finds a stuck sensor within an hour, but it also reports a healthy one on many quiet nights. *PCPAI-F Domain 2, Sensing and acting (2.1 Hold readings with units, ranges, timestamps and staleness, and reject impossible values). Read:* [Instructions](#instructions)
 
-8. **D.** Durable state on both sides makes an eviction a pause, not a failure. A is wrong: restarting repeats moves. B is wrong: the arm acts only on commands. C is wrong: an eviction is ordinary; jobs should survive it. *PCPAI-F Domain 3, Safety by design (3.5 Recover from faults without running stale commands).* Read: [33.6 Test it the hard way](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/building-a-durable-ai-worker/test-it-the-hard-way/).
+**8. D.** Nobody has reset the stop. It is kept through a power cut, so it is still set, and the board takes no change. (A) is true for this one setting. But the shop's rule names all settings, so the board doesn't have to judge which ones are harmless. (B) would bring the change on Monday, when the weekend is over and nobody wants it any more. (C) takes the restart for a reset. Only the shift lead can do that, and is away until Monday. *PCPAI-F Domain 3, Safety by design (3.2 Latch the stop in firmware and flash, and resume only on site or with a signed human command). Read:* [Acceptance: tests and evals](#acceptance-tests-and-evals)
 
-9. **D.** A stopped store takes no changes; nothing is queued. A is wrong: a rule change can move things later. B is wrong: saving it is queuing. C is wrong: approval doesn't override a stop. *PCPAI-F Domain 3, Safety by design (3.2 Latch the stop in firmware and flash, and resume only on site or with a signed human command).* Read: [28.6 Fail closed](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/fail-closed/).
+**9. C.** Only the worst case of the interval is a late message. The other two can cost the owner tea, even with a value inside the range. (A) trusts the range. But at 65 percent, still inside it, the tea gets damp. (B) takes a range for a promise. It keeps the machine safe, not always the goods. (D) sounds harmless, because quiet hours are about comfort. Here the buzzer is what tells people about an open door. *PCPAI-F Domain 6, Authority and approval (6.1 Grant owners, roles and agent clients only the device actions they need). Read:* [Instructions](#instructions)
 
-10. **A.** Order by the time taken, not the time received. B is wrong: stale applies to commands and live state, not stored history. C is wrong: deleting data to fix order loses it. D is wrong: arrival time isn't when they were taken. *PCPAI-F Domain 4, The device link and the twin (4.5 Buffer readings offline with ids and store each once).* Read: [38.5 The business record](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ambient-ai-workers/the-business-record/).
+**10. C.** The order closes in less than an hour, and the stock is still in damp air. The door was closed long ago, so nobody has to act on it. (A) is right about the sacks. But the damp goes on, and the person who judges the stock should know now. (B) is tidy, but tomorrow's sacks would not come, and nobody would look at the damp stock today. (D) would send somebody to a door that has been closed since 13:25. *PCPAI-F Domain 7, Workers over the physical world (7.3 Let the worker set local rules rather than steer, and recover from outages). Read:* [Step 13, Key concepts](../step-13-standing-duties-over-the-store/README.md#key-concepts)
 
-11. **D.** A rule is held locally; a steering command needs a live link. A is wrong: size isn't the point. B is wrong: rule changes go through the gate. C is wrong: commands expire too; that isn't the difference. *PCPAI-F Domain 7, Workers over the physical world (7.3 Let the worker set local rules rather than steer, and recover from outages).* Read: [40.7 The equipment contracts](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ai-workers-from-bricks/the-equipment-contracts/).
+**11. C.** The board can't know the date without internet, and its clock begins again every evening. A day or two too long at 31 does no harm. (A) needs the link at noon, and there is none. (B) works for a board that runs without a break. Here the 80 hours start again after each cut, so 31 would stay for about three days after the last one, longer than with a change on Friday. (D) is the neat way for a board that knows the date. This one forgets it with Monday's power cut. *PCPAI-F Domain 7, Workers over the physical world (7.3 Let the worker set local rules rather than steer, and recover from outages). Read:* [42.3 Time on a weak link](https://agentfactory.panaversity.org/physical-ai-workers/the-link-the-twin-and-mhs/time-on-a-weak-link/)
 
-12. **C.** Failures that only appear together are the expensive ones. A is wrong: speed isn't the reason. B is wrong: there's no MHS requirement. D is wrong: single faults find plenty; combinations find more. *PCPAI-F Domain 9, Proof (9.1 Move from simulation to the bench and log the gaps).* Read: [33.6 Test it the hard way](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/building-a-durable-ai-worker/test-it-the-hard-way/).
+**12. B.** The change can break every run that uses the code, and four runs take 100 minutes. That fits into the two hours. (A) makes sure that this one fault is gone. But a new mistake in the other two runs, or in a normal day, would stay hidden. (C) is what the team should do tonight. It takes 250 minutes, and the client comes in 120. (D) is enough while the team still works on one fault, and when a change touches only what that fault uses. Here two other runs depend on the code. *PCPAI-F Domain 9, Proof (9.1 Move from simulation to the bench and log the gaps). Read:* [24.9 Recovering by cause](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/recovering-by-cause/)
 
 </details>
 

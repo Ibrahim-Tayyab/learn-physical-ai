@@ -165,144 +165,192 @@ Use the work-checker skill on step-14-a-small-line-robots-on-one-job. Then run c
 
 ## Practice questions
 
-> 📝 These questions are in the PCPAI-F style. They aren't graded and add nothing to the submission checklist. Answer each on your own first, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-physical-ai/practice/step-14.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** The arm's report for pose two is lost, and the Workflow restarts. What should happen?
+> 📝 Twelve questions in the PCPAI-F style. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 27 December 2026, so if you answered them before that day, answer them again.
 
-- A. Ask the arm for its state, then continue from where it really is.
-- B. Send pose two again, since the step never finished according to the job record.
-- C. Start the whole tray again from the first pack it counted.
-- D. Skip to pose three and let the arm catch up on its own.
+#### Case 1: Rose water in glass
 
-*Choose one.*
+> Golab House in Kashan bottles rose water. A Workflow runs the line for one crate of twelve bottles. For each bottle, the filler pours 500 g, an arm sets the cap, and a belt moves the bottle on. An empty bottle weighs 180 g. A scale under the filler reports the weight every second.
+>
+> A light beam counts the bottles on the belt. A bottle that wobbles breaks the beam twice, with up to 0.7 seconds between the two signals. Two real bottles are never less than 1.5 seconds apart.
+>
+> **Constraints**
+>
+> 1. The filler is a bought machine. It reports each pour once, and it can't say later what it has done.
+> 2. The line has one stop. Only the floor lead, Parisa, can clear it, on site. After a stop, a job goes on only if Parisa asks for it.
+> 3. The Workflow saves a step when the machine has reported it, or when a sensor has measured its result.
 
-**2.** Why is the line run as a Workflow rather than inside one tool call?
+**1.** For bottle 5, the Workflow sends the pour. The link drops for some seconds, and no report comes. The scale now shows 681 g. What should the Workflow do? *Choose one.*
 
-- A. It has ordered steps that wait, and must survive a restart.
-- B. Tool calls can't send more than one command to a device.
-- C. Workflows are cheaper for every kind of device command.
-- D. MCP clients time out after a single device command.
+- **A.** Stop the line until Parisa has checked it
+- **B.** Take the pour as done, and send the cap step
+- **C.** Send the pour once more, with a new id
+- **D.** Ask the filler for its report on this pour
 
-*Choose one.*
+**2.** The record of the line shows this:
 
-**3.** Two jobs both want the arm at once. What does "one command in flight" mean here?
+```text
+10:19  bottle 7: pour reported, step saved
+10:20  bottle 7: cap step sent to the arm
+10:20  stop pressed, all machines in their safe state
+10:31  Parisa clears the stop at the line
+10:33  Farhad, the owner, in the chat: "Please go on with this crate."
+```
 
-- A. Both are sent at once, and the arm runs whichever one arrives first.
-- B. The second is merged into the first as a combined move.
-- C. The newer job cancels the older one and takes the arm.
-- D. The second waits until the arm has reported on the first.
+What should happen now? *Choose one.*
 
-*Choose one.*
+- **A.** Keep the job stopped until Parisa asks for it
+- **B.** Send the cap step again, as the stop is cleared
+- **C.** Check the machines, then go on from the cap step
+- **D.** Check the machines, then go on with bottle 8
 
-**4.** A job file asks for a shoulder at 140 degrees. When should it be refused?
+**3.** The count is sometimes too high. Which shortest time between two counts should the counter's board accept? *Choose one.*
 
-- A. When the arm reaches that step and reports an error.
-- B. At the gate, before the Workflow starts, and again on the board.
-- C. Never, since a job file is trusted from the moment Nadia has approved it.
-- D. Only on the board, since the gate can't read job files.
+- **A.** 1 second
+- **B.** 0.5 seconds
+- **C.** 0.2 seconds
+- **D.** 2 seconds
 
-*Choose one.*
+#### Case 2: Pallets for the late truck
 
-**5.** Shahid presses stop while the arm is between poses. What must be true?
+> Kovaria Boxes in Eger prints and folds boxes. At the end of its line, a humanoid mover takes full pallets to named places: the dry store, the dispatch bay and the truck. The mover comes from another firm, with its own controller. Its interface takes a job id, a pallet, a from and a to, and reports when a job is done.
+>
+> The AI Worker plans the evening. Tonight the truck leaves at 18:00. People at the dispatch bay can also move pallets by hand.
+>
+> **Constraints**
+>
+> 1. The mover refuses a new job when its battery is under 30 percent, but it finishes a job that has begun. One job takes 6 percent. Charging takes all night.
+> 2. The stock at a place changes only when the mover reports a delivery, or when a person has checked it.
 
-- A. The arm finishes its pose, then the belt stops for a minute.
-- B. The Workflow retries the move once the stop is released.
-- C. Only the arm stops; the belt keeps running to clear packs.
-- D. Every line device goes safe, and the job stays stopped.
+**4.** At 16:00, five pallets still have to go to the truck. The mover's battery is at 44 percent, and there is time for all five jobs. What should the worker plan? *Choose one.*
 
-*Choose one.*
+- **A.** Three pallets for the mover, two for the people
+- **B.** All five pallets for the mover, one after another
+- **C.** Four pallets for the mover, one for the people
+- **D.** Two pallets for the mover, three for the people
 
-**6.** What does a durable Workflow step give a line job?
+**5.** Later, the record shows this:
 
-- A. It runs on the board, so it keeps going without the cloud.
-- B. Its result is saved, so a restart resumes after it.
-- C. It holds a lock on every device until the job finishes.
-- D. It retries forever, so the job always completes.
+```text
+16:41  job 63 accepted: pallet P-12, line end -> truck
+16:48  mover: link lost
+16:50  worker asks for the status of job 63: no answer
+16:54  worker asks again: no answer
+16:55  Reka, dispatch: "P-12 is in the truck. I just looked."
+```
 
-*Choose one.*
+What should the worker do about P-12? *Choose one.*
 
-**7.** Where does the humanoid tote mover fit in this bootcamp?
+- **A.** Book it into the truck, with the mover's job 63 as the source
+- **B.** Send job 63 again with the same id, and wait for the answer
+- **C.** Keep it as not confirmed until the mover reports on job 63
+- **D.** Book it into the truck, with Reka's check as the source
 
-- A. As a second worker with its own model, which the first one manages.
-- B. As one more device behind the contract, with limits and a stop.
-- C. As a replacement for the arm, which can then be removed.
-- D. As a required part of Capstone II, built on real hardware.
+**6.** On another evening, departure is at 18:00 again. At 17:10, the worker asks for one more pallet for the truck. The mover refuses, with its battery at 22 percent. What should the tool answer the worker? *Choose one.*
 
-*Choose one.*
+- **A.** "Refused: battery at 22 percent, no job before tomorrow"
+- **B.** "Refused: the mover is not free to take this pallet now"
+- **C.** "Refused: battery at 22 percent, please try again later"
+- **D.** "Accepted: battery at 22 percent, the job starts after charging"
 
-**8.** The break-beam counter double-counts when a pack wobbles. Which fix belongs on the board?
+#### Single questions
 
-- A. Ask the model to check each count against a photo.
-- B. Have the twin drop every second count it receives.
-- C. Count in the Workflow, using the belt's run time.
-- D. Debounce the beam, with a minimum gap between counts.
+**7.** A tea packer in Mysuru wants an arm at each of its five packing tables. The tables are all alike, so the work to connect a model to the site is paid only once for that model. Each arm saves $14,000 a year. The offers are:
 
-*Choose one.*
+```text
+            price of one arm    connecting this model to the site
+Model A     $5,000              $30,000
+Model B     $9,000              $14,000
+```
 
-**9.** The worker requests `pack-tray` while the line is stopped. What should happen?
+What should the packer buy, to spend the least on all five? *Choose one.*
 
-- A. Refused at the gate, because the line's latch is set.
-- B. Queued, so that it starts as soon as Shahid releases the stop.
-- C. Started, since the job file was already approved.
-- D. Started for the belt only, while the arm waits.
+- **A.** Model B for one table, and A for four
+- **B.** Model A for one table, and B for four
+- **C.** Model B for every table
+- **D.** Model A for every table
 
-*Choose one.*
+**8.** A label maker in Ptuj has a knife and a roller, each with its own board. A wire between the boards carries the knife's "ready" signal. When the knife stops on a fault, the paper must stand still within a second, or it tears. The internet link drops twice a week. Where should this rule live? *Choose one.*
 
-**10.** Why give the line its own twin instead of adding its devices to the flour store's twin?
+- **A.** In the site twin, which sees the state of both machines
+- **B.** In the knife's board, which tells the twin to stop the roller
+- **C.** In the roller's board, which reads the wire
+- **D.** In the Workflow, which stops all if a step has no report
 
-- A. A twin can hold at most three devices at once.
-- B. The flour store's twin runs on a different board.
-- C. It's another site, with its own state and stop.
-- D. Workflows can only talk to a twin with one device.
+**9.** A soap maker in Trabzon has a cutter and a wrapper. Each has its own board, with its own latch for the stop. The floor lead, Emine, may clear both. Today's record shows:
 
-*Choose one.*
+```text
+14:02  stop pressed: cutter latched, wrapper latched
+14:09  cutter: latch cleared on site by Emine
+14:12  wrapper: power dip, board starts again
+14:13  wrapper: online, machine in its safe state
+14:20  worker asks for the job "wrap 40 bars" (wrapper only)
+```
 
-**11.** Which part of the job should the worker's model decide?
+What should the gate answer? *Choose one.*
 
-- A. Each servo angle, as the job runs, from camera frames.
-- B. How long to wait for each device's report.
-- C. Which job to request, and with which parameters.
-- D. Whether a pose that hits the frame is safe today.
+- **A.** Accept the job, as the wrapper started again after the stop
+- **B.** Refuse the job until Emine has cleared both boards again
+- **C.** Refuse the job until Emine has cleared the wrapper
+- **D.** Accept the job, as Emine cleared the line at 14:09
 
-*Choose one.*
+**10.** A spice mill in Kollam has two packing lines in one room. Both feed the same belt, and one stop button halts everything in the room. A job can take jars from either line. The team already has one twin for the pepper store next door. How many twins should the two lines get? *Choose one.*
 
-**12.** A ROS 2 cell is where you'd go next with real robots. What carries over from this step?
+- **A.** One twin for the whole room, with both of the lines in it
+- **B.** None of their own, as the store's twin can take them
+- **C.** One twin for each machine, as each has its own state
+- **D.** One twin for each line, as each does its own work
 
-- A. The ESP32-S3 firmware, which runs ROS 2 nodes unchanged.
-- B. The Workflow, which ROS 2 imports as a launch file.
-- C. One command in flight, a report before the next, one stop for all.
-- D. Nothing; ROS 2 replaces all of these ideas.
+**11.** A print shop in Mechelen has one ink pump with a stirrer. A few times a day, the ink looks thick. A printer in the shop then asks the AI Worker in the chat to stir it for a minute. One command does this, and the pump's board ends it after the minute. How should the worker reach the pump? *Choose one.*
 
-*Choose one.*
+- **A.** With a job that a schedule starts every two hours
+- **B.** With one device request through the MCP server
+- **C.** With a job file that holds this one step
+- **D.** With the command-line tool on the shop's USB cable
+
+**12.** A jar filler in Ambato runs jobs on shared machines. Each machine takes one command at a time. A step waits if its machine is busy. Job 1 began at 09:00. Job 2 is asked for at 09:01. Its jars must go from the washer to the dryer without a break.
+
+```text
+Job 1:  cutter 4 min, then arm 6 min
+Job 2:  washer 7 min, then dryer 5 min, then arm 2 min
+```
+
+When should job 2 start? *Choose one.*
+
+- **A.** At 09:01, right after the request
+- **B.** At 09:10, when job 1 has ended
+- **C.** At 09:04, when the arm begins job 1
+- **D.** At 09:01 the washer, at 09:10 the dryer
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **A.** When a report is lost, check the device's real state before acting. B is wrong: a repeated move may already have happened. C is wrong: starting over repeats moves and miscounts. D is wrong: skipping a pose can put the arm somewhere unsafe. *PCPAI-F Domain 7, Workers over the physical world (7.2 Coordinate several devices on one job, one command at a time per device).* Read: [34.5 The handoff that can go wrong](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/the-handoff-that-can-go-wrong/).
+**1. B.** The empty bottle and 500 g make 680 g, so the scale has measured the pour. That is enough to save the step (constraint 3), and the cap can follow. (A) is right when nobody can tell what happened. The scale can tell, so there is nothing for Parisa to find out. (C) is right when the scale shows about 180 g. Here a second pour would run over the glass. (D) is the usual first step after a lost report. This filler can't answer it (constraint 1). *PCPAI-F Domain 7, Workers over the physical world (7.2 Coordinate several devices on one job, one command at a time per device). Read:* [Key concepts](#key-concepts)
 
-2. **A.** Long, ordered, waiting work belongs in a durable Workflow. B is wrong: a tool could send several; it shouldn't hold a long job. C is wrong: cost isn't the reason. D is wrong: the problem is durability, not one client's timeout. *PCPAI-F Domain 7, Workers over the physical world (7.2 Coordinate several devices on one job, one command at a time per device).* Read: [34.2 Choosing the right mechanism](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/choosing-the-right-mechanism/).
+**2. A.** To clear the stop and to ask for the job are two different acts. Parisa has done only the first, and nobody else can do the second (constraint 2). (B) takes a cleared stop for a start. The cap may also be half on already, and a repeat on an unknown state can break the glass. (C) is right as soon as Parisa asks for the job. Farhad owns the firm, but isn't the person whom the rule names. (D) also needs Parisa's word first. And bottle 7 might leave the line without a cap. *PCPAI-F Domain 3, Safety by design (3.2 Latch the stop in firmware and flash, and resume only on site or with a signed human command). Read:* [The rails](#the-rails)
 
-3. **D.** A device acts on one command at a time, in order. A is wrong: racing commands is how a line collides. B is wrong: merging moves creates poses nobody checked. C is wrong: cancelling mid-move leaves the arm in an unknown pose. *PCPAI-F Domain 7, Workers over the physical world (7.2 Coordinate several devices on one job, one command at a time per device).* Read: [34.5 The handoff that can go wrong](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/the-handoff-that-can-go-wrong/).
+**3. A.** A second bottle within 0.7 seconds is impossible here, so the board must reject that signal. A real one can come after 1.5 seconds. Only 1 second lies between the two. (B) still counts a bottle twice when its second signal comes after 0.6 or 0.7 seconds. (C) is enough for the noise of a switch, but most wobbles here take longer. (D) stops all double counts, but it can also miss a real bottle that comes after 1.5 seconds. *PCPAI-F Domain 2, Sensing and acting (2.1 Hold readings with units, ranges, timestamps and staleness, and reject impossible values). Read:* [Step 2, The rails](../step-02-readings-you-can-trust/README.md#the-rails)
 
-4. **B.** Check the whole job up front, and keep the device's own limit. A is wrong: refusing mid-job can leave a half-done tray. C is wrong: approval doesn't move a limit. D is wrong: the gate checks every step's values against the reference file. *PCPAI-F Domain 5, Devices as tools (5.3 Reach devices three ways: MCP, a command-line tool and chained jobs).* Read: [28.3 Layers of defense](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/layers-of-defense/).
+**4. A.** The jobs begin at 44, 38 and 32 percent, and each of these is allowed. The fourth would begin at 26 percent, and the mover refuses it (constraint 1). (B) counts on 14 percent at the end, and forgets that the mover says no long before it is empty. (C) needs a fourth start, at 26 percent. (D) is right for a mover that must still have 30 percent when a job ends. This one finishes a job that has begun. *PCPAI-F Domain 7, Workers over the physical world (7.2 Coordinate several devices on one job, one command at a time per device). Read:* [The architecture](#the-architecture)
 
-5. **D.** A stop halts the whole line and ends the job's right to continue. A is wrong: finishing a move ignores the stop. B is wrong: a released stop doesn't mean the job should resume. C is wrong: a stop applies to every device of the line. *PCPAI-F Domain 3, Safety by design (3.2 Latch the stop in firmware and flash, and resume only on site or with a signed human command).* Read: [When the worker goes wrong: stop first](https://agentfactory.panaversity.org/managing-ai-workers/when-the-worker-goes-wrong/stop-first/).
+**5. D.** A person has seen the pallet in the truck, and that counts as much as the mover's report (constraint 2). The record should say who confirmed it. (A) names a report that never came, so the record would be wrong about how anybody knows. (B) is a safe way to ask, because one id is one job. But the mover's link is down, and the question is already answered. (C) is right as long as nobody has looked. Here the truck could leave with a pallet that the books don't show. *PCPAI-F Domain 7, Workers over the physical world (7.2 Coordinate several devices on one job, one command at a time per device). Read:* [44.2 Vendor machines and humanoids: jobs, never joint movements](https://agentfactory.panaversity.org/physical-ai-workers/robots-lines-and-humanoids/vendor-machines-and-humanoids/)
 
-6. **B.** Durable steps make a crash resumable without repeating work. A is wrong: Workflows run in the cloud. C is wrong: locks aren't what a durable step is. D is wrong: retries have limits; some failures must stop the line. *PCPAI-F Domain 7, Workers over the physical world (7.2 Coordinate several devices on one job, one command at a time per device).* Read: [34.1 Two kinds of durability](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/two-kinds-of-durability/).
+**6. A.** Charging takes all night (constraint 1), and the truck leaves at 18:00. With this answer, the worker can ask the people at the dispatch bay at once. (B) hides the reason. The worker can't tell that waiting won't help. (C) is a good answer when a short charge is enough. Here the worker would ask again and again until the truck has gone. (D) keeps a job that the mover has refused. It would start after the truck has left. *PCPAI-F Domain 5, Devices as tools (5.2 Design MCP tools for devices that discover, read and request rather than command). Read:* [44.2 Vendor machines and humanoids: jobs, never joint movements](https://agentfactory.panaversity.org/physical-ai-workers/robots-lines-and-humanoids/vendor-machines-and-humanoids/)
 
-7. **B.** A humanoid on a line is a device with a maker's interface; the same checks apply. A is wrong: it's equipment, not a worker. C is wrong: it's an extra station, not a replacement. D is wrong: it's simulated, and built here in step 14; real hardware is never required. *PCPAI-F Domain 5, Devices as tools (5.2 Design MCP tools for devices that discover, read and request rather than command).* Read: [40.7 The equipment contracts](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ai-workers-from-bricks/the-equipment-contracts/).
+**7. D.** Five of model A cost 5 x 5,000 + 30,000 = $55,000. Five of model B cost 5 x 9,000 + 14,000 = $59,000. (A) starts with the cheaper first table, but then pays for both connections: 9,000 + 14,000 + 20,000 + 30,000 = $73,000. (B) pays for both connections too: 5,000 + 30,000 + 36,000 + 14,000 = $85,000. (C) is the cheaper way for one, two or three tables, because its connection costs less. With five tables, the price of the arm counts more. *PCPAI-F Domain 1, Physical AI, MHS and the Reflex Architecture (1.1 Explain where AI-native factories and physical AI are heading, and price a physical outcome). Read:* [Physical AI in 2027: 2027, the year of physical AI](../docs/physical-ai-in-2027.md#2027-the-year-of-physical-ai)
 
-8. **D.** A sensor's noise is fixed where the sensor is read. A is wrong: a model per pack is slow, costly and fragile. B is wrong: dropping every second count breaks honest counts. C is wrong: time-based counting ignores what actually passed. *PCPAI-F Domain 2, Sensing and acting (2.1 Hold readings with units, ranges, timestamps and staleness, and reject impossible values).* Read: [28.6 Fail closed](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/fail-closed/).
+**8. C.** The roller's board can act within a second from the wire alone, with or without a link. (A) is right for a rule that needs both states and can wait. Here the paper tears when the link is down. (B) puts the rule on a device, but the stop then travels through the cloud, and that way is closed twice a week. (D) is useful as a second net for a job that hangs. But a missing report takes many seconds to notice. *PCPAI-F Domain 1, Physical AI, MHS and the Reflex Architecture (1.2 Place each job in the brain, the spine or the reflexes, and explain the three checks). Read:* [44.1 A small line: machines on one job](https://agentfactory.panaversity.org/physical-ai-workers/robots-lines-and-humanoids/a-small-line/)
 
-9. **A.** A stopped line accepts no jobs, and nothing is queued. B is wrong: queuing turns a stop into a pause. C is wrong: approval doesn't override a stop. D is wrong: any part of the line is still the line. *PCPAI-F Domain 3, Safety by design (3.2 Latch the stop in firmware and flash, and resume only on site or with a signed human command).* Read: [28.6 Fail closed](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/fail-closed/).
+**9. C.** Emine cleared only the cutter. The wrapper's latch is kept through a restart, so it has been set since 14:02. (A) takes a restart for a release. The board came back in its safe state with the latch still set. (B) asks for more than is needed. The cutter was cleared by the right person, and this job doesn't use it. (D) would be right if the two boards shared one latch. Here each has its own, and only the cutter's was cleared. *PCPAI-F Domain 3, Safety by design (3.2 Latch the stop in firmware and flash, and resume only on site or with a signed human command). Read:* [Step 4, The rails](../step-04-rules-that-need-no-model/README.md#the-rails)
 
-10. **C.** One twin per site keeps each site's state and stop apart. A is wrong: twins hold many devices. B is wrong: it's about the site, not the board. D is wrong: Workflows reach any twin through the contract. *PCPAI-F Domain 4, The device link and the twin (4.2 Hold a site's link in a hibernating Durable Object with desired and reported state).* Read: [33.4 One object per conversation](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/building-a-durable-ai-worker/one-object-per-conversation/).
+**10. A.** The lines share a belt, a stop and their jobs, so they are one site with one state. One twin can then check every command against all of it. (B) mixes in a store that has its own state and its own stop. (C) splits what one job has to see as a whole. A twin can hold many machines. (D) is right for two lines that have nothing in common. Here the belt and the stop would have to be kept equal in two twins. *PCPAI-F Domain 4, The device link and the twin (4.2 Hold a site's link in a hibernating Durable Object with desired and reported state). Read:* [Step 6, Key concepts](../step-06-the-site-twin/README.md#key-concepts)
 
-11. **C.** The model picks work; the Workflow and the board run it safely. A is wrong: steering servos live from a model is what the architecture avoids. B is wrong: timeouts are design, set in code. D is wrong: forbidden poses are never the model's call. *PCPAI-F Domain 1, Physical AI, MHS and the Reflex Architecture (1.2 Place each job in the brain, the spine or the reflexes, and explain the three checks).* Read: [34.3 How work arrives](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/how-work-arrives/).
+**11. B.** One device has to do one thing, at a moment that a person chooses. A single request already passes every check and says how it ended. (A) stirs when the clock says so, not when the ink is thick. (C) is the way for several steps that must wait for each other. Here it adds a file and a Workflow around one command. (D) is for a person at the bench who tests a board. The worker is not at that cable, and the shop's requests go through one door. *PCPAI-F Domain 5, Devices as tools (5.3 Reach devices three ways: MCP, a command-line tool and chained jobs). Read:* [The brick: the line job](#the-brick-the-line-job)
 
-12. **C.** The coordination patterns carry over; the tools change. A is wrong: the firmware doesn't run ROS 2 nodes as written. B is wrong: Workflows aren't ROS launch files. D is wrong: the patterns are what a robot cell needs too. *PCPAI-F Domain 1, Physical AI, MHS and the Reflex Architecture (1.1 Explain where AI-native factories and physical AI are heading, and price a physical outcome).* Read: [ROS 2 documentation](https://docs.ros.org/).
+**12. A.** The jobs share only the arm. Job 1 needs it until 09:10, and job 2 reaches it at 09:13. If job 1 is late, the arm's step in job 2 simply waits. (B) is right for two jobs that need the same machine at the same time. Here it only loses nine minutes. (C) waits for the cutter, which job 2 doesn't use at all. (D) leaves the washed jars standing from 09:08 to 09:10, and they must go on without a break. *PCPAI-F Domain 7, Workers over the physical world (7.2 Coordinate several devices on one job, one command at a time per device). Read:* [The rails](#the-rails)
 
 </details>
 

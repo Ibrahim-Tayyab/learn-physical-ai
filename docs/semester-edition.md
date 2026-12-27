@@ -85,7 +85,7 @@ In a class you submit after each milestone by updating the same form with the la
 1. **Before class:** read the book lessons the workspace lists.
 2. **In class:** with every AI app closed, write and commit the design call; then work down the instructions in Claude Desktop's Code tab, one new session per step, pasting each prompt and questioning each answer. Claude runs the commands and you approve each one. On the Kit track, the instructor checks the wiring before anything is powered.
 3. **Before you leave:** the work-checker skill, then commit and push in GitHub Desktop. Stop QEMU, the serial monitor and any local twin.
-4. **At home:** the rest of the instructions, the evidence, the practice questions, `NOTES.md` and the reflection; tag and push.
+4. **At home:** the rest of the instructions, the evidence, the practice questions (on [the step's own page](https://panaversity.github.io/learn-physical-ai/practice/) or with the practice-questions skill), `NOTES.md` and the reflection; tag and push.
 
 ## Your home-work budget
 

@@ -191,144 +191,178 @@ Use the work-checker skill on step-25-capstone-ii-a-site-of-many-devices. Then r
 
 ## Practice questions
 
-> 📝 These questions are in the PCPAI-F style. They aren't graded and add nothing to the submission checklist. Answer each on your own first, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-physical-ai/practice/step-25.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** The examiner asks why your floor needs a gateway. Which answer is strongest?
+> 📝 Twelve questions in the PCPAI-F style. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 27 December 2026, so if you answered them before that day, answer them again.
 
-- A. Gateways are what real factories always use.
-- B. It makes the model's answers come back faster.
-- C. Pallet tags have no Wi-Fi and the link drops daily.
-- D. The client asked for a Raspberry Pi on site.
+#### Case 1: Rooms at minus twenty
 
-*Choose one.*
+> Isbre Lager in Narvik keeps fish for exporters in six freezer rooms, and a startup runs the site. Each room has a board with Wi-Fi and five tags that only send by Bluetooth. A gateway hears the 30 tags, and passes their readings to the boards and to the twin. Each tag sends one reading a minute.
+>
+> Each room has one door. Its frame has a weak heater that can run all day without harm. The room's board switches it by the reading of a tag on the frame. Without this heat, the rubber freezes, and after an hour nobody can push the door open from inside.
+>
+> **Constraints**
+>
+> 1. A day is good when no room is above minus 18 for more than 15 minutes in a row. The record must also have a reading from every tag at least every five minutes.
+> 2. Readings count if they reach the twin within two days. The tags themselves keep nothing.
+> 3. The gateway can store 45,000 readings. Alarms have a store of their own.
 
-**2.** Which of these may the gateway never do?
+**1.** At 21:00 the gateway breaks down. The last reading from the frame of room 4 was plus 6 degrees. After ten minutes without a new one, what should the board do with the heater? *Choose one.*
 
-- A. Refuse a command that breaks a device's limit.
-- B. Approve a command on behalf of the owner.
-- C. Buffer readings while the link is down.
-- D. Run a site rule the twin sent in advance.
+- **A.** Switch it on until readings from the frame come again
+- **B.** Leave it in the state that the last reading asked for
+- **C.** Leave it to the twin, which has the longer record
+- **D.** Switch it off until readings from the frame come again
 
-*Choose one.*
+**2.** The startup is paid for each good day. Its log for four days says:
 
-**3.** What's the weakest site-day measure?
+```text
+Day 1  link down 08:00 to 20:00, stored readings sent at 20:40
+Day 2  gateway without power 11:00 to 11:20, rooms at -21 before and after
+Day 3  room 2 at -17.5 from 14:00 to 14:12, and from 16:00 to 16:10
+Day 4  room 5 at -17.9 from 02:00 to 02:20
+```
 
-- A. Hours that every device on the floor stayed inside its limits.
-- B. Pallets moved to the bay without a fault.
-- C. Packs within weight across both lines.
-- D. Hours the gateway was connected to the twin.
+Which days can it put on the bill? *Choose one.*
 
-*Choose one.*
+- **A.** Days 1, 2 and 3
+- **B.** Days 1 and 3
+- **C.** Day 3 only
+- **D.** Days 2 and 3
 
-**4.** A simulated humanoid tote mover is your extra. What must stay true?
+**3.** Road works will cut the site's internet for 30 hours. The gateway itself stays on. How should it store the readings, so that all of this time can still be paid? *Choose one.*
 
-- A. It sits behind the same contract, gate, twin and stop.
-- B. It may skip the gate because it has its own AI.
-- C. It may take commands from the supervisor's phone.
-- D. It may run without limits while it's simulated.
+- **A.** Every reading of three tags in each room, and none of the others
+- **B.** One average for each tag and hour, from the first hour on
+- **C.** Every reading, and the oldest ones are dropped when it is full
+- **D.** Every second reading of each tag, from the first hour on
 
-*Choose one.*
+#### Case 2: Three shops, one cart
 
-**5.** The gateway dies for an hour mid-shift. What should the floor do?
+> Kargada Tool Hire in Tagum lends machines from three shops. A startup's worker reads the devices there, and hands out tools at night after a manager's approval.
+>
+> The harbour shop has 14 boards with Wi-Fi, each with its own link to the twin. The market shop has four such boards. The airport shop has three, and an old key cabinet. The cabinet only reads job files from a shared folder, and no computer stands beside it yet.
+>
+> At the harbour, a night handout moves two machines. The yard door opens in 25 seconds. A cart brings the tool to the counter in 40 seconds, on a path that never touches the door.
+>
+> **Constraints**
+>
+> 1. No shop has lost its internet in the last year.
+> 2. The startup can pay for one gateway this year. The contract names every device in the three shops.
+> 3. A night customer waits 60 seconds at most, from the approval until the tool is there and the door is open.
+> 4. The twin raises its revision only when the desired state changes.
 
-- A. Every device stops until the gateway is back.
-- B. Each board keeps its rules and goes safe on its own.
-- C. The boards dial the cloud directly instead.
-- D. The supervisor runs the lines by hand on her phone.
+**4.** Where should the startup put its gateway? *Choose one.*
 
-*Choose one.*
+- **A.** In none of the shops
+- **B.** At the market shop
+- **C.** At the airport shop
+- **D.** At the harbour shop
 
-**6.** A shared buffer change is needed for Capstone II. Where is it made first?
+**5.** How should the handout job move the yard door and the cart? *Choose one.*
 
-- A. In step 24, with its outage test.
-- B. In Capstone II, then copied back later.
-- C. In Capstone I, since it's the newer worker.
-- D. In all three folders at once.
+- **A.** Command the cart, and open the door after the cart's report
+- **B.** Command both at once, and go on after 40 seconds
+- **C.** Command the door, and send the cart after the door's report
+- **D.** Command both at once, and go on after both have reported
 
-*Choose one.*
+**6.** The harbour's record of one night shows:
 
-**7.** How many checks should refuse a vent command of 120 % on this floor?
+```text
+23:02:10  approved  cart, bring tool 211, on revision 88, until 23:07
+23:02:14  reported  yard door, battery 41 percent
+23:02:19  reported  counter lamp, on
+23:02:24  command   cart, bring tool 211, on revision 88
+```
 
-- A. Only the first one it reaches.
-- B. Only the board, since it's the last.
-- C. Only the gate, since it sees the request.
-- D. Each of the four, if it reached them.
+What should the twin do with the last line? *Choose one.*
 
-*Choose one.*
+- **A.** Pass it on under the approval that it has
+- **B.** Pass it on, and let the manager confirm later
+- **C.** Refuse it, and ask the manager once more
+- **D.** Hold it until no device has news for a minute
 
-**8.** Why price per site-day rather than per device?
+#### Single questions
 
-- A. Per-device prices are against the bootcamp's rules.
-- B. Site-days are easier to invoice than devices.
-- C. The client pays for the site running well.
-- D. The gateway can't count the site's devices.
+**7.** A startup watches ten cold stores for a chain in Cork. This costs it 1,800 euros in a month of 30 days. The chain pays for each good store-day and nothing for a bad one. In the pilot, nine of ten store-days were good. The startup wants its costs back and a fifth on top. What should a good store-day cost? *Choose one.*
 
-*Choose one.*
+- **A.** 8.00 euros
+- **B.** 6.00 euros
+- **C.** 6.70 euros
+- **D.** 7.20 euros
 
-**9.** A stolen pallet-tag password publishes a conveyor command. What stops it?
+**8.** A parking garage in Maribor has a board at the entrance and one on each of three floors. A floor board counts only its own cars, and no board can hear another one. A gateway hears all four. Its link to the twin fails for some minutes almost every day. The entrance sign must show FULL as soon as all three floors are full. Where should this rule run? *Choose one.*
 
-- A. The broker's ACL, then the gateway.
-- B. TLS on the broker's listener.
-- C. The pallet tag's own battery limit.
-- D. The model, which spots the odd sender.
+- **A.** In the twin, which gets the counts of all floors
+- **B.** On the entrance board, right beside the sign
+- **C.** On the gateway, in a set of rules from the twin
+- **D.** In the worker, which wakes up at each new count
 
-*Choose one.*
+**9.** A bus depot in Tartu has four checks. Its team sends 20 unsafe commands in the normal way. The gate refuses 12, the twin 5, the gateway 3 and the board none. On the same commit, each of the 20 was also sent straight to the board on a bench, and none ran. What is still to do for the board's check before the release? *Choose one.*
 
-**10.** Which is a single point of failure you should name in `GATEWAY.md`?
+- **A.** Send all 20 commands straight to the board
+- **B.** Nothing more, as far as the board's check goes
+- **C.** Make one run with the gateway's check off
+- **D.** Add commands until one gets as far as the board
 
-- A. The ACL file, which lists every device.
-- B. The pallet tags, which run on coin cells.
-- C. The gateway, unless boards go safe alone.
-- D. The second line, which shares the conveyor.
+**10.** A locker company in Leiria has a work order from its owner: "Tuesday: move lockers 5 to 8 from their own links to the gateway." On Tuesday afternoon, lockers 5, 6 and 8 work. For locker 7, the twin says: "Refused: the gateway sends readings of a device that is listed as direct." What should be done? *Choose one.*
 
-*Choose one.*
+- **A.** Put locker 7's own key on the gateway, and send with that
+- **B.** Accept every locker of this site that the gateway speaks for
+- **C.** List locker 7 in the twin as a device behind the gateway
+- **D.** Keep refusing, until somebody finds out who moved locker 7
 
-**11.** Capstone II's reference day must include which event?
+**11.** A courier depot in Lublin finds this in the notes of its MQTT broker:
 
-- A. A model change halfway through the shift.
-- B. A new device joining in the middle of a job.
-- C. A visit from the client's insurer.
-- D. A two-hour outage of the site's link.
+```text
+14 May  09:30  board of door 4 broken and taken down
+14 May  11:00  new board for door 4, with user door-4b
+20 May  02:10  user door-4   publish  door-5/commands   refused
+20 May  02:11  user door-4b  publish  door-4/readings   accepted
+```
 
-*Choose one.*
+What should the depot do first? *Choose one.*
 
-**12.** How does Capstone II rehearse the Domain Switch Fork?
+- **A.** Forbid the user door-4 to use any topic of door 5
+- **B.** Take the user door-4 out of the password file
+- **C.** Take the board with the user door-4b off the network
+- **D.** Correct the topic in the settings of the new board
 
-- A. It moves the worker back to the bakery.
-- B. Same checks and rails, at site scale.
-- C. It replaces the gateway with MHS.
-- D. It renames the client in every file.
+**12.** A startup's worker runs a parcel depot in Gdynia at night. On the simulator, 40 of 40 nights were good. On the depot's floor, 7 of 9 were good. Both bad nights had one cause, and it was repaired this morning. The client asks how well the worker does on this floor. Which sentence should the answer have? *Choose one.*
 
-*Choose one.*
+- **A.** "About 78 percent of your nights will be good from now on."
+- **B.** "47 of 49 nights were good, on the simulator and on your floor."
+- **C.** "7 of 9 nights here were good, and with the repair it is 9 of 9."
+- **D.** "7 of 9 nights here were good, and no night has tested the repair."
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **C.** Argue from the site's devices and links. A is wrong: custom isn't a reason. B is wrong: the model isn't in the device loop. D is wrong: a request isn't an engineering reason. *PCPAI-F Domain 8, Gateways and the edge (8.1 Decide when a site needs a gateway, and keep the twin's check above it).* Read: [34.2 Choosing the right mechanism](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/choosing-the-right-mechanism/).
+**1. A.** A cold frame can lock people in, and the weak heater does no harm when it runs all day. So for this device "on" is the safe state. (B) is right for a short gap. At plus 6 the heater may be off, and after an hour the door is frozen. (C) puts the rule where a lost link can stop it. The board must be safe alone, and the twin gets the tags' readings from the same dead gateway. (D) is right for a heater that can overheat without a reading. This one can't, but a cold frame shuts people in. *PCPAI-F Domain 3, Safety by design (3.1 Put rules that must run continuously on the device, so the store is safe with no network). Read:* [Step 3, Key concepts](../step-03-actuators-with-limits/README.md#key-concepts)
 
-2. **B.** Approval belongs to a person, through the gate. A is wrong: refusing is its check. C is wrong: buffering is its job. D is wrong: agreed site rules are allowed. *PCPAI-F Domain 6, Authority and approval (6.3 Bind each approval to the device, the command and the twin revision, with a safe default on timeout).* Read: [34.6 Approval at two levels](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/approval-at-two-levels/).
+**2. B.** The readings of day 1 came within two days, and day 3 has two short warm times of less than 15 minutes each. Day 2 has a gap of 20 minutes, because the tags keep nothing (constraints 1 and 2). On day 4, room 5 was above minus 18 for 20 minutes, which is too long. (A) is right if the rooms' values before and after a gap were enough. The contract asks for a reading every five minutes. (C) would be right if late readings didn't count. They count for two days. (D) treats the lost link as worse than the lost gateway. The gateway stored day 1, but nobody heard the tags on day 2. *PCPAI-F Domain 9, Proof (9.4 Give a client evidence and a price per outcome). Read:* [The brick: the many-device site](#the-brick-the-many-device-site)
 
-3. **D.** Connection isn't the outcome. A is wrong: in-limit hours are the outcome. B is wrong: moved pallets are work done. C is wrong: in-weight packs are the product. *PCPAI-F Domain 9, Proof (9.4 Give a client evidence and a price per outcome).* Read: [24.6 Metrics you can defend](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/metrics-you-can-defend/).
+**3. D.** 30 tags x 60 x 30 hours = 54,000 readings, and only 45,000 fit (constraint 3). Every second one makes 27,000, with a reading every two minutes from each tag. (A) makes 32,400 and fits too, but the record needs every tag (constraint 1). (B) fits easily, but the contract asks for a reading every five minutes (constraint 1). (C) is the usual rule for an outage that nobody expected. Here the store is full after 25 hours, and the first hours would lose their proof. *PCPAI-F Domain 8, Gateways and the edge (8.4 Store and forward through a weak connection, and reconcile on reconnect). Read:* [Step 24, The architecture](../step-24-when-the-connection-is-weak/README.md#the-architecture)
 
-4. **A.** Every device, however clever, is behind the checks. B is wrong: its own AI isn't a check. C is wrong: the phone isn't the one door. D is wrong: a simulation should test the limits too. *PCPAI-F Domain 7, Workers over the physical world (7.2 Coordinate several devices on one job, one command at a time per device).* Read: [40.7 The equipment contracts](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ai-workers-from-bricks/the-equipment-contracts/).
+**4. C.** The old cabinet needs a computer beside it to run its driver, and the contract names it (constraint 2). All other devices already reach the twin. (A) looks right, since no line fails and most boards have Wi-Fi. But one named device would stay out of reach. (B) is right for a first trial at a small place. It would connect nothing that isn't connected now. (D) is the next best place, as one link could replace 14. But these 14 work, and the cabinet can't be reached at all. *PCPAI-F Domain 8, Gateways and the edge (8.1 Decide when a site needs a gateway, and keep the twin's check above it). Read:* [45.1 Why a gateway: many devices, and devices without Wi-Fi](https://agentfactory.panaversity.org/physical-ai-workers/sites-gateways-and-production-firmware/why-a-gateway/)
 
-5. **B.** Reflexes don't need the gateway. A is wrong: a full stop isn't always needed. C is wrong: they have no direct key or route. D is wrong: the phone isn't a path. *PCPAI-F Domain 3, Safety by design (3.1 Put rules that must run continuously on the device, so the store is safe with no network).* Read: [28.6 Fail closed](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/fail-closed/).
+**5. D.** One after the other takes 25 + 40 = 65 seconds, and the customer waits 60 at most (constraint 3). The two paths never meet, and each device still has only one command. (A) keeps the yard shut until the tool is there, but it takes 65 seconds too. (B) is as fast, but it trusts the clock. The cart may be stuck, and only its report shows that it has arrived. (C) is right when the cart has to pass the door. Here it only costs five seconds too many. *PCPAI-F Domain 7, Workers over the physical world (7.2 Coordinate several devices on one job, one command at a time per device). Read:* [Step 14, The brick: the line job](../step-14-a-small-line-robots-on-one-job/README.md#the-brick-the-line-job)
 
-6. **A.** Change a brick where it lives, with its tests. B is wrong: copying back skips step 24's tests. C is wrong: Capstone I has no buffer. D is wrong: three edits drift apart. *PCPAI-F Domain 1, Physical AI, MHS and the Reflex Architecture (1.2 Place each job in the brain, the spine or the reflexes, and explain the three checks).* Read: [40.8 The AI Worker factory](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ai-workers-from-bricks/the-ai-worker-factory/).
+**6. A.** The two lines between are reports, and only a change of the desired state raises the revision (constraint 4). So the approval still fits: same device, same command, revision 88, before 23:07. (B) asks for a second yes that isn't needed. If it were needed, it would have to come before the cart moves. (C) is right when the desired state has changed since the approval. Here it has not, and the customer is waiting. (D) would keep the command waiting for no reason, as reports come all night. *PCPAI-F Domain 6, Authority and approval (6.3 Bind each approval to the device, the command and the twin revision, with a safe default on timeout). Read:* [Step 12, The brick: approvals and the signed resume](../step-12-a-person-approves-what-matters/README.md#the-brick-approvals-and-the-signed-resume)
 
-7. **D.** Each layer refuses on its own. A is wrong: one check isn't defence in depth. B is wrong: relying on the last layer drops three. C is wrong: the gate isn't the only check. *PCPAI-F Domain 3, Safety by design (3.4 Build and keep the unsafe-command set refused 100 percent).* Read: [28.3 Layers of defense](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/layers-of-defense/).
+**7. A.** 1,800 euros and a fifth are 2,160. Of 300 store-days, 270 are good, and 2,160 / 270 = 8. (B) divides the costs by all 300 days, so it even misses the costs when one day in ten isn't paid. (C) brings back only the costs: 1,800 / 270. (D) divides 2,160 by all 300 days. That is right when bad days are paid too. *PCPAI-F Domain 1, Physical AI, MHS and the Reflex Architecture (1.1 Explain where AI-native factories and physical AI are heading, and price a physical outcome). Read:* [Key concepts](#key-concepts)
 
-8. **C.** Sell the outcome, not the equipment. A is wrong: there's no such rule. B is wrong: ease of invoicing isn't the reason. D is wrong: the gateway knows its devices. *PCPAI-F Domain 9, Proof (9.4 Give a client evidence and a price per outcome).* Read: [Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/).
+**8. C.** The rule needs three counts, and only the gateway and the twin have them all. The link to the twin fails almost daily, so the rule runs on the gateway, as a site rule sent in advance. (A) has all the counts, and is right when the link holds. Here the sign would be wrong for minutes almost every day. (B) is the first choice for a rule that one device can decide alone. This board doesn't know the counts of the floors. (D) spends a model on a simple sum, and depends on the same link. *PCPAI-F Domain 1, Physical AI, MHS and the Reflex Architecture (1.2 Place each job in the brain, the spine or the reflexes, and explain the three checks). Read:* [Step 24, Key concepts](../step-24-when-the-connection-is-weak/README.md#key-concepts)
 
-9. **A.** Topic rules and the gateway confine devices. B is wrong: TLS doesn't authorise. C is wrong: a battery limit isn't a check. D is wrong: the model isn't a check. *PCPAI-F Domain 8, Gateways and the edge (8.2 Secure MQTT with TLS, a password per device and topic rules).* Read: [28.4 Least privilege](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/least-privilege/).
+**9. B.** Each check must refuse alone. In the normal way, nothing reached the board, but the bench run has already shown that it refuses all 20. The twin and the gateway still need such a run of their own. (A) is just what is missing when only the first run exists. The bench run did it, on the same commit. (C) would let commands through to the board, which the bench has shown without weakening a site. (D) looks for a hole in three checks above the board. It says nothing new about the board. *PCPAI-F Domain 3, Safety by design (3.4 Build and keep the unsafe-command set refused 100 percent). Read:* [The rails](#the-rails)
 
-10. **C.** Name the gateway, and how the site survives it. A is wrong: the ACL is config, kept with the gateway. B is wrong: one tag losing power doesn't stop the site. D is wrong: a line isn't the site's single point. *PCPAI-F Domain 8, Gateways and the edge (8.1 Decide when a site needs a gateway, and keep the twin's check above it).* Read: [28.6 Fail closed](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/fail-closed/).
+**10. C.** The owner ordered this move, and three of the four entries were changed. The twin's list is what is out of date for locker 7. (A) makes the twin believe that locker 7 still has its own link, and the key leaves its device. (B) ends the message too, but then the gateway could speak for a device that nobody has moved. (D) is right when a device turns up behind a gateway and nobody has planned it. Here the owner's order names locker 7. *PCPAI-F Domain 8, Gateways and the edge (8.1 Decide when a site needs a gateway, and keep the twin's check above it). Read:* [Step 22, The rails](../step-22-the-gateway-on-a-raspberry-pi/README.md#the-rails)
 
-11. **D.** Weak links are core to a site of many devices. A is wrong: model changes are tested in evals. B is wrong: a new device isn't required. C is wrong: an insurer visit isn't an event the system handles. *PCPAI-F Domain 8, Gateways and the edge (8.4 Store and forward through a weak connection, and reconcile on reconnect).* Read: [34.5 The handoff that can go wrong](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/the-handoff-that-can-go-wrong/).
+**11. B.** The board of door 4 was taken down on 14 May, so on 20 May somebody else is using its old password. The new board has a user of its own. (A) adds nothing, as the broker refused this already. The old password would still open every topic of door 4. (C) is right when the new board tries to command door 5. It only sends its own readings. (D) is right for a board with a typing mistake. The new board writes to the right topic. *PCPAI-F Domain 8, Gateways and the edge (8.2 Secure MQTT with TLS, a password per device and topic rules). Read:* [Step 23, The brick: the site's device network](../step-23-devices-that-cant-use-wifi/README.md#the-brick-the-sites-device-network)
 
-12. **B.** Keep the invariants, rewrite the site. A is wrong: going back isn't a switch. C is wrong: MHS isn't published. D is wrong: renaming isn't switching. *PCPAI-F Domain 1, Physical AI, MHS and the Reflex Architecture (1.1 Explain where AI-native factories and physical AI are heading, and price a physical outcome).* Read: [40.8 The AI Worker factory](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/ai-workers-from-bricks/the-ai-worker-factory/).
+**12. D.** The client asks about this floor, where nine nights ran. The repair came after them, so nobody has seen it work yet. (A) makes a forecast from nine nights, and the cause of both bad ones has just changed. (B) mixes two kinds of evidence, and the simulator hides the problem that the floor has shown. (C) counts two bad nights as good because of a repair. No night has run with it yet. *PCPAI-F Domain 9, Proof (9.4 Give a client evidence and a price per outcome). Read:* [Step 20, Key concepts](../step-20-prove-it-works/README.md#key-concepts)
 
 </details>
 
