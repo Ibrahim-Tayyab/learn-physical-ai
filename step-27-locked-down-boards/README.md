@@ -1,5 +1,7 @@
 # Step 27: Locked-Down Boards
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 27` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 A board on a site can be picked up, carried away and read. This step locks it down: secure boot so it runs only your signed firmware, flash encryption so its key and settings can't be read off the chip, a key per device made and registered at the bench, and debug and download access closed. Several of these settings are burned into eFuses and can never be undone, so you rehearse every one in QEMU and with ESP-IDF's virtual eFuses first, and lock a real board only if you choose to.
 
 > 🥖 **Sunrise Bakery's ask:** Nadia's insurer asked what happens if someone walks out of the store with the board. She wants to know that it can't be used to reach the twin, can't be reflashed with someone else's firmware, and gives away nothing about the bakery's network.
@@ -66,7 +68,7 @@ Secure boot and flash encryption configured and rehearsed in QEMU with emulated 
 
 ## Build it with Claude Code
 
-> 🧭 Work in the **Code** tab of Claude Desktop on your fork's local folder ([set up once](../docs/your-coding-agent-and-github-desktop.md)); on Windows, start it as a WSL session ([your system](../docs/set-up-your-computer.md)). Start each step in a **new session in Plan mode**, read Claude's plan before you accept edits, and approve each command it runs. Every instruction below has a prompt to copy: paste it as written, then question the answer. Claude never commits or pushes; you review the diff and commit in GitHub Desktop. This is a hard bootcamp: when a prompt's result fails a test, don't move on; ask Claude why, read the code it names, and fix it before the next instruction ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). To stretch yourself, write your own prompt first and compare ([how](../docs/writing-your-own-brief.md)). **Save time:** one way of running the board is enough in each step (the laptop board, unless an instruction needs the chip, then QEMU, Wokwi or the bench), and an instruction marked **Go further** is optional and not graded.
+> 🧭 Work in the **Code** tab of Claude Desktop on your fork's local folder ([set up once](../docs/your-coding-agent-and-github-desktop.md)); on Windows, start it as a WSL session ([your system](../docs/set-up-your-computer.md)). Start each step in a **new session in Plan mode**, read Claude's plan before you accept edits, and approve each command it runs. Every instruction below has a prompt: Claude explains it and runs it with you, or you paste it as written. Then question the answer. Claude never commits or pushes; you review the diff and commit in GitHub Desktop. This is a hard bootcamp: when a prompt's result fails a test, don't move on; ask Claude why, read the code it names, and fix it before the next instruction ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). To stretch yourself, write your own prompt first and compare ([how](../docs/writing-your-own-brief.md)). **Save time:** one way of running the board is enough in each step (the laptop board, unless an instruction needs the chip, then QEMU, Wokwi or the bench), and an instruction marked **Go further** is optional and not graded.
 
 ### What good looks like
 
@@ -158,6 +160,14 @@ Use the work-checker skill on step-27-locked-down-boards. Then run cargo test in
 ## Acceptance: tests and evals
 
 **Secure boot:** unsigned images refused in the rehearsal. **Secrets:** no key or password readable from the flash image. **Keys:** one per board, made on the board, revocable at once. **Unsafe set:** 100% refused, with the stolen-board attempts. **The reference day:** holds on the locked-down rehearsal board.
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Tell me that somebody has carried a board home and has a week to study it. Ask me what they can read, what they can change and which step I can never undo. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

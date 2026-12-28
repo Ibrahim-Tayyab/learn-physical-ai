@@ -1,5 +1,7 @@
 # Step 01: The Flour Store and Its Day
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 01` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 You meet the flour store before you control it. You copy your worker in from Part III, wire the store on the laptop board (and in Wokwi or on the bench), read the reference day until you can say what must be true at each event, and write the architecture you will build: the brain, the spine and the reflexes. You also meet the Model Hardware Standard, the shape every later step builds toward. Nothing moves yet.
 
 > 🥖 **Sunrise Bakery's ask:** Nadia wants the Gulberg flour store kept in range and the bin never run dry. Before Ledger Desk promises that, it needs a store it can see: every part on a known pin, every reading with a meaning, and a day that says what good looks like.
@@ -65,7 +67,7 @@ Your worker copied in under `cloud/`; the flour store wired on the laptop board 
 
 ## Build it with Claude Code
 
-> 🧭 Work in the **Code** tab of Claude Desktop on your fork's local folder ([set up once](../docs/your-coding-agent-and-github-desktop.md)); on Windows, start it as a WSL session ([your system](../docs/set-up-your-computer.md)). Start each step in a **new session in Plan mode**, read Claude's plan before you accept edits, and approve each command it runs. Every instruction below has a prompt to copy: paste it as written, then question the answer. Claude never commits or pushes; you review the diff and commit in GitHub Desktop. This is a hard bootcamp: when a prompt's result fails a test, don't move on; ask Claude why, read the code it names, and fix it before the next instruction ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). To stretch yourself, write your own prompt first and compare ([how](../docs/writing-your-own-brief.md)). **Save time:** one way of running the board is enough in each step (the laptop board, unless an instruction needs the chip, then QEMU, Wokwi or the bench), and an instruction marked **Go further** is optional and not graded.
+> 🧭 Work in the **Code** tab of Claude Desktop on your fork's local folder ([set up once](../docs/your-coding-agent-and-github-desktop.md)); on Windows, start it as a WSL session ([your system](../docs/set-up-your-computer.md)). Start each step in a **new session in Plan mode**, read Claude's plan before you accept edits, and approve each command it runs. Every instruction below has a prompt: Claude explains it and runs it with you, or you paste it as written. Then question the answer. Claude never commits or pushes; you review the diff and commit in GitHub Desktop. This is a hard bootcamp: when a prompt's result fails a test, don't move on; ask Claude why, read the code it names, and fix it before the next instruction ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). To stretch yourself, write your own prompt first and compare ([how](../docs/writing-your-own-brief.md)). **Save time:** one way of running the board is enough in each step (the laptop board, unless an instruction needs the chip, then QEMU, Wokwi or the bench), and an instruction marked **Go further** is optional and not graded.
 
 ### What good looks like
 
@@ -154,6 +156,14 @@ Use the work-checker skill on step-01-the-flour-store-and-its-day. Then run carg
 ## Acceptance: tests and evals
 
 **Tests:** your worker's own tests still pass after the copy; `cargo test` runs (no rules yet); the laptop board prints the 07:30 readings with units and time. No evals yet.
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Ask me what could go wrong in a flour store when nobody is there. Then ask me which decisions belong on the board, which in the cloud and which to a person. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

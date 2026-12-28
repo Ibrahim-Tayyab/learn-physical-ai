@@ -1,5 +1,7 @@
 # Step 05: Devices on the Network
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 05` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 The store gets a link. The board joins Wi-Fi and opens a secure WebSocket to a first Cloudflare Worker, with the server's certificate checked against ESP-IDF's certificate bundle. Readings travel in small JSON envelopes, pings keep the link alive, and when the link drops the board reconnects with backoff while its own rules keep running. The cloud can now hear the store; it can't yet tell it anything.
 
 > 🥖 **Sunrise Bakery's ask:** Nadia wants to see the store from her phone without driving to Gulberg. Ledger Desk has to get the readings out of the store, over the bakery's ordinary Wi-Fi, without making the store depend on that Wi-Fi to stay safe.
@@ -64,7 +66,7 @@ A first Worker (`pai-step-05-link`) that accepts WebSocket connections at `/devi
 
 ## Build it with Claude Code
 
-> 🧭 Work in the **Code** tab of Claude Desktop on your fork's local folder ([set up once](../docs/your-coding-agent-and-github-desktop.md)); on Windows, start it as a WSL session ([your system](../docs/set-up-your-computer.md)). Start each step in a **new session in Plan mode**, read Claude's plan before you accept edits, and approve each command it runs. Every instruction below has a prompt to copy: paste it as written, then question the answer. Claude never commits or pushes; you review the diff and commit in GitHub Desktop. This is a hard bootcamp: when a prompt's result fails a test, don't move on; ask Claude why, read the code it names, and fix it before the next instruction ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). To stretch yourself, write your own prompt first and compare ([how](../docs/writing-your-own-brief.md)). **Save time:** one way of running the board is enough in each step (the laptop board, unless an instruction needs the chip, then QEMU, Wokwi or the bench), and an instruction marked **Go further** is optional and not graded.
+> 🧭 Work in the **Code** tab of Claude Desktop on your fork's local folder ([set up once](../docs/your-coding-agent-and-github-desktop.md)); on Windows, start it as a WSL session ([your system](../docs/set-up-your-computer.md)). Start each step in a **new session in Plan mode**, read Claude's plan before you accept edits, and approve each command it runs. Every instruction below has a prompt: Claude explains it and runs it with you, or you paste it as written. Then question the answer. Claude never commits or pushes; you review the diff and commit in GitHub Desktop. This is a hard bootcamp: when a prompt's result fails a test, don't move on; ask Claude why, read the code it names, and fix it before the next instruction ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). To stretch yourself, write your own prompt first and compare ([how](../docs/writing-your-own-brief.md)). **Save time:** one way of running the board is enough in each step (the laptop board, unless an instruction needs the chip, then QEMU, Wokwi or the bench), and an instruction marked **Go further** is optional and not graded.
 
 ### What good looks like
 
@@ -153,6 +155,14 @@ Use the work-checker skill on step-05-devices-on-the-network. Then run cargo tes
 ## Acceptance: tests and evals
 
 **Tests:** the shared samples pass and fail alike in Zod and serde; `cargo test` covers backoff (first wait, growth, cap, jitter range); a Vitest test sends the Worker a malformed envelope and gets a clear refusal. **Evals:** none yet. **The reference day:** 07:30 reaches the Worker; 12:30 holds with the network unplugged.
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Ask me how the board knows that it is talking to my server and not to somebody else's. Then ask me what forty boards do when the network comes back at the same moment. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

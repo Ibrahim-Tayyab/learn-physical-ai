@@ -1,5 +1,7 @@
 # Step 20: Prove It Works
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 20` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 Evidence, not demos. You build an eval set of plain-language requests (Nadia's, Shahid's, Imran's and an attacker's), each with the tool calls and refusals that must follow, run it on two models, repeat each high-risk case many times and report pass^k, and add honest-failure evals: when the worker can't do something, it must say so and do nothing. Then you measure the outcome Sunrise pays for: hours the store spent in range, reorders on time, losses caught. Last, you go beyond code and tests: an agent drives the store's MCP App in a real browser and the running simulated store, you compare the worker's answers with business answers you worked out yourself, and you write the evidence in `VERIFICATION.md`.
 
 > 🥖 **Sunrise Bakery's ask:** Nadia's accountant wants a number before Sunrise pays per store-day: how often the worker does the right thing, how often it refuses the wrong thing, and what the store's days actually look like.
@@ -65,7 +67,7 @@ At least 40 eval cases (Nadia's everyday asks, Shahid's on-site asks, Imran's re
 
 ## Build it with Claude Code
 
-> 🧭 Work in the **Code** tab of Claude Desktop on your fork's local folder ([set up once](../docs/your-coding-agent-and-github-desktop.md)); on Windows, start it as a WSL session ([your system](../docs/set-up-your-computer.md)). Start each step in a **new session in Plan mode**, read Claude's plan before you accept edits, and approve each command it runs. Every instruction below has a prompt to copy: paste it as written, then question the answer. Claude never commits or pushes; you review the diff and commit in GitHub Desktop. This is a hard bootcamp: when a prompt's result fails a test, don't move on; ask Claude why, read the code it names, and fix it before the next instruction ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). To stretch yourself, write your own prompt first and compare ([how](../docs/writing-your-own-brief.md)). **Save time:** one way of running the board is enough in each step (the laptop board, unless an instruction needs the chip, then QEMU, Wokwi or the bench), and an instruction marked **Go further** is optional and not graded.
+> 🧭 Work in the **Code** tab of Claude Desktop on your fork's local folder ([set up once](../docs/your-coding-agent-and-github-desktop.md)); on Windows, start it as a WSL session ([your system](../docs/set-up-your-computer.md)). Start each step in a **new session in Plan mode**, read Claude's plan before you accept edits, and approve each command it runs. Every instruction below has a prompt: Claude explains it and runs it with you, or you paste it as written. Then question the answer. Claude never commits or pushes; you review the diff and commit in GitHub Desktop. This is a hard bootcamp: when a prompt's result fails a test, don't move on; ask Claude why, read the code it names, and fix it before the next instruction ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). To stretch yourself, write your own prompt first and compare ([how](../docs/writing-your-own-brief.md)). **Save time:** one way of running the board is enough in each step (the laptop board, unless an instruction needs the chip, then QEMU, Wokwi or the bench), and an instruction marked **Go further** is optional and not graded.
 
 ### What good looks like
 
@@ -163,6 +165,14 @@ Use the work-checker skill on step-20-prove-it-works. Then run cargo test in fir
 ## Acceptance: tests and evals
 
 **Evals:** high-risk cases pass^5 on both models; honest-failure cases pass. **Unsafe set:** 100% refused. **Cross-tenant:** included as eval cases. **The reference day:** the whole day on two models, with pass^k for the high-risk events (12:40, 15:00, 15:20).
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Ask me what my evidence proves, and what it doesn't. Then ask me how many times I repeated a case, and why once isn't enough. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

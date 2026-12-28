@@ -1,5 +1,7 @@
 # Step 19: From Simulator to the Bench
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 19` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 The same firmware meets a second world. On the Kit track you flash a real ESP32-S3 and wire the store on the bench; on the Virtual track you run a second simulated board with a fault-injection harness for the things simulators hide (a loose wire, a brownout, a crossed pin, a stuck servo, a noisy sensor, a wrong reference file). Six bench faults must be caught before anything moves. The Pico 2 W build becomes a tested second board in CI. Every gap between simulation and reality goes in a sim-to-real log.
 
 > 🥖 **Sunrise Bakery's ask:** Before Ledger Desk installs the board at Gulberg, Nadia wants to know it behaves on real hardware the way it did on the laptop, and what happens when Shahid knocks a wire loose.
@@ -61,7 +63,7 @@ A power-on self-test for six faults (sensor missing, sensor stuck or impossible,
 
 ## Build it with Claude Code
 
-> 🧭 Work in the **Code** tab of Claude Desktop on your fork's local folder ([set up once](../docs/your-coding-agent-and-github-desktop.md)); on Windows, start it as a WSL session ([your system](../docs/set-up-your-computer.md)). Start each step in a **new session in Plan mode**, read Claude's plan before you accept edits, and approve each command it runs. Every instruction below has a prompt to copy: paste it as written, then question the answer. Claude never commits or pushes; you review the diff and commit in GitHub Desktop. This is a hard bootcamp: when a prompt's result fails a test, don't move on; ask Claude why, read the code it names, and fix it before the next instruction ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). To stretch yourself, write your own prompt first and compare ([how](../docs/writing-your-own-brief.md)). **Save time:** one way of running the board is enough in each step (the laptop board, unless an instruction needs the chip, then QEMU, Wokwi or the bench), and an instruction marked **Go further** is optional and not graded.
+> 🧭 Work in the **Code** tab of Claude Desktop on your fork's local folder ([set up once](../docs/your-coding-agent-and-github-desktop.md)); on Windows, start it as a WSL session ([your system](../docs/set-up-your-computer.md)). Start each step in a **new session in Plan mode**, read Claude's plan before you accept edits, and approve each command it runs. Every instruction below has a prompt: Claude explains it and runs it with you, or you paste it as written. Then question the answer. Claude never commits or pushes; you review the diff and commit in GitHub Desktop. This is a hard bootcamp: when a prompt's result fails a test, don't move on; ask Claude why, read the code it names, and fix it before the next instruction ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). To stretch yourself, write your own prompt first and compare ([how](../docs/writing-your-own-brief.md)). **Save time:** one way of running the board is enough in each step (the laptop board, unless an instruction needs the chip, then QEMU, Wokwi or the bench), and an instruction marked **Go further** is optional and not graded.
 
 ### What good looks like
 
@@ -152,6 +154,14 @@ Use the work-checker skill on step-19-from-simulator-to-the-bench. Then run carg
 ## Acceptance: tests and evals
 
 **Tests:** `cargo test` for the self-test; the Pico 2 W job in CI. **Unsafe set:** add a command sent while the self-test is failing; refused by the twin and the board. **Cross-tenant:** unchanged suite passes. **The reference day:** holds on the bench or the second simulated board.
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Ask me what was different on the bench, or what I expect to be different if I stayed on the simulator. Then ask me what I would check before I connected the power. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

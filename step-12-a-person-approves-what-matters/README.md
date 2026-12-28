@@ -1,5 +1,7 @@
 # Step 12: A Person Approves What Matters
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 12` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 Some requests need a person. You add approval by MCP elicitation, bound to the exact device, command and twin revision the person saw, so an approval can't be reused for something else or for a store that has changed. Shahid gets an approve button on site. After a stop, the only remote way back is a **resume signed with Shahid's own key**, which the board verifies itself. If nobody answers, the safe default wins. Milestone 3 ends with a defence.
 
 > 🥖 **Sunrise Bakery's ask:** Nadia wants the worker to ask her before it closes the vent in the afternoon or orders flour, and to show her exactly what she is approving. Shahid wants to approve from the store when he can see it, and to be the only one who can restart after he presses stop, even from home.
@@ -63,7 +65,7 @@ Policy rules that mark some requests "needs approval"; elicitation in form mode 
 
 ## Build it with Claude Code
 
-> 🧭 Work in the **Code** tab of Claude Desktop on your fork's local folder ([set up once](../docs/your-coding-agent-and-github-desktop.md)); on Windows, start it as a WSL session ([your system](../docs/set-up-your-computer.md)). Start each step in a **new session in Plan mode**, read Claude's plan before you accept edits, and approve each command it runs. Every instruction below has a prompt to copy: paste it as written, then question the answer. Claude never commits or pushes; you review the diff and commit in GitHub Desktop. This is a hard bootcamp: when a prompt's result fails a test, don't move on; ask Claude why, read the code it names, and fix it before the next instruction ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). To stretch yourself, write your own prompt first and compare ([how](../docs/writing-your-own-brief.md)). **Save time:** one way of running the board is enough in each step (the laptop board, unless an instruction needs the chip, then QEMU, Wokwi or the bench), and an instruction marked **Go further** is optional and not graded.
+> 🧭 Work in the **Code** tab of Claude Desktop on your fork's local folder ([set up once](../docs/your-coding-agent-and-github-desktop.md)); on Windows, start it as a WSL session ([your system](../docs/set-up-your-computer.md)). Start each step in a **new session in Plan mode**, read Claude's plan before you accept edits, and approve each command it runs. Every instruction below has a prompt: Claude explains it and runs it with you, or you paste it as written. Then question the answer. Claude never commits or pushes; you review the diff and commit in GitHub Desktop. This is a hard bootcamp: when a prompt's result fails a test, don't move on; ask Claude why, read the code it names, and fix it before the next instruction ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). To stretch yourself, write your own prompt first and compare ([how](../docs/writing-your-own-brief.md)). **Save time:** one way of running the board is enough in each step (the laptop board, unless an instruction needs the chip, then QEMU, Wokwi or the bench), and an instruction marked **Go further** is optional and not graded.
 
 ### What good looks like
 
@@ -154,6 +156,14 @@ Use the work-checker skill on step-12-a-person-approves-what-matters. Then run c
 ## Acceptance: tests and evals
 
 **Tests:** Vitest for binding, expiry, the revision check and the fallback; `cargo test` for the button and the signature checks. **Unsafe set:** new cases (a replayed approval, an approval for a changed revision, an agent's resume, a replayed signed resume) refused 100%. **Cross-tenant:** Bilal can't approve Sunrise's requests. **The reference day:** 13:20, 15:00, 15:20 and 15:30 hold.
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Ask me what exactly a person approves: the idea or this one command. Then ask me what happens if the store changes between the question and the yes. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

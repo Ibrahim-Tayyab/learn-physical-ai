@@ -1,5 +1,7 @@
 # Step 10: Devices on the MCP Server
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 10` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 The worker meets the store through the door it already uses for everything else: your MCP server. You add three device tools, discover, read and request, written for a model to use well, behind the equipment contract from step 9. A request is a request, not a command: it goes through the twin and comes back done, refused, pending or expired, with a reason the model can explain to Nadia. You test the tools in Claude and in ChatGPT.
 
 > 🥖 **Sunrise Bakery's ask:** Nadia wants to ask "how is the flour store?" in the same chat where she approves payments, and get a straight answer, not a dashboard. And when she asks for something the store won't do, she wants to hear why in plain words.
@@ -60,7 +62,7 @@ The three device tools on your MCP server, with schemas, annotations and text an
 
 ## Build it with Claude Code
 
-> 🧭 Work in the **Code** tab of Claude Desktop on your fork's local folder ([set up once](../docs/your-coding-agent-and-github-desktop.md)); on Windows, start it as a WSL session ([your system](../docs/set-up-your-computer.md)). Start each step in a **new session in Plan mode**, read Claude's plan before you accept edits, and approve each command it runs. Every instruction below has a prompt to copy: paste it as written, then question the answer. Claude never commits or pushes; you review the diff and commit in GitHub Desktop. This is a hard bootcamp: when a prompt's result fails a test, don't move on; ask Claude why, read the code it names, and fix it before the next instruction ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). To stretch yourself, write your own prompt first and compare ([how](../docs/writing-your-own-brief.md)). **Save time:** one way of running the board is enough in each step (the laptop board, unless an instruction needs the chip, then QEMU, Wokwi or the bench), and an instruction marked **Go further** is optional and not graded.
+> 🧭 Work in the **Code** tab of Claude Desktop on your fork's local folder ([set up once](../docs/your-coding-agent-and-github-desktop.md)); on Windows, start it as a WSL session ([your system](../docs/set-up-your-computer.md)). Start each step in a **new session in Plan mode**, read Claude's plan before you accept edits, and approve each command it runs. Every instruction below has a prompt: Claude explains it and runs it with you, or you paste it as written. Then question the answer. Claude never commits or pushes; you review the diff and commit in GitHub Desktop. This is a hard bootcamp: when a prompt's result fails a test, don't move on; ask Claude why, read the code it names, and fix it before the next instruction ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). To stretch yourself, write your own prompt first and compare ([how](../docs/writing-your-own-brief.md)). **Save time:** one way of running the board is enough in each step (the laptop board, unless an instruction needs the chip, then QEMU, Wokwi or the bench), and an instruction marked **Go further** is optional and not graded.
 
 ### What good looks like
 
@@ -149,6 +151,14 @@ Use the work-checker skill on step-10-devices-on-the-mcp-server. Then run cargo 
 ## Acceptance: tests and evals
 
 **Tests:** Vitest for every tool and every answer, in the Workers runtime. **Cross-tenant:** a Crescent Sweets user can't discover, read or request Sunrise's devices. **Evals:** your first three plain-language cases in `evals/cases/` (step 20 grows them). **The reference day:** 07:30 ("how is the store?") and 12:40 (refused, explained) in Claude and ChatGPT.
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Ask me why the tool says "request" and not "command". Then ask me what the worker learns when it is refused, and what it should do next. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

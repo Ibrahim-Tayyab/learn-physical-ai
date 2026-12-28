@@ -1,5 +1,7 @@
 # Step 18: Ready for MHS
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 18` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 This step makes the store ready for the Model Hardware Standard without claiming more than anyone knows. Everything MHS-shaped goes behind one adapter module. Claude writes drivers from reference files, as MHS describes, for three new machines: a legacy machine that only reads and writes job files in a folder, a vendor's C SDK, and an OPC UA server. You write a field-by-field map from your reference file to what Anthropic and Arm have published, compare OPC UA and Arm's Device Connect, and rehearse the `mhs-port` runbook you'd follow the day a specification appears.
 
 > 🥖 **Sunrise Bakery's ask:** A flour mill that supplies Metro Flour has asked whether Ledger Desk's worker could watch its older machines too: a bagging machine that only drops job files in a folder, a weigher with a vendor C library, and a silo controller that speaks OPC UA. Nadia also wants to know what changes for Sunrise when MHS ships.
@@ -65,7 +67,7 @@ One adapter module on each side; three drivers written by Claude from reference 
 
 ## Build it with Claude Code
 
-> 🧭 Work in the **Code** tab of Claude Desktop on your fork's local folder ([set up once](../docs/your-coding-agent-and-github-desktop.md)); on Windows, start it as a WSL session ([your system](../docs/set-up-your-computer.md)). Start each step in a **new session in Plan mode**, read Claude's plan before you accept edits, and approve each command it runs. Every instruction below has a prompt to copy: paste it as written, then question the answer. Claude never commits or pushes; you review the diff and commit in GitHub Desktop. This is a hard bootcamp: when a prompt's result fails a test, don't move on; ask Claude why, read the code it names, and fix it before the next instruction ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). To stretch yourself, write your own prompt first and compare ([how](../docs/writing-your-own-brief.md)). **Save time:** one way of running the board is enough in each step (the laptop board, unless an instruction needs the chip, then QEMU, Wokwi or the bench), and an instruction marked **Go further** is optional and not graded.
+> 🧭 Work in the **Code** tab of Claude Desktop on your fork's local folder ([set up once](../docs/your-coding-agent-and-github-desktop.md)); on Windows, start it as a WSL session ([your system](../docs/set-up-your-computer.md)). Start each step in a **new session in Plan mode**, read Claude's plan before you accept edits, and approve each command it runs. Every instruction below has a prompt: Claude explains it and runs it with you, or you paste it as written. Then question the answer. Claude never commits or pushes; you review the diff and commit in GitHub Desktop. This is a hard bootcamp: when a prompt's result fails a test, don't move on; ask Claude why, read the code it names, and fix it before the next instruction ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). To stretch yourself, write your own prompt first and compare ([how](../docs/writing-your-own-brief.md)). **Save time:** one way of running the board is enough in each step (the laptop board, unless an instruction needs the chip, then QEMU, Wokwi or the bench), and an instruction marked **Go further** is optional and not graded.
 
 ### What good looks like
 
@@ -157,6 +159,14 @@ Use the work-checker skill on step-18-ready-for-mhs. Then run cargo test in firm
 ## Acceptance: tests and evals
 
 **Tests:** the architecture check; tests for each driver's limits and errors. **Unsafe set:** add an out-of-limit bag weight, a valve setpoint of 120%, a weigher reply carrying instructions, and a job file dropped straight in the folder past the gate; all refused. **Cross-tenant:** the mill's machines belong to a third test company and never mix with Sunrise's. **The reference day:** still holds after the move to the adapter.
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Ask me what I may honestly say about MHS today, and what I may not. Then ask me what I would have to change when the specification is published. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

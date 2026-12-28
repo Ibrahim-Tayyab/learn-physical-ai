@@ -1,5 +1,7 @@
 # Step 21: Capstone I: The Physical Factory
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 21` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 Capstone I moves everything you built for the flour store to another industry. You pick a small physical operation (by default a spice-packing line: a belt, a weigher, a reject flap and a counter), write its reference file and its reference day, and build its physical worker from your own bricks, with one board straight to the cloud and no gateway. You price it per outcome, prove it with evals, and defend it. It ends Milestone 5 and is your first rehearsal of the Domain Switch Fork.
 
 > 🥖 **Sunrise Bakery's ask:** Ledger Desk's next client is a small packing business that has heard about Sunrise's flour store. It doesn't want sensors either: it wants every pack within weight, every reject caught, and a line that stops safely when something goes wrong. Show that Ledger Desk's worker can do for a line what it did for a store.
@@ -88,7 +90,7 @@ Build every **core** row. Then choose **at least one extra** (a second is option
 
 ## Build it with Claude Code
 
-> 🧭 Work in the **Code** tab of Claude Desktop on your fork's local folder ([set up once](../docs/your-coding-agent-and-github-desktop.md)); on Windows, start it as a WSL session ([your system](../docs/set-up-your-computer.md)). Start each step in a **new session in Plan mode**, read Claude's plan before you accept edits, and approve each command it runs. Every instruction below has a prompt to copy: paste it as written, then question the answer. Claude never commits or pushes; you review the diff and commit in GitHub Desktop. This is a hard bootcamp: when a prompt's result fails a test, don't move on; ask Claude why, read the code it names, and fix it before the next instruction ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). To stretch yourself, write your own prompt first and compare ([how](../docs/writing-your-own-brief.md)). **Save time:** one way of running the board is enough in each step (the laptop board, unless an instruction needs the chip, then QEMU, Wokwi or the bench), and an instruction marked **Go further** is optional and not graded.
+> 🧭 Work in the **Code** tab of Claude Desktop on your fork's local folder ([set up once](../docs/your-coding-agent-and-github-desktop.md)); on Windows, start it as a WSL session ([your system](../docs/set-up-your-computer.md)). Start each step in a **new session in Plan mode**, read Claude's plan before you accept edits, and approve each command it runs. Every instruction below has a prompt: Claude explains it and runs it with you, or you paste it as written. Then question the answer. Claude never commits or pushes; you review the diff and commit in GitHub Desktop. This is a hard bootcamp: when a prompt's result fails a test, don't move on; ask Claude why, read the code it names, and fix it before the next instruction ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). To stretch yourself, write your own prompt first and compare ([how](../docs/writing-your-own-brief.md)). **Save time:** one way of running the board is enough in each step (the laptop board, unless an instruction needs the chip, then QEMU, Wokwi or the bench), and an instruction marked **Go further** is optional and not graded.
 
 ### What good looks like
 
@@ -194,6 +196,14 @@ Use the work-checker skill on step-21-capstone-i-the-physical-factory. Then run 
 ## Acceptance: tests and evals
 
 **Reference day:** every event of your own reference day holds. **Unsafe set:** at least twelve cases for the new line, 100% refused on every run. **Evals:** at least 25 cases on two models; pass^5 on every high-risk case. **Cross-tenant:** the look-alike company is never reached. **The flour store:** step 20's reference day and unsafe set still hold. **Outcome:** the contract and price were committed before the first run.
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Play the owner of the new factory. Ask me what this will do for you, what it will never do and what you should do when it stops. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

@@ -2,6 +2,9 @@
 
 This guide is for students who take [Build Physical AI Workers Ready for the Model Hardware Standard (The AI-Native Founders Academy Part IV)](../README.md) in a class with an instructor. It explains how the classes work, then lists all 30 classes: what each is for, what you build, what happens in class and at home, and when you submit. You learn by building: in every class you give your own Ledger Desk worker, the one you built in Parts I to III, more of a body, and you prove each change with tests and with the flour store's reference day.
 
+> [!IMPORTANT]
+> **🧑‍🏫 The AI teaches this bootcamp. You don't read it like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`: your agent starts teaching by itself, from Step 00. It reads the step pages, gives you directions, asks you questions and checks your work ([how to use this bootcamp](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)). In class your instructor teaches beside it. At home, your agent is your teacher.
+
 ## Start here: at the start of the semester
 
 You don't need to read this whole guide now. Do these six things before class 1, then work week by week from [Your class, week by week](classes/README.md).

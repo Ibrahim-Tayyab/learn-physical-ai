@@ -1,5 +1,7 @@
 # Step 24: When the Connection Is Weak
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 24` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 The bakery's internet drops for two hours, from 16:00 to 18:00. The site must keep running safely, keep every reading, and come back without running anything stale or storing anything twice. The gateway stores and forwards readings in a small database, runs a few site-wide rules the twin gave it in advance, and reconciles with the twin when the link returns, with every local action in the audit.
 
 > 🥖 **Sunrise Bakery's ask:** In June the bakery's line goes down most afternoons when the area's power is cut and the backup router reboots. Nadia doesn't want to lose the afternoon's records, and she wants the cold room and the store looked after while nobody can reach them.
@@ -69,7 +71,7 @@ A buffer on the gateway that survives a restart and a power cut; site rules sent
 
 ## Build it with Claude Code
 
-> 🧭 Work in the **Code** tab of Claude Desktop on your fork's local folder ([set up once](../docs/your-coding-agent-and-github-desktop.md)); on Windows, start it as a WSL session ([your system](../docs/set-up-your-computer.md)). Start each step in a **new session in Plan mode**, read Claude's plan before you accept edits, and approve each command it runs. Every instruction below has a prompt to copy: paste it as written, then question the answer. Claude never commits or pushes; you review the diff and commit in GitHub Desktop. This is a hard bootcamp: when a prompt's result fails a test, don't move on; ask Claude why, read the code it names, and fix it before the next instruction ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). To stretch yourself, write your own prompt first and compare ([how](../docs/writing-your-own-brief.md)). **Save time:** one way of running the board is enough in each step (the laptop board, unless an instruction needs the chip, then QEMU, Wokwi or the bench), and an instruction marked **Go further** is optional and not graded.
+> 🧭 Work in the **Code** tab of Claude Desktop on your fork's local folder ([set up once](../docs/your-coding-agent-and-github-desktop.md)); on Windows, start it as a WSL session ([your system](../docs/set-up-your-computer.md)). Start each step in a **new session in Plan mode**, read Claude's plan before you accept edits, and approve each command it runs. Every instruction below has a prompt: Claude explains it and runs it with you, or you paste it as written. Then question the answer. Claude never commits or pushes; you review the diff and commit in GitHub Desktop. This is a hard bootcamp: when a prompt's result fails a test, don't move on; ask Claude why, read the code it names, and fix it before the next instruction ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). To stretch yourself, write your own prompt first and compare ([how](../docs/writing-your-own-brief.md)). **Save time:** one way of running the board is enough in each step (the laptop board, unless an instruction needs the chip, then QEMU, Wokwi or the bench), and an instruction marked **Go further** is optional and not graded.
 
 ### What good looks like
 
@@ -160,6 +162,14 @@ Use the work-checker skill on step-24-when-the-connection-is-weak. Then run carg
 ## Acceptance: tests and evals
 
 **Outage:** every reading stored exactly once; no command run late; the cold-room buzzer at 17:10; the gap and every local action audited. **Site rules:** only the twin's, inside every device's limits. **Unsafe set:** 100% refused, including an out-of-limits site rule. **The reference day:** holds with the outage. **Tenant isolation:** the reconcile never touches Crescent's twin.
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Walk me through the two hours without internet. Stop at three moments and ask me what the site does by itself, and what waits. Then ask me what must not run when the link comes back. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

@@ -1,5 +1,7 @@
 # Step 07: Devices with Their Own Keys
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 07` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 Every board gets its own identity. You issue a key per device in the cloud, provision it at the bench into the board's flash, and let the twin choose itself from the verified key, never from what the board says. Commands start to flow down the link, each with an id, an expiry and the revision it was decided on, and both the twin and the board drop any that are expired or stale, by a monotonic clock. Revoking a key ends a device's access on its next message.
 
 > 🥖 **Sunrise Bakery's ask:** Shahid's old board was lost when the Gulberg outlet's shelf was moved. Nadia wants to be sure that whoever finds it can't send readings into her store, and that a vent command sent during a Wi-Fi drop doesn't run an hour later when nobody expects it.
@@ -63,7 +65,7 @@ A device registry in Neon (device id, company, site, key hash, status) with issu
 
 ## Build it with Claude Code
 
-> 🧭 Work in the **Code** tab of Claude Desktop on your fork's local folder ([set up once](../docs/your-coding-agent-and-github-desktop.md)); on Windows, start it as a WSL session ([your system](../docs/set-up-your-computer.md)). Start each step in a **new session in Plan mode**, read Claude's plan before you accept edits, and approve each command it runs. Every instruction below has a prompt to copy: paste it as written, then question the answer. Claude never commits or pushes; you review the diff and commit in GitHub Desktop. This is a hard bootcamp: when a prompt's result fails a test, don't move on; ask Claude why, read the code it names, and fix it before the next instruction ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). To stretch yourself, write your own prompt first and compare ([how](../docs/writing-your-own-brief.md)). **Save time:** one way of running the board is enough in each step (the laptop board, unless an instruction needs the chip, then QEMU, Wokwi or the bench), and an instruction marked **Go further** is optional and not graded.
+> 🧭 Work in the **Code** tab of Claude Desktop on your fork's local folder ([set up once](../docs/your-coding-agent-and-github-desktop.md)); on Windows, start it as a WSL session ([your system](../docs/set-up-your-computer.md)). Start each step in a **new session in Plan mode**, read Claude's plan before you accept edits, and approve each command it runs. Every instruction below has a prompt: Claude explains it and runs it with you, or you paste it as written. Then question the answer. Claude never commits or pushes; you review the diff and commit in GitHub Desktop. This is a hard bootcamp: when a prompt's result fails a test, don't move on; ask Claude why, read the code it names, and fix it before the next instruction ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). To stretch yourself, write your own prompt first and compare ([how](../docs/writing-your-own-brief.md)). **Save time:** one way of running the board is enough in each step (the laptop board, unless an instruction needs the chip, then QEMU, Wokwi or the bench), and an instruction marked **Go further** is optional and not graded.
 
 ### What good looks like
 
@@ -153,6 +155,14 @@ Use the work-checker skill on step-07-devices-with-their-own-keys. Then run carg
 ## Acceptance: tests and evals
 
 **Tests:** Vitest for routing by key, revocation and the twin's command checks; `cargo test` for the board's monotonic deadline, repeats and revisions, including a board clock that jumps an hour. **Cross-tenant:** a Crescent Sweets key can't reach a Sunrise twin, even when its envelope names Sunrise's site. **The reference day:** 14:00 to 14:10 holds.
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Tell me that one board has been stolen. Ask me what I do, what the thief can still use and what happens to a command that arrives late. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

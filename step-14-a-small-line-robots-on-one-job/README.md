@@ -1,5 +1,7 @@
 # Step 14: A Small Line: Robots on One Job
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 14` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 One device was a store; several devices on one job are a line. Sunrise's packing line gets a conveyor, a two-servo arm and a counting sensor, simulated on your laptop board (or in Wokwi, or built from spare servos). A Cloudflare Workflow runs the job: count ten packs, stop the belt, move the arm, place the tray, one command at a time per device, each waiting for the device to report before the next. You also build MHS's third way in: code that chains commands, as a job file. Then a simulated humanoid tote mover joins the line, as a vendor's machine behind the same checks: it carries the full tray away, refuses a restricted zone and a job its battery can't finish, and stops when Shahid says so.
 
 > 🥖 **Sunrise Bakery's ask:** Sunrise packs 200 boxes of rusks a day by hand. Nadia wants the line to count, stop and move trays on its own, with Shahid watching, and to know exactly where a job stopped if anything goes wrong mid-tray.
@@ -62,7 +64,7 @@ The packing line on the laptop board (a belt, a two-servo arm, a break-beam coun
 
 ## Build it with Claude Code
 
-> 🧭 Work in the **Code** tab of Claude Desktop on your fork's local folder ([set up once](../docs/your-coding-agent-and-github-desktop.md)); on Windows, start it as a WSL session ([your system](../docs/set-up-your-computer.md)). Start each step in a **new session in Plan mode**, read Claude's plan before you accept edits, and approve each command it runs. Every instruction below has a prompt to copy: paste it as written, then question the answer. Claude never commits or pushes; you review the diff and commit in GitHub Desktop. This is a hard bootcamp: when a prompt's result fails a test, don't move on; ask Claude why, read the code it names, and fix it before the next instruction ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). To stretch yourself, write your own prompt first and compare ([how](../docs/writing-your-own-brief.md)). **Save time:** one way of running the board is enough in each step (the laptop board, unless an instruction needs the chip, then QEMU, Wokwi or the bench), and an instruction marked **Go further** is optional and not graded.
+> 🧭 Work in the **Code** tab of Claude Desktop on your fork's local folder ([set up once](../docs/your-coding-agent-and-github-desktop.md)); on Windows, start it as a WSL session ([your system](../docs/set-up-your-computer.md)). Start each step in a **new session in Plan mode**, read Claude's plan before you accept edits, and approve each command it runs. Every instruction below has a prompt: Claude explains it and runs it with you, or you paste it as written. Then question the answer. Claude never commits or pushes; you review the diff and commit in GitHub Desktop. This is a hard bootcamp: when a prompt's result fails a test, don't move on; ask Claude why, read the code it names, and fix it before the next instruction ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). To stretch yourself, write your own prompt first and compare ([how](../docs/writing-your-own-brief.md)). **Save time:** one way of running the board is enough in each step (the laptop board, unless an instruction needs the chip, then QEMU, Wokwi or the bench), and an instruction marked **Go further** is optional and not graded.
 
 ### What good looks like
 
@@ -162,6 +164,14 @@ Use the work-checker skill on step-14-a-small-line-robots-on-one-job. Then run c
 ## Acceptance: tests and evals
 
 **Tests:** `cargo test` for the line's limits and forbidden poses; Vitest for the Workflow's resume, timeout and stop. **Unsafe set:** add a job with a forbidden pose pair, a job started while stopped, a second command to a device with one in flight, a humanoid carry into the oven bay, a humanoid job at low battery, and an agent's resume of the stopped humanoid; all refused. **Cross-tenant:** Crescent's jobs can't start Sunrise's line. **The reference day:** unchanged rows still hold; add a line row in `evals/reference-day.md`.
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Ask me what the arm does if the conveyor stops in the middle of a job. Then ask me why only one command may be in flight. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

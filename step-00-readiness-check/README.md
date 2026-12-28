@@ -1,5 +1,7 @@
 # Step 00: Are You Ready? Readiness Check
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts this step by itself and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 Before the board, a short check that you can start: your Part III worker still passes Sunrise Bakery's reference day, the Rust toolchain is installed, your first build runs on the laptop board and as a real ESP32-S3 build in QEMU or Wokwi, you can read a short Rust file and a C declaration, you have chosen your track, and you know the safety rules. You don't need to buy anything for it, or for any later step: everything runs on your own laptop or PC, using free simulators. It isn't graded. If a check fails, the step tells you what to read or do, and you come back.
 
 > 🥖 **Sunrise Bakery's ask:** Ledger Desk has a new ask from Nadia: keep the Gulberg flour store in range, because flour spoils when the store gets hot and damp, and never let the bin run dry. Before anyone wires anything, make sure the worker that will do it still works, and that your bench (real or simulated) is ready.
@@ -152,6 +154,14 @@ In step-00-readiness-check/hello/, make a tiny Cargo workspace: a hardware-free 
 Read my three sentences about decide() in step-00-readiness-check/NOTES.md. Don't rewrite them. Tell me which are right, which are wrong and why, in one line each.
 ```
 
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Ask me which check I was least sure about, and have me explain it. Then ask me for one thing I must never do with a live wire or a board under power. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Submission checklist
 

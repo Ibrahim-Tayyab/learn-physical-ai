@@ -1,5 +1,7 @@
 # Step 32: Timed Practice and Booking
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 32` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 Two fixed mocks, each 70 questions in the exam's domain counts, sat under exam conditions: 120 minutes, no AI, no notes. You score each with your own scorer, review every miss by objective, and book PCPAI-F only when both mocks pass the readiness gate: 56 of 70 or better, with no domain below its minimum.
 
 > 🥖 **Sunrise Bakery's ask:** Ledger Desk books the exam for builders who are ready, not for those who hope. Show the evidence: two timed sittings that pass the gate.
@@ -92,6 +94,14 @@ Read my booking decision and both mock reports. Check my gate arithmetic against
 - Your review of each mock by objective and cause
 - `work/booking-decision.md`
 
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Ask me what my scores say about whether I am ready, and what they can't say. Then ask me why I missed the questions I missed: knowledge, reading or time. Don't open the mocks. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

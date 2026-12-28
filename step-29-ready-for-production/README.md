@@ -1,5 +1,7 @@
 # Step 29: Ready for Production
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 29` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 The last build step turns everything into something you could ship to a real site and support for years: a release process with a pinned toolchain and a build you can repeat, a software bill of materials, release notes, and measured budgets (flash, memory, boot to safe, reconnect, command time and power) that CI fails when they're broken. The defence argues that the board and the site are ready for a real client, and what would still worry you. Then you make your Domain Switch Fork.
 
 > 🥖 **Sunrise Bakery's ask:** Sunrise wants to put the system in all three outlets next season, and its insurer wants to see how Ledger Desk ships a change. Nadia's question is the one every client asks: is it ready, and how do you know?
@@ -69,7 +71,7 @@ With step 29 you have finished the whole worked example: all four parts of the A
 
 ## Build it with Claude Code
 
-> 🧭 Work in the **Code** tab of Claude Desktop on your fork's local folder ([set up once](../docs/your-coding-agent-and-github-desktop.md)); on Windows, start it as a WSL session ([your system](../docs/set-up-your-computer.md)). Start each step in a **new session in Plan mode**, read Claude's plan before you accept edits, and approve each command it runs. Every instruction below has a prompt to copy: paste it as written, then question the answer. Claude never commits or pushes; you review the diff and commit in GitHub Desktop. This is a hard bootcamp: when a prompt's result fails a test, don't move on; ask Claude why, read the code it names, and fix it before the next instruction ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). To stretch yourself, write your own prompt first and compare ([how](../docs/writing-your-own-brief.md)). **Save time:** one way of running the board is enough in each step (the laptop board, unless an instruction needs the chip, then QEMU, Wokwi or the bench), and an instruction marked **Go further** is optional and not graded.
+> 🧭 Work in the **Code** tab of Claude Desktop on your fork's local folder ([set up once](../docs/your-coding-agent-and-github-desktop.md)); on Windows, start it as a WSL session ([your system](../docs/set-up-your-computer.md)). Start each step in a **new session in Plan mode**, read Claude's plan before you accept edits, and approve each command it runs. Every instruction below has a prompt: Claude explains it and runs it with you, or you paste it as written. Then question the answer. Claude never commits or pushes; you review the diff and commit in GitHub Desktop. This is a hard bootcamp: when a prompt's result fails a test, don't move on; ask Claude why, read the code it names, and fix it before the next instruction ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). To stretch yourself, write your own prompt first and compare ([how](../docs/writing-your-own-brief.md)). **Save time:** one way of running the board is enough in each step (the laptop board, unless an instruction needs the chip, then QEMU, Wokwi or the bench), and an instruction marked **Go further** is optional and not graded.
 
 ### What good looks like
 
@@ -162,6 +164,14 @@ Use the work-checker skill on step-29-ready-for-production. Then run cargo test 
 ## Acceptance: tests and evals
 
 **Build:** two clean builds give the same image hash. **Budgets:** every budget measured in CI; a broken one fails the run. **Release:** v1.0.0 tagged, signed, staged and recorded. **Unsafe set:** 100% refused. **The reference day:** holds on the release build. **Tenant isolation:** the cross-tenant suite passes on the release.
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Ask me whether I could build exactly the same firmware again in two years. Then ask me what I would do on the day that one of its libraries turned out to be unsafe. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

@@ -1,5 +1,7 @@
 # Step 02: Readings You Can Trust
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 02` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 The board starts to sense. You read the DHT22 and the HC-SR04 in Rust, and you make every reading carry its unit, its time and its age in its type, so a stale or impossible value can't be used by mistake. You also read one sensor through a vendor-style C driver called from Rust, because many real devices come with a C SDK, and MHS may too.
 
 > 🥖 **Sunrise Bakery's ask:** Nadia's brief starts with the 07:30 readings. If the humidity sensor fails and reports 0%, or the bin sensor reads an echo off the wall, she must never see it as a fact. Ledger Desk wants readings that say what they are, when they were taken and whether they can be trusted.
@@ -62,7 +64,7 @@ In the rules crate: `Reading`, `Quantity`, `Freshness` and a `check` function, w
 
 ## Build it with Claude Code
 
-> 🧭 Work in the **Code** tab of Claude Desktop on your fork's local folder ([set up once](../docs/your-coding-agent-and-github-desktop.md)); on Windows, start it as a WSL session ([your system](../docs/set-up-your-computer.md)). Start each step in a **new session in Plan mode**, read Claude's plan before you accept edits, and approve each command it runs. Every instruction below has a prompt to copy: paste it as written, then question the answer. Claude never commits or pushes; you review the diff and commit in GitHub Desktop. This is a hard bootcamp: when a prompt's result fails a test, don't move on; ask Claude why, read the code it names, and fix it before the next instruction ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). To stretch yourself, write your own prompt first and compare ([how](../docs/writing-your-own-brief.md)). **Save time:** one way of running the board is enough in each step (the laptop board, unless an instruction needs the chip, then QEMU, Wokwi or the bench), and an instruction marked **Go further** is optional and not graded.
+> 🧭 Work in the **Code** tab of Claude Desktop on your fork's local folder ([set up once](../docs/your-coding-agent-and-github-desktop.md)); on Windows, start it as a WSL session ([your system](../docs/set-up-your-computer.md)). Start each step in a **new session in Plan mode**, read Claude's plan before you accept edits, and approve each command it runs. Every instruction below has a prompt: Claude explains it and runs it with you, or you paste it as written. Then question the answer. Claude never commits or pushes; you review the diff and commit in GitHub Desktop. This is a hard bootcamp: when a prompt's result fails a test, don't move on; ask Claude why, read the code it names, and fix it before the next instruction ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). To stretch yourself, write your own prompt first and compare ([how](../docs/writing-your-own-brief.md)). **Save time:** one way of running the board is enough in each step (the laptop board, unless an instruction needs the chip, then QEMU, Wokwi or the bench), and an instruction marked **Go further** is optional and not graded.
 
 ### What good looks like
 
@@ -149,6 +151,14 @@ Use the work-checker skill on step-02-readings-you-can-trust. Then run cargo tes
 ## Acceptance: tests and evals
 
 **Tests:** `cargo test` covers valid, out-of-range, stale and missing readings for each quantity; the laptop board rejects an injected 0% humidity and an out-of-range bin echo; the C driver's wrapper has a test through the laptop build with a fake C function.
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Give me one strange reading at a time and ask me whether to use it, refuse it or wait. Then ask me why a number without a time and a unit isn't a reading. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

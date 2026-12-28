@@ -1,5 +1,7 @@
 # Step 22: The Gateway on a Raspberry Pi
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 22` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 A site of many devices gets one gateway: a small TypeScript program on Node.js that runs on a Raspberry Pi Zero 2 W, or on your laptop on the Virtual track. It dials the same site twin with its own key, speaks for the devices behind it, and adds a check at the site, while nothing above it changes: the gate and the twin still decide. You also compare the three ways a site's machines are usually reached (OPC UA, MQTT and what MHS describes) and decide which belongs where.
 
 > 🥖 **Sunrise Bakery's ask:** Sunrise's back kitchen adds a proofing room, a cold-room door and two crate tags. Nadia wants all of it watched like the flour store, on the same bakery internet, without paying for a connection per device.
@@ -70,7 +72,7 @@ A TypeScript gateway in `gateway/` that runs on a Pi Zero 2 W or your laptop, di
 
 ## Build it with Claude Code
 
-> 🧭 Work in the **Code** tab of Claude Desktop on your fork's local folder ([set up once](../docs/your-coding-agent-and-github-desktop.md)); on Windows, start it as a WSL session ([your system](../docs/set-up-your-computer.md)). Start each step in a **new session in Plan mode**, read Claude's plan before you accept edits, and approve each command it runs. Every instruction below has a prompt to copy: paste it as written, then question the answer. Claude never commits or pushes; you review the diff and commit in GitHub Desktop. This is a hard bootcamp: when a prompt's result fails a test, don't move on; ask Claude why, read the code it names, and fix it before the next instruction ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). To stretch yourself, write your own prompt first and compare ([how](../docs/writing-your-own-brief.md)). **Save time:** one way of running the board is enough in each step (the laptop board, unless an instruction needs the chip, then QEMU, Wokwi or the bench), and an instruction marked **Go further** is optional and not graded.
+> 🧭 Work in the **Code** tab of Claude Desktop on your fork's local folder ([set up once](../docs/your-coding-agent-and-github-desktop.md)); on Windows, start it as a WSL session ([your system](../docs/set-up-your-computer.md)). Start each step in a **new session in Plan mode**, read Claude's plan before you accept edits, and approve each command it runs. Every instruction below has a prompt: Claude explains it and runs it with you, or you paste it as written. Then question the answer. Claude never commits or pushes; you review the diff and commit in GitHub Desktop. This is a hard bootcamp: when a prompt's result fails a test, don't move on; ask Claude why, read the code it names, and fix it before the next instruction ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). To stretch yourself, write your own prompt first and compare ([how](../docs/writing-your-own-brief.md)). **Save time:** one way of running the board is enough in each step (the laptop board, unless an instruction needs the chip, then QEMU, Wokwi or the bench), and an instruction marked **Go further** is optional and not graded.
 
 ### What good looks like
 
@@ -169,6 +171,14 @@ Use the work-checker skill on step-22-the-gateway-on-a-raspberry-pi. Then run ca
 ## Acceptance: tests and evals
 
 **Gateway:** carries only its own devices; refuses commands outside limits; takes nothing from the local network; a revoked key is cut off at once. **Unsafe set:** 100% refused, now with which of the four checks refused it. **The reference day:** holds with the board behind the gateway, including the gateway kill. **Tenant isolation:** a gateway can't carry Crescent's devices.
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Ask me what the gateway may decide for the site and what it may not. Then ask me what happens to every device if the gateway fails. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

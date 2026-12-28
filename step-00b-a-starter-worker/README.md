@@ -1,5 +1,7 @@
 # Step 00b: A Starter Worker (Direct Entry Only)
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and type `Teach me step 00b`. Your agent takes you through this page, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 If you are a robotics, embedded or factory engineer who hasn't done Parts I to III of the Academy, this step gives you the worker the rest of the bootcamp builds on: a minimal AI Worker on Pi Durable on Cloudflare, with a remote MCP server, sign-in with companies and roles, a Neon database with row-level security, and a short reference conversation it must pass. Academy learners skip it. It is graded pass or fail.
 
 > 🥖 **Sunrise Bakery's ask:** Ledger Desk keeps the books for Sunrise Bakery. Before its worker can watch a flour store, it needs to exist: it must answer Nadia about the books, keep Sunrise's data away from Crescent Sweets, and ask before it does anything that matters.
@@ -84,6 +86,14 @@ Build the plan until every test passes. Don't deploy until I ask. Then list anyt
 
 **Evidence to commit:** the code, the passing test output in `run.md`, one real conversation in Claude or ChatGPT through your MCP server (a screenshot), `PROMPTS.md` and `NOTES.md`.
 
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Ask me what this worker can already do, and what it will need before it may touch a device. Then ask me how one company's data stays apart from another's. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Submission checklist
 

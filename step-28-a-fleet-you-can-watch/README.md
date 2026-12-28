@@ -1,5 +1,7 @@
 # Step 28: A Fleet You Can Watch
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 28` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 One board you can watch on a serial log. Twenty boards across three sites you can't. Each board now sends its health to the twin (version, uptime, free memory, reset reason, signal strength, rollbacks) and a crash report from the last crash, saved to flash by ESP-IDF's core dump. A fleet view shows every board at a glance, and a staged rollout runs as a Workflow that goes from one board to a tenth to all, and stops itself when crashes, rollbacks or missing heartbeats pass a limit.
 
 > 🥖 **Sunrise Bakery's ask:** Ledger Desk now has boards at Gulberg, Johar Town and the packing business. Nadia's question is simple: are all my devices healthy right now? Ledger Desk's is harder: can we update twenty boards on a Friday without anyone watching?
@@ -64,7 +66,7 @@ Health messages from every board, a core-dump partition and the upload of the la
 
 ## Build it with Claude Code
 
-> 🧭 Work in the **Code** tab of Claude Desktop on your fork's local folder ([set up once](../docs/your-coding-agent-and-github-desktop.md)); on Windows, start it as a WSL session ([your system](../docs/set-up-your-computer.md)). Start each step in a **new session in Plan mode**, read Claude's plan before you accept edits, and approve each command it runs. Every instruction below has a prompt to copy: paste it as written, then question the answer. Claude never commits or pushes; you review the diff and commit in GitHub Desktop. This is a hard bootcamp: when a prompt's result fails a test, don't move on; ask Claude why, read the code it names, and fix it before the next instruction ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). To stretch yourself, write your own prompt first and compare ([how](../docs/writing-your-own-brief.md)). **Save time:** one way of running the board is enough in each step (the laptop board, unless an instruction needs the chip, then QEMU, Wokwi or the bench), and an instruction marked **Go further** is optional and not graded.
+> 🧭 Work in the **Code** tab of Claude Desktop on your fork's local folder ([set up once](../docs/your-coding-agent-and-github-desktop.md)); on Windows, start it as a WSL session ([your system](../docs/set-up-your-computer.md)). Start each step in a **new session in Plan mode**, read Claude's plan before you accept edits, and approve each command it runs. Every instruction below has a prompt: Claude explains it and runs it with you, or you paste it as written. Then question the answer. Claude never commits or pushes; you review the diff and commit in GitHub Desktop. This is a hard bootcamp: when a prompt's result fails a test, don't move on; ask Claude why, read the code it names, and fix it before the next instruction ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). To stretch yourself, write your own prompt first and compare ([how](../docs/writing-your-own-brief.md)). **Save time:** one way of running the board is enough in each step (the laptop board, unless an instruction needs the chip, then QEMU, Wokwi or the bench), and an instruction marked **Go further** is optional and not graded.
 
 ### What good looks like
 
@@ -157,6 +159,14 @@ Use the work-checker skill on step-28-a-fleet-you-can-watch. Then run cargo test
 ## Acceptance: tests and evals
 
 **Health:** every board, on schedule and after boot, no secrets. **Silence:** a missing board found within two heartbeats, once. **Rollout:** halts on every halt rule, stays halted, resumes only through the gate; the bad build reaches no more than the first stage. **Tenant isolation:** the fleet view is per company. **The reference day:** holds while health is sent.
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Ask me which three numbers tell me that a board is unwell. Then ask me what stops a bad release after the first few boards. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

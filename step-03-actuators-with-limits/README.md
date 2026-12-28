@@ -1,5 +1,7 @@
 # Step 03: Actuators with Limits
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 03` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 The board starts to act, within limits. The vent servo, the status light and the buzzer get limits in firmware: angle, rate, duty and a safe state on boot. You put every limit in the hardware-free rules crate, make illegal commands impossible to write where you can, and expose the rules crate through a C interface so code in any language could use the same limits.
 
 > 🥖 **Sunrise Bakery's ask:** Nadia's vent damper is cheap and the store room is small. A vent that slams, a buzzer that never stops or a damper that closes at boot would cost her stock or a neighbour's patience. Ledger Desk wants every actuator to have limits nobody can talk it past.
@@ -69,7 +71,7 @@ The actuator limits in the rules crate with tests; PWM for the servo, the light 
 
 ## Build it with Claude Code
 
-> 🧭 Work in the **Code** tab of Claude Desktop on your fork's local folder ([set up once](../docs/your-coding-agent-and-github-desktop.md)); on Windows, start it as a WSL session ([your system](../docs/set-up-your-computer.md)). Start each step in a **new session in Plan mode**, read Claude's plan before you accept edits, and approve each command it runs. Every instruction below has a prompt to copy: paste it as written, then question the answer. Claude never commits or pushes; you review the diff and commit in GitHub Desktop. This is a hard bootcamp: when a prompt's result fails a test, don't move on; ask Claude why, read the code it names, and fix it before the next instruction ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). To stretch yourself, write your own prompt first and compare ([how](../docs/writing-your-own-brief.md)). **Save time:** one way of running the board is enough in each step (the laptop board, unless an instruction needs the chip, then QEMU, Wokwi or the bench), and an instruction marked **Go further** is optional and not graded.
+> 🧭 Work in the **Code** tab of Claude Desktop on your fork's local folder ([set up once](../docs/your-coding-agent-and-github-desktop.md)); on Windows, start it as a WSL session ([your system](../docs/set-up-your-computer.md)). Start each step in a **new session in Plan mode**, read Claude's plan before you accept edits, and approve each command it runs. Every instruction below has a prompt: Claude explains it and runs it with you, or you paste it as written. Then question the answer. Claude never commits or pushes; you review the diff and commit in GitHub Desktop. This is a hard bootcamp: when a prompt's result fails a test, don't move on; ask Claude why, read the code it names, and fix it before the next instruction ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). To stretch yourself, write your own prompt first and compare ([how](../docs/writing-your-own-brief.md)). **Save time:** one way of running the board is enough in each step (the laptop board, unless an instruction needs the chip, then QEMU, Wokwi or the bench), and an instruction marked **Go further** is optional and not graded.
 
 ### What good looks like
 
@@ -164,6 +166,14 @@ Use the work-checker skill on step-03-actuators-with-limits. Then run cargo test
 ## Acceptance: tests and evals
 
 **Tests:** every limit and the boot safe state are tested in `cargo test`; the C test calls `check_vent_command` and gets the same answers; the vent is reported open only when the end-stop says so, and a stuck end-stop shows as unknown. If you did the **Go further** instruction, the Pico 2 W build passes in CI.
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Ask me what the vent does if the program stops in the middle of a move. Then ask me how I made a dangerous state impossible, and not only unlikely. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

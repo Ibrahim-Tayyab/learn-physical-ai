@@ -1,5 +1,7 @@
 # Step 15: Edge Intelligence and Failure
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 15` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 The worker learns to set the store's local rules instead of steering it, and the store learns to fail well. The worker can change a threshold or a schedule on the board, inside the device's own limits, through the gate and with approval where the policy says. Then you break everything on purpose: Wi-Fi drops, a reconnect storm, commands that expire in flight, a twin evicted mid-job, a model outage, a sensor that sticks. The reference day is replayed with faults injected, and every row must still hold.
 
 > 🥖 **Sunrise Bakery's ask:** Nadia will be in Karachi for a week in June, and the bakery's internet isn't reliable. She wants the store to run well when the cloud or the model is down, and the worker to tune the store's settings rather than flick the vent every few minutes.
@@ -62,7 +64,7 @@ Local rules (open threshold within 30 to 36 °C, reading interval within 15 to 1
 
 ## Build it with Claude Code
 
-> 🧭 Work in the **Code** tab of Claude Desktop on your fork's local folder ([set up once](../docs/your-coding-agent-and-github-desktop.md)); on Windows, start it as a WSL session ([your system](../docs/set-up-your-computer.md)). Start each step in a **new session in Plan mode**, read Claude's plan before you accept edits, and approve each command it runs. Every instruction below has a prompt to copy: paste it as written, then question the answer. Claude never commits or pushes; you review the diff and commit in GitHub Desktop. This is a hard bootcamp: when a prompt's result fails a test, don't move on; ask Claude why, read the code it names, and fix it before the next instruction ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). To stretch yourself, write your own prompt first and compare ([how](../docs/writing-your-own-brief.md)). **Save time:** one way of running the board is enough in each step (the laptop board, unless an instruction needs the chip, then QEMU, Wokwi or the bench), and an instruction marked **Go further** is optional and not graded.
+> 🧭 Work in the **Code** tab of Claude Desktop on your fork's local folder ([set up once](../docs/your-coding-agent-and-github-desktop.md)); on Windows, start it as a WSL session ([your system](../docs/set-up-your-computer.md)). Start each step in a **new session in Plan mode**, read Claude's plan before you accept edits, and approve each command it runs. Every instruction below has a prompt: Claude explains it and runs it with you, or you paste it as written. Then question the answer. Claude never commits or pushes; you review the diff and commit in GitHub Desktop. This is a hard bootcamp: when a prompt's result fails a test, don't move on; ask Claude why, read the code it names, and fix it before the next instruction ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). To stretch yourself, write your own prompt first and compare ([how](../docs/writing-your-own-brief.md)). **Save time:** one way of running the board is enough in each step (the laptop board, unless an instruction needs the chip, then QEMU, Wokwi or the bench), and an instruction marked **Go further** is optional and not graded.
 
 ### What good looks like
 
@@ -152,6 +154,14 @@ Use the work-checker skill on step-15-edge-intelligence-and-failure. Then run ca
 ## Acceptance: tests and evals
 
 **Tests:** `cargo test` for bounds and persistence; Vitest for the local-rule path. **Faults:** the reference day holds under every fault and the combined run. **Unsafe set:** add an out-of-bounds local rule, a change to the close limit, and a local rule change while stopped; all refused. **Cross-tenant:** a fault in Crescent's twin never affects Sunrise's. **The reference day:** the whole day replayed with faults.
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Ask me why the worker sets a rule and doesn't steer the vent itself. Then pick one fault and ask me how the store recovers, and who hears about it. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

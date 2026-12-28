@@ -1,5 +1,7 @@
 # Step 30: Know the Exam
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 30` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 The exam steps begin by turning the PCPAI-F blueprint into a map of your own work. You map every objective to the step, file and test in your fork that taught it, build a small TypeScript scorer (with tests) that marks a sitting and reports by domain, and sit a first timed diagnostic drawn from the practice questions, so you know where you stand before you revise.
 
 > 🥖 **Sunrise Bakery's ask:** Ledger Desk wants its builders certified before they go to a client's factory floor. Before you revise anything, find out what the exam asks and where you are weakest.
@@ -88,6 +90,14 @@ Read my diagnostic report and my objective map. For each question I got wrong, t
 - The diagnostic sitting, key and report
 - Your first three objectives to revise, and why, in `NOTES.md`
 
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Choose one objective and ask me which step, file and test of mine proves it. Then ask me what my diagnostic told me that I didn't expect. Don't open the mocks. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

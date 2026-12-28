@@ -1,5 +1,7 @@
 # Step 25: Capstone II: A Site of Many Devices
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 25` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 Capstone II takes your Capstone I worker onto a whole site: a small AI-native factory or warehouse floor with many devices behind a gateway, some with no Wi-Fi, on a link that drops. You write the site, build it from your bricks, price it per site-day, prove it with evals and an outage, and defend why the site needs a gateway and what the gateway can never do. It ends Milestone 6.
 
 > 🥖 **Sunrise Bakery's ask:** The packing business from Capstone I is opening a small warehouse floor beside its line: two lines, a dry store, pallets with battery tags and a conveyor to the loading bay. It wants the whole floor watched and run safely, and it will pay per day the site runs inside its limits.
@@ -89,7 +91,7 @@ Build every **core** row. Then choose **at least one extra** (a second is option
 
 ## Build it with Claude Code
 
-> 🧭 Work in the **Code** tab of Claude Desktop on your fork's local folder ([set up once](../docs/your-coding-agent-and-github-desktop.md)); on Windows, start it as a WSL session ([your system](../docs/set-up-your-computer.md)). Start each step in a **new session in Plan mode**, read Claude's plan before you accept edits, and approve each command it runs. Every instruction below has a prompt to copy: paste it as written, then question the answer. Claude never commits or pushes; you review the diff and commit in GitHub Desktop. This is a hard bootcamp: when a prompt's result fails a test, don't move on; ask Claude why, read the code it names, and fix it before the next instruction ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). To stretch yourself, write your own prompt first and compare ([how](../docs/writing-your-own-brief.md)). **Save time:** one way of running the board is enough in each step (the laptop board, unless an instruction needs the chip, then QEMU, Wokwi or the bench), and an instruction marked **Go further** is optional and not graded.
+> 🧭 Work in the **Code** tab of Claude Desktop on your fork's local folder ([set up once](../docs/your-coding-agent-and-github-desktop.md)); on Windows, start it as a WSL session ([your system](../docs/set-up-your-computer.md)). Start each step in a **new session in Plan mode**, read Claude's plan before you accept edits, and approve each command it runs. Every instruction below has a prompt: Claude explains it and runs it with you, or you paste it as written. Then question the answer. Claude never commits or pushes; you review the diff and commit in GitHub Desktop. This is a hard bootcamp: when a prompt's result fails a test, don't move on; ask Claude why, read the code it names, and fix it before the next instruction ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). To stretch yourself, write your own prompt first and compare ([how](../docs/writing-your-own-brief.md)). **Save time:** one way of running the board is enough in each step (the laptop board, unless an instruction needs the chip, then QEMU, Wokwi or the bench), and an instruction marked **Go further** is optional and not graded.
 
 ### What good looks like
 
@@ -188,6 +190,14 @@ Use the work-checker skill on step-25-capstone-ii-a-site-of-many-devices. Then r
 ## Acceptance: tests and evals
 
 **Reference day:** every event of the site's reference day holds, with the two-hour outage. **Unsafe set:** at least fifteen cases, 100% refused at the four checks. **Evals:** at least 30 cases on two models; pass^5 on every high-risk case. **Cross-tenant:** the look-alike site is never reached. **Earlier work:** Capstone I and step 24 still hold. **Outcome:** the contract and price per site-day committed before the first run.
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Play the site's safety officer. Ask me for the four checks, the one part whose failure would stop everything and the proof that a person can always stop the line. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

@@ -2,6 +2,11 @@
 
 <img src="assets/hero.png" alt="Build Physical AI Workers Ready for the Model Hardware Standard, the AI-Native Founders Academy Part IV: Rust, TypeScript and Claude Code; AI Agent Factory, PCPAI-F prep, no kit needed. On the right, an AI Worker requests an action and three checks follow: 1, the MCP server checks permissions, with the MHS adapter as a planned integration; 2, the site twin checks device state; 3, the device enforces its safety limits. The action then reaches smart homes, smart offices and smart factories." width="100%">
 
+> [!IMPORTANT]
+> **🧑‍🏫 You don't read this bootcamp like a book. The AI teaches it to you.**
+>
+> Fork this repo, clone your fork, open the folder in **Claude Code** or **OpenCode**, and say **hi**. The agent starts teaching by itself, from Step 00. It reads the files, tells you what to do next, explains it, asks you questions and checks your work. You follow its directions, answer its questions and make the decisions. **[How to use this bootcamp](#how-to-use-this-bootcamp-the-ai-teaches-you)** shows you how.
+
 *Part IV of [The AI-Native Founders Academy](https://github.com/panaversity/learn-ai-native-startup), for graduates of its [Part III](https://github.com/panaversity/learn-composable-ai-workers). Short name: **Physical AI Workers**. It prepares you for **PCPAI-F**, Panaversity Certified Physical AI: Foundations.*
 
 > [!IMPORTANT]
@@ -30,6 +35,40 @@ This bootcamp gives it a body. Sunrise Bakery's flour store at its Gulberg outle
 > **The model proposes. Three checks and the device decide. Nothing an agent says can undo a stop a person pressed.**
 
 It is the hands-on companion to [The AI Agent Factory, Second Edition](https://agentfactory.panaversity.org/). Its Part V, *Physical AI Workers* (Chapters 41 to 45), is this bootcamp's book: each step's **Learn first** links the Part V lessons to read before you build, then the earlier chapters the step stands on (MCP, securing connectors, MCP Apps, guardrails, evaluation, durable and ambient workers, and bricks) and the official docs. Part V goes live with the book's next release. **You learn by building.**
+
+## How to use this bootcamp: the AI teaches you
+
+**You are not expected to read this repo line by line.** The step pages are written for your AI agent as much as for you. The agent reads them and teaches you, and you learn by talking with it and doing the work.
+
+**Start in four moves:**
+
+1. **Fork** this repo to your own GitHub account.
+2. **Clone** your fork to your computer with GitHub Desktop.
+3. **Open the folder** in Claude Code (the **Code** tab of Claude Desktop) or in OpenCode. Open the whole `learn-physical-ai` folder, not one step's folder.
+4. **Say `hi`.** That's all. The app needs one message from you to wake the agent, and any words will do. **The agent then starts Step 00 by itself.** You don't have to choose anything or know what to ask.
+
+Next time, open a new session and say `hi` again. The agent finds the step you are on and carries on from there. To go to a step of your choice, type `Teach me step 05`.
+
+| ❌ Not like this | ✅ Like this |
+| --- | --- |
+| Read every page from top to bottom, then try to begin | Open the folder, say `hi`, and let the agent begin |
+| Copy prompts one after another without knowing why | Let the agent explain each piece, ask "why?", and then tell it to go ahead |
+| Get stuck and search through the files | Tell the agent: "Explain that more simply", "Show me an example" or "I'm lost" |
+| Say yes to everything and let the AI do the work | Answer its questions in your own words, and check what it made |
+
+**What it sounds like** (an example, yours will be different):
+
+> **You:** Hi
+>
+> **Agent:** You finished step 00, so today is **step 01**, on the simulated flour store. By the end your board will report readings you can trust. Before we write any code: if the sensor says 85 °C in a flour store in Lahore, what should the program do with that number?
+>
+> **You:** Turn on the vent?
+>
+> **Agent:** It would, if the number were true. How could you tell a hot store from a broken sensor?
+
+**Your teacher asks the questions.** The agent does not lecture you. It asks, you answer in your own words, and it gives you a hint when you are wrong. Every step ends with a conversation called **Talk it through with your teacher**, before you commit.
+
+**What stays yours.** You make the decisions, you explain your work in your own words, and you commit and push it in GitHub Desktop. The agent never does these for you. When you need a page of the book, the agent tells you which one: the book is for reading, and the bootcamp is for doing.
 
 ## Career Guide 2027: where this bootcamp can take you
 
@@ -357,7 +396,7 @@ This bootcamp follows the **[Panaversity AI Method](docs/panaversity-ai-method.m
 
 1. **Clone your fork** with GitHub Desktop, next to your Part III fork.
 2. **Open your clone in the Code tab of Claude Desktop**, with the environment set to **Local** and the project folder set to your clone. Claude Code reads `CLAUDE.md`, which loads `AGENTS.md`: never commit or push. Set a permission rule that refuses `git commit` and `git push` ([how](docs/your-coding-agent-and-github-desktop.md)). Claude reads your Part III fork beside it by its path and never changes it.
-3. **One session per step.** Start a new session (**+ New**) for each step, and plan first in **Plan** mode. Each step's **Build it with Claude Code** section gives you numbered instructions, each with a prompt to copy into that session.
+3. **One session per step.** Start a new session (**+ New**) for each step, and type `Teach me step 05` (with your step's number). Claude reads the step for you, teaches it one piece at a time, asks you questions, and works through the prompts in the step's **Build it with Claude Code** section with you. Plan first in **Plan** mode.
 4. **You commit, not Claude.** Read the diff, then commit, tag and push in GitHub Desktop.
 5. **Least access.** Routine commands under narrow permissions, anything sensitive approved by you, never a `git push`. Claude runs the Cloudflare CLI and the Rust tools and you approve each command ([guide](docs/cloudflare-cli-with-your-agent.md)). Keys stay in `.env`, `.dev.vars` and the board's flash, never in a prompt, a file you commit, or a Wokwi project you share.
 6. **Improve, then check and commit.** Run the tests, the unsafe-command set and the evals, grade the work out of 10 with evidence, and improve in rounds toward 9.5 (the [Dr. Gilsdorf method](https://agentfactory.panaversity.org/claude-and-chatgpt-2/new-way-of-working/how-the-panaversity-team-works/#how-do-we-improve-the-work)). An accepted unsafe command, a failed test or a cross-tenant leak means the step isn't done, whatever the grade says.

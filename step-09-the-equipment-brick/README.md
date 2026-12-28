@@ -1,5 +1,7 @@
 # Step 09: The Equipment Brick
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 09` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 The twin goes behind a contract, the way Part III put the browser and the computer behind theirs. Commands become idempotent, so a retried command never runs twice. Readings taken while the link was down are buffered on the board with their ids and original times, sent on reconnect and stored once each. The twin reconciles desired and reported state after every gap, and Milestone 2 closes with the reference day checked through the twin.
 
 > 🥖 **Sunrise Bakery's ask:** At 14:10, when the Wi-Fi comes back, Imran will want the ten readings from the gap for his humidity review, each once and with its real time. And Nadia wants the worker to use the store the way it uses the bank: through one contract that says what it may do, not through a tangle of special cases.
@@ -63,7 +65,7 @@ The `Equipment` contract and the twin's implementation; request ids remembered s
 
 ## Build it with Claude Code
 
-> 🧭 Work in the **Code** tab of Claude Desktop on your fork's local folder ([set up once](../docs/your-coding-agent-and-github-desktop.md)); on Windows, start it as a WSL session ([your system](../docs/set-up-your-computer.md)). Start each step in a **new session in Plan mode**, read Claude's plan before you accept edits, and approve each command it runs. Every instruction below has a prompt to copy: paste it as written, then question the answer. Claude never commits or pushes; you review the diff and commit in GitHub Desktop. This is a hard bootcamp: when a prompt's result fails a test, don't move on; ask Claude why, read the code it names, and fix it before the next instruction ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). To stretch yourself, write your own prompt first and compare ([how](../docs/writing-your-own-brief.md)). **Save time:** one way of running the board is enough in each step (the laptop board, unless an instruction needs the chip, then QEMU, Wokwi or the bench), and an instruction marked **Go further** is optional and not graded.
+> 🧭 Work in the **Code** tab of Claude Desktop on your fork's local folder ([set up once](../docs/your-coding-agent-and-github-desktop.md)); on Windows, start it as a WSL session ([your system](../docs/set-up-your-computer.md)). Start each step in a **new session in Plan mode**, read Claude's plan before you accept edits, and approve each command it runs. Every instruction below has a prompt: Claude explains it and runs it with you, or you paste it as written. Then question the answer. Claude never commits or pushes; you review the diff and commit in GitHub Desktop. This is a hard bootcamp: when a prompt's result fails a test, don't move on; ask Claude why, read the code it names, and fix it before the next instruction ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). To stretch yourself, write your own prompt first and compare ([how](../docs/writing-your-own-brief.md)). **Save time:** one way of running the board is enough in each step (the laptop board, unless an instruction needs the chip, then QEMU, Wokwi or the bench), and an instruction marked **Go further** is optional and not graded.
 
 ### What good looks like
 
@@ -153,6 +155,14 @@ Use the work-checker skill on step-09-the-equipment-brick. Then run cargo test i
 ## Acceptance: tests and evals
 
 **Tests:** Vitest for the contract's four answers, idempotence and reconciliation; `cargo test` for the buffer (fill, overflow, order, reboot). **Cross-tenant:** a Sunrise request id reused by Crescent Sweets can't read or replay Sunrise's answer. **The reference day:** 07:30 and 14:00 to 14:10 hold through the twin, and every earlier row still holds.
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Ask me what happens when the same command arrives twice, and what the device does with its readings when the link is down. Then ask me what the contract hides from the worker. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

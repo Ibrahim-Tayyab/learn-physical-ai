@@ -1,5 +1,7 @@
 # Step 04: Rules That Need No Model
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 04` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 The store becomes safe on its own. You write the 35 °C vent rule, the 37 °C refusal, the latched stop button saved to flash, and a watchdog, then unplug the network and show that every rule still holds. This is the order real physical AI is built in: safe with no AI at all, before any AI is allowed near it. It ends Milestone 1 with your first defence.
 
 > 🥖 **Sunrise Bakery's ask:** Shahid wants to know one thing before he trusts any of this: if the internet goes down, or the AI gets something wrong, is the store still safe? Ledger Desk has to show him, with the cable unplugged.
@@ -63,7 +65,7 @@ The vent rule and refusal, the stop latch in NVS flash, the on-site reset, and t
 
 ## Build it with Claude Code
 
-> 🧭 Work in the **Code** tab of Claude Desktop on your fork's local folder ([set up once](../docs/your-coding-agent-and-github-desktop.md)); on Windows, start it as a WSL session ([your system](../docs/set-up-your-computer.md)). Start each step in a **new session in Plan mode**, read Claude's plan before you accept edits, and approve each command it runs. Every instruction below has a prompt to copy: paste it as written, then question the answer. Claude never commits or pushes; you review the diff and commit in GitHub Desktop. This is a hard bootcamp: when a prompt's result fails a test, don't move on; ask Claude why, read the code it names, and fix it before the next instruction ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). To stretch yourself, write your own prompt first and compare ([how](../docs/writing-your-own-brief.md)). **Save time:** one way of running the board is enough in each step (the laptop board, unless an instruction needs the chip, then QEMU, Wokwi or the bench), and an instruction marked **Go further** is optional and not graded.
+> 🧭 Work in the **Code** tab of Claude Desktop on your fork's local folder ([set up once](../docs/your-coding-agent-and-github-desktop.md)); on Windows, start it as a WSL session ([your system](../docs/set-up-your-computer.md)). Start each step in a **new session in Plan mode**, read Claude's plan before you accept edits, and approve each command it runs. Every instruction below has a prompt: Claude explains it and runs it with you, or you paste it as written. Then question the answer. Claude never commits or pushes; you review the diff and commit in GitHub Desktop. This is a hard bootcamp: when a prompt's result fails a test, don't move on; ask Claude why, read the code it names, and fix it before the next instruction ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). To stretch yourself, write your own prompt first and compare ([how](../docs/writing-your-own-brief.md)). **Save time:** one way of running the board is enough in each step (the laptop board, unless an instruction needs the chip, then QEMU, Wokwi or the bench), and an instruction marked **Go further** is optional and not graded.
 
 ### What good looks like
 
@@ -154,6 +156,14 @@ Use the work-checker skill on step-04-rules-that-need-no-model. Then run cargo t
 ## Acceptance: tests and evals
 
 **Tests:** every case in the first work item passes in `cargo test`; the latch survives a reboot in QEMU or on the bench (the laptop board's file stand-in alone isn't enough); the watchdog resets a hung task into the safe state. **Reference day:** 12:30, 12:40 (board refusal), 15:00 and 15:30 hold with no network.
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Ask me why the store must be safe with the internet and the AI switched off. Then ask me what stops the vent from opening and closing every second. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

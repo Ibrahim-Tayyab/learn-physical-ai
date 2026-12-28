@@ -1,5 +1,7 @@
 # Step 16: The Store in the Chat and the Books
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 16` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 The store gets a face and a ledger. An MCP App shows the store live in the chat (readings, the vent, the latch, pending approvals) with a text answer behind every screen. Stock at risk and spoilage go to Imran's review in the books. And Sunrise's second site, the Johar Town cold room, joins with its own board, twin and reference file, without new cloud code.
 
 > 🥖 **Sunrise Bakery's ask:** Nadia wants to glance at both sites in the chat and approve what's waiting with one tap. Imran wants spoiled flour to reach the books only after he has reviewed it. And the Johar Town cold room opens next month.
@@ -61,7 +63,7 @@ The `store-view` MCP App (React, self-contained `ui://` resource) with live read
 
 ## Build it with Claude Code
 
-> 🧭 Work in the **Code** tab of Claude Desktop on your fork's local folder ([set up once](../docs/your-coding-agent-and-github-desktop.md)); on Windows, start it as a WSL session ([your system](../docs/set-up-your-computer.md)). Start each step in a **new session in Plan mode**, read Claude's plan before you accept edits, and approve each command it runs. Every instruction below has a prompt to copy: paste it as written, then question the answer. Claude never commits or pushes; you review the diff and commit in GitHub Desktop. This is a hard bootcamp: when a prompt's result fails a test, don't move on; ask Claude why, read the code it names, and fix it before the next instruction ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). To stretch yourself, write your own prompt first and compare ([how](../docs/writing-your-own-brief.md)). **Save time:** one way of running the board is enough in each step (the laptop board, unless an instruction needs the chip, then QEMU, Wokwi or the bench), and an instruction marked **Go further** is optional and not graded.
+> 🧭 Work in the **Code** tab of Claude Desktop on your fork's local folder ([set up once](../docs/your-coding-agent-and-github-desktop.md)); on Windows, start it as a WSL session ([your system](../docs/set-up-your-computer.md)). Start each step in a **new session in Plan mode**, read Claude's plan before you accept edits, and approve each command it runs. Every instruction below has a prompt: Claude explains it and runs it with you, or you paste it as written. Then question the answer. Claude never commits or pushes; you review the diff and commit in GitHub Desktop. This is a hard bootcamp: when a prompt's result fails a test, don't move on; ask Claude why, read the code it names, and fix it before the next instruction ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). To stretch yourself, write your own prompt first and compare ([how](../docs/writing-your-own-brief.md)). **Save time:** one way of running the board is enough in each step (the laptop board, unless an instruction needs the chip, then QEMU, Wokwi or the bench), and an instruction marked **Go further** is optional and not graded.
 
 ### What good looks like
 
@@ -154,6 +156,14 @@ Use the work-checker skill on step-16-the-store-in-the-chat-and-the-books. Then 
 ## Acceptance: tests and evals
 
 **Tests:** Vitest for the summary, the App's actions, the write-off rule and the second site. **Unsafe set:** add a crafted approve call from a viewer, a write-off by Nadia, and an App action for another company's site; all refused. **Cross-tenant:** the App never shows Crescent's sites to Sunrise. **The reference day:** 13:15 to 13:20 from the App; 15:00 stock at risk in Imran's review.
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Ask me what Nadia needs to see first when she opens the store in the chat. Then ask me how a hot afternoon becomes a number in the books. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

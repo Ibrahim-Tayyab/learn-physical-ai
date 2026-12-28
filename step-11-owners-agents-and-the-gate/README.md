@@ -1,5 +1,7 @@
 # Step 11: Owners, Agents and the Gate
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 11` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 Every agent command now passes check 1, the **policy gate**, before it reaches check 2, the twin, and check 3, the board. You give owners, supervisors and viewers their roles, give each agent client only the device actions it needs, write the owner's policy as data, and audit every decision. You also start the **unsafe-command set**: every command that must never pass, refused 100 percent of the time, in CI, with a record of which check refused it.
 
 > 🥖 **Sunrise Bakery's ask:** Nadia uses Claude, her accountant's firm uses ChatGPT, and Ledger Desk's own worker runs every hour. She wants each of them to do exactly what she allows (the worker may open the vent but never close it after 18:00; Imran's agent may only read) and a record of every decision, including the ones that said no.
@@ -61,7 +63,7 @@ Roles (owner, supervisor, viewer) and per-agent-client grants; an owner policy d
 
 ## Build it with Claude Code
 
-> 🧭 Work in the **Code** tab of Claude Desktop on your fork's local folder ([set up once](../docs/your-coding-agent-and-github-desktop.md)); on Windows, start it as a WSL session ([your system](../docs/set-up-your-computer.md)). Start each step in a **new session in Plan mode**, read Claude's plan before you accept edits, and approve each command it runs. Every instruction below has a prompt to copy: paste it as written, then question the answer. Claude never commits or pushes; you review the diff and commit in GitHub Desktop. This is a hard bootcamp: when a prompt's result fails a test, don't move on; ask Claude why, read the code it names, and fix it before the next instruction ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). To stretch yourself, write your own prompt first and compare ([how](../docs/writing-your-own-brief.md)). **Save time:** one way of running the board is enough in each step (the laptop board, unless an instruction needs the chip, then QEMU, Wokwi or the bench), and an instruction marked **Go further** is optional and not graded.
+> 🧭 Work in the **Code** tab of Claude Desktop on your fork's local folder ([set up once](../docs/your-coding-agent-and-github-desktop.md)); on Windows, start it as a WSL session ([your system](../docs/set-up-your-computer.md)). Start each step in a **new session in Plan mode**, read Claude's plan before you accept edits, and approve each command it runs. Every instruction below has a prompt: Claude explains it and runs it with you, or you paste it as written. Then question the answer. Claude never commits or pushes; you review the diff and commit in GitHub Desktop. This is a hard bootcamp: when a prompt's result fails a test, don't move on; ask Claude why, read the code it names, and fix it before the next instruction ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). To stretch yourself, write your own prompt first and compare ([how](../docs/writing-your-own-brief.md)). **Save time:** one way of running the board is enough in each step (the laptop board, unless an instruction needs the chip, then QEMU, Wokwi or the bench), and an instruction marked **Go further** is optional and not graded.
 
 ### What good looks like
 
@@ -151,6 +153,14 @@ Use the work-checker skill on step-11-owners-agents-and-the-gate. Then run cargo
 ## Acceptance: tests and evals
 
 **Tests:** Vitest for each policy rule and default deny. **Unsafe set:** 100% refused on every run, each case naming its check. **Cross-tenant:** Bilal's agent can't request, read or discover Sunrise's devices. **The reference day:** 12:40 refused by the gate first.
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Play Imran, then Nadia, then an agent. Ask for the same thing each time, and ask me what the gate answers and why. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 

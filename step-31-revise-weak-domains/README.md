@@ -1,5 +1,7 @@
 # Step 31: Revise Your Weak Domains
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 31` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
+
 You revise by objective, not by chapter. A written plan ranks your weak objectives from step 30. For each, Claude plants a fault in your own store on a throwaway `drill/<objective>` branch (an expired command that still runs, a stop latch that resets on boot, a gateway that forwards anything), and you find and explain it with AI closed. Then you rebuild one weak objective from scratch, and finish with a pace drill.
 
 > 🥖 **Sunrise Bakery's ask:** Ledger Desk's builders will meet real faults on real sites with nobody to ask. Revise the way the work will test you: find the fault in your own system, explain it, and fix it yourself.
@@ -92,6 +94,14 @@ Use the practice-questions skill to give me a 20-question pace drill from steps 
 - `work/rebuild/` and the comparison
 - The pace drill report
 
+
+## Talk it through with your teacher
+
+Do this when the work is done, before you commit. Your agent is your teacher here: it asks, and you answer in your own words. If it doesn't start by itself, paste this:
+
+```text
+Be my teacher for this step. Ask me about the fault I found hardest: its first sign, my first wrong idea and the fact that settled it. Then ask me for the rule I will remember. Don't open the mocks. Ask one question at a time and wait for my answer. When I'm wrong, say so plainly and give me a hint, not the answer. At the end, tell me what I understand well and one thing to go back to. Don't change any files.
+```
 
 ## Practice questions
 
