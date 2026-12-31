@@ -1,4 +1,4 @@
-# Carlo inputs — Bootcamp 7 Physical AI (PREP NOT GRADED)
+# Mohammed Ibrahim Memon inputs — Bootcamp 7 Physical AI (PREP NOT GRADED)
 1. Track confirm: Virtual (full marks, no buy) — or Kit later (~US$13, same marks)? Default prep = Virtual.
 2. Entry route: Part III worker fork to copy in at step 1, or direct entry via step 00b starter worker?
 3. Laptop: OS, free disk (~10 GB for Rust tools upstream), can it run Rust toolchain/QEMU, or Wokwi-browser route? (Slow laptop: laptop-board + Wokwi, skip QEMU unless step asks.)

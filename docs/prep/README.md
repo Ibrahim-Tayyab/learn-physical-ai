@@ -1,7 +1,7 @@
 # docs/prep/ — Bootcamp 7 Physical AI prep prototype (Dec 30, 2026)
 
-> **PREP NOT GRADED.** Prepared by Muse for Carlo. No step work, run, serial log,
-> defence, score or hardware is claimed. Synthetic/blank where stated. Carlo must
+> **PREP NOT GRADED.** Prepared by Muse for Mohammed Ibrahim Memon. No step work, run, serial log,
+> defence, score or hardware is claimed. Synthetic/blank where stated. Mohammed Ibrahim Memon must
 > decide (design call first), build, run and write the real work in each step folder.
 
 ## Verified upstream facts (read 2026-12-30)
@@ -16,7 +16,7 @@
   QEMU, or Wokwi in browser; gateway steps on laptop. Kit (~US$13) optional, same marks.
   Only non-hardware cost: model calls, budgeted per step. **No hardware claim in this prep.**
 - Defences (pass/fail, own voice, ≤5 min, link in NOTES.md): **4, 12, 17, 21, 25, 29**.
-- Accounts (Carlo's own): Cloudflare Workers `pai-step-NN-<part>`, Neon branch
+- Accounts (Mohammed Ibrahim Memon's own): Cloudflare Workers `pai-step-NN-<part>`, Neon branch
   `pai-step-NN` per step (keep milestone steps 4/9/12/17/21/25/29 live), model provider
   with monthly spend limit, optional free Wokwi. Device keys/secrets never in git.
 - Tags: `step-NN-done` per finished step. This prep tag `prep-physical-core-ready`
@@ -28,7 +28,7 @@
 - Hours estimate upstream: ~224–313h total. Plan accordingly; Jan 3 PCAO-F first.
 
 ## Files
-- `CARLO-INPUTS.md` — only Carlo can give these
+- `CARLO-INPUTS.md` — only Mohammed Ibrahim Memon can give these
 - `STEP-CHECKLIST.md` — 00/00b/01–32 checklists from official step READMEs
 - `DEFENCE-OUTLINES.md` — 4/12/17/21/25/29 outlines, no script, own voice only
 - `VIRTUAL-TRACK-PLAN.md` — full-marks no-hardware route, laptop-friendly
@@ -42,3 +42,24 @@
 Prep prototype: complete. Graded work: 0%. Hardware: none, none claimed.
 Before final submission ask admin whether to remove docs/prep/ from the fork
 (labelled prep; removing is tidiness, not hiding — history remains).
+
+## Status, attribution and finalization
+
+- **Status: prep only, not graded (0%).** Nothing in `docs/prep/` is step
+  evidence, a score, a defence, or a hardware result. Graded work belongs in
+  the official step folders, which this prep does not replace.
+- **Attribution:** these drafts were written by Muse (30 Dec 2026) as
+  starting drafts for Mohammed Ibrahim Memon. DRAFT labels, the bracketed CARLO
+  prompts and placeholder markers stay until Mohammed Ibrahim Memon
+  approves/edits each item in his own words; do not copy drafts verbatim
+  into `NOTES.md`.
+- **Limitation that stays labelled:** this prep is virtual-simulation only.
+  No physical board, wiring, serial log or hardware result is claimed; the
+  virtual track (laptop board / QEMU / Wokwi) is the route described here,
+  and any real-hardware claim needs a real run by Mohammed Ibrahim Memon.
+- **Finalization:** for each step, Mohammed Ibrahim Memon makes the design
+  call first, builds and runs the real work, fills or deletes every
+  bracketed CARLO prompt with what actually happened, records defences in
+  his own voice, and only then tags the step. Before final submission, ask
+  admin whether to remove `docs/prep/` from the fork (tidiness, not hiding;
+  history remains).

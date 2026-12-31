@@ -1,8 +1,8 @@
 # Defence script DRAFT — Step 29: Ready for Production (B7 Physical AI)
 
-> **DRAFT FOR CARLO APPROVE/EDIT — PREP NOT GRADED.** Written by Muse 30 Dec 2026 as a starting draft only. Nothing here is evidence, a score, a lab/hardware result, or Carlo's own words yet. Carlo must approve/edit in his own words before any of it is used in a step folder. Do not copy verbatim into NOTES.md.
+> **DRAFT — PREP NOT GRADED.** Written by Muse 30 Dec 2026 for Mohammed Ibrahim Memon to approve/edit in his own words; not evidence or his own words yet — see [prep README](../../README.md) for status and finalization.
 
-Status: **nothing recorded. No defence exists yet.** This is a rehearsal script with placeholders for Carlo's real evidence. Record only after the real step work exists, in **Carlo's own voice** (never cloned/AI voice), screen recording, ≤5 minutes, link anyone can open placed in the step NOTES.md. Talk naturally — use this to rehearse, do not read it word-for-word on camera. Never show a secret, key, real system, or real data.
+Status: **nothing recorded. No defence exists yet.** This is a rehearsal script with placeholders for Mohammed Ibrahim Memon's real evidence. Record only after the real step work exists, in **Mohammed Ibrahim Memon's own voice** (never cloned/AI voice), screen recording, ≤5 minutes, link anyone can open placed in the step NOTES.md. Talk naturally — use this to rehearse, do not read it word-for-word on camera. Never show a secret, key, real system, or real data.
 
 ## Before recording checklist
 - [ ] Real step work done, tests pass, evidence committed, step tag pushed
